@@ -4,7 +4,7 @@ ARG LIBSSH2_VERSION=1.11.1
 ARG NGHTTP2_VERSION=1.71.0
 ARG OPENSSL_VERSION=3.6.5
 ARG ZLIB_VERSION=1.3.1
-ARG ZSTD_VERSION=1.5.7
+ARG ZSTD_VERSION=1.6.0
 
 FROM oci.badsysadm.local:80/src/dev/git:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/net/curl:${CURL_VERSION} AS curl_image

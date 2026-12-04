@@ -1,7 +1,7 @@
 ARG VERSION=1.8.0
 ARG ELFUTILS_VERSION=0.196
 ARG ZLIB_VERSION=1.3.1
-ARG ZSTD_VERSION=1.5.7
+ARG ZSTD_VERSION=1.6.0
 
 FROM oci.badsysadm.local:80/src/lib/libbpf:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/utils/elfutils:${ELFUTILS_VERSION} AS elfutils_image

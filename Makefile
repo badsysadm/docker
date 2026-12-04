@@ -84,7 +84,7 @@ ncurses: version ?= 6.6
 glib: version ?= 2.91.0
 zlib: version ?= 1.3.1
 libunwind: version ?= 1.8.3
-zstd: version ?= 1.5.7
+zstd: version ?= 1.6.0
 
 nftables iproute2 chrony curl tcpdump ethtool socat: section = net
 zot lldap buildbot: section = infra

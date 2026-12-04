@@ -1,4 +1,4 @@
-ARG VERSION=1.5.7
+ARG VERSION=1.6.0
 
 FROM oci.badsysadm.local:80/dep/utils/zstd:${VERSION} AS build
 ARG VERSION
