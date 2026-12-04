@@ -1,4 +1,4 @@
-ARG VERSION=1.12.4
+ARG VERSION=1.12.6
 
 FROM oci.badsysadm.local:80/dep/www/angie:${VERSION} AS build
 ARG VERSION

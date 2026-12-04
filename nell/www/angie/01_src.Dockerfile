@@ -1,5 +1,5 @@
 FROM oci.badsysadm.local:80/get/source:latest AS build
-ARG VERSION=1.12.4
+ARG VERSION=1.12.6
 
 RUN git clone -q --single-branch --branch "Angie-${VERSION}" --depth 1 \
     https://github.com/webserver-llc/angie.git /src/angie
