@@ -7,6 +7,7 @@ Build-Depends:
  libffi-dev (= 3.4.8-2),
  meson,
  ninja-build,
+ patch,
  pkg-config,
  python3
 
