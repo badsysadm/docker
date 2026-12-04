@@ -1,4 +1,4 @@
-ARG VERSION=5.6.2
+ARG VERSION=5.8.5
 
 FROM oci.badsysadm.local:80/dep/utils/xzutils:${VERSION} AS dep_image
 
@@ -12,7 +12,7 @@ RUN cmake -B build \
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
     -DCMAKE_C_FLAGS="-O2 -fPIC -ffunction-sections -fdata-sections" \
     -DBUILD_SHARED_LIBS=OFF \
-    -DENABLE_NLS=OFF \
+    -DXZ_NLS=OFF \
     -DXZ_DOC=OFF \
     -DXZ_DOXYGEN=OFF
 
