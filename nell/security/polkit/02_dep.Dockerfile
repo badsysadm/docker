@@ -32,8 +32,8 @@ COPY --from=oci.badsysadm.local:80/bin/lib/glib:2.84.4 \
     /usr/include/
 
 COPY --from=oci.badsysadm.local:80/bin/lib/glib:2.84.4 \
-    /target/usr/lib/x86_64-linux-gnu/ \
-    /usr/lib/x86_64-linux-gnu/
+    /target/usr/lib/ \
+    /usr/lib/
 
 COPY --from=oci.badsysadm.local:80/bin/lib/glib:2.84.4 \
     /target/usr/bin/glib-mkenums \

@@ -9,7 +9,7 @@ WORKDIR /src/glib
 
 RUN meson setup build \
         --prefix=/usr \
-        --libdir=/usr/lib/x86_64-linux-gnu \
+        --libdir=/usr/lib \
         --buildtype=release \
         --wrap-mode=nodownload \
         -Ddefault_library=static \
