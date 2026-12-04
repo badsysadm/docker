@@ -1,4 +1,4 @@
-ARG VERSION=2.84.4
+ARG VERSION=2.91.0
 
 FROM oci.badsysadm.local:80/dep/lib/glib:${VERSION} AS dep_image
 
@@ -9,8 +9,9 @@ WORKDIR /src/glib
 
 RUN meson setup build \
         --prefix=/usr \
-        --libdir=/usr/lib/x86_64-linux-gnu \
+        --libdir=/usr/lib \
         --buildtype=release \
+        --wrap-mode=nodownload \
         -Ddefault_library=static \
         -Db_staticpic=true \
         -Dprefer_static=true \
@@ -38,6 +39,7 @@ RUN rm -rf \
         /src/target/usr/share/gtk-doc
 
 FROM scratch AS bundle
+ARG VERSION
 LABEL org.opencontainers.image.title="glib"
 LABEL org.opencontainers.image.version=${VERSION}
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"

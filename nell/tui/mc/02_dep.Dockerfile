@@ -1,5 +1,5 @@
 ARG VERSION=4.8.33
-ARG GLIB_VERSION=2.84.4
+ARG GLIB_VERSION=2.91.0
 ARG NCURSES_VERSION=6.6
 ARG ZLIB_VERSION=1.3.1
 
@@ -14,7 +14,7 @@ RUN apt-get -qq update
 RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
 
 COPY --from=glib_image /target/usr/include/glib-2.0/ /usr/local/include/glib-2.0/
-COPY --from=glib_image /target/usr/lib/x86_64-linux-gnu/ /usr/local/lib/
+COPY --from=glib_image /target/usr/lib/ /usr/local/lib/
 RUN sed -i \
     -e 's|^prefix=.*|prefix=/usr/local|' \
     -e 's|^libdir=.*|libdir=/usr/local/lib|' \

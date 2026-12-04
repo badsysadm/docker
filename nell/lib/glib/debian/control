@@ -4,16 +4,14 @@ Maintainer: badsysadm <me@badsysadm.com>
 Build-Depends:
  debhelper-compat (= 13),
  build-essential,
- libffi-dev,
- libpcre2-dev,
+ libffi-dev (= 3.4.8-2),
  meson,
  ninja-build,
  pkg-config,
- python3,
- zlib1g-dev
+ python3
 
 Package: glib
 Architecture: amd64
-Static-Built-Using: gcc, libffi-dev, libpcre2-dev, zlib1g-dev
+Static-Built-Using: libffi (= 3.4.8-2), libpcre2 (= 10.49), zlib (= 1.3.1)
 Depends: ${shlibs:Depends}
 Description: GLib static libraries and build tools
