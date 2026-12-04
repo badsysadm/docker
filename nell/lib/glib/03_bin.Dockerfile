@@ -1,4 +1,4 @@
-ARG VERSION=2.84.4
+ARG VERSION=2.91.0
 
 FROM oci.badsysadm.local:80/dep/lib/glib:${VERSION} AS dep_image
 

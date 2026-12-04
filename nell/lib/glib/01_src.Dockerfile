@@ -1,5 +1,5 @@
 FROM oci.badsysadm.local:80/get/source:latest AS build
-ARG VERSION=2.84.4
+ARG VERSION=2.91.0
 
 RUN mkdir -p /src/glib && \
     wget --tries=3 -nv -O- "https://download.gnome.org/sources/glib/${VERSION%.*}/glib-${VERSION}.tar.xz" 2>/tmp/glib-wget.err | \

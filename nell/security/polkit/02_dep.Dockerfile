@@ -27,15 +27,15 @@ COPY --from=oci.badsysadm.local:80/bin/system/systemd:261 \
     /target/usr/lib/x86_64-linux-gnu/pkgconfig/libsystemd.pc \
     /usr/lib/x86_64-linux-gnu/pkgconfig/libsystemd.pc
 
-COPY --from=oci.badsysadm.local:80/bin/lib/glib:2.84.4 \
+COPY --from=oci.badsysadm.local:80/bin/lib/glib:2.91.0 \
     /target/usr/include/ \
     /usr/include/
 
-COPY --from=oci.badsysadm.local:80/bin/lib/glib:2.84.4 \
+COPY --from=oci.badsysadm.local:80/bin/lib/glib:2.91.0 \
     /target/usr/lib/ \
     /usr/lib/
 
-COPY --from=oci.badsysadm.local:80/bin/lib/glib:2.84.4 \
+COPY --from=oci.badsysadm.local:80/bin/lib/glib:2.91.0 \
     /target/usr/bin/glib-mkenums \
     /target/usr/bin/glib-genmarshal \
     /usr/bin/
