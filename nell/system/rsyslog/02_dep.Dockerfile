@@ -1,11 +1,19 @@
 ARG VERSION=8.2608.0
+ARG ZSTD_VERSION=1.6.0
 
 FROM oci.badsysadm.local:80/src/system/rsyslog:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update
 RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
+
+COPY --from=zstd_image /target/usr/include/ /usr/local/static/include/
+COPY --from=zstd_image /target/usr/lib/libzstd.a /usr/local/static/lib/libzstd.a
+COPY --from=zstd_image /target/usr/lib/pkgconfig/libzstd.pc /usr/local/static/lib/pkgconfig/libzstd.pc
+RUN sed -i 's|^prefix=/usr$|prefix=/usr/local/static|' \
+        /usr/local/static/lib/pkgconfig/libzstd.pc
 
 COPY --from=oci.badsysadm.local:80/bin/security/openssl:3.6.5 \
     /target/usr/lib64/libcrypto.a \

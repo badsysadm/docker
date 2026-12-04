@@ -28,12 +28,6 @@ RUN cd /src/zlib && \
     make -j$(nproc) && \
     make install
 
-RUN make -C /src/zstd/lib libzstd.a \
-        CFLAGS="-O2 -fPIC" && \
-    make -C /src/zstd/lib \
-        PREFIX=/usr/local/static \
-        install-static install-pc install-includes
-
 RUN find /src/apr /src/apr-util /src/libxcrypt -type f \( \
         -name "configure" \
         -o -name "Makefile.in" \

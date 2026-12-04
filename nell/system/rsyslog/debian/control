@@ -12,6 +12,6 @@ Build-Depends:
 
 Package: rsyslog
 Architecture: amd64
-Static-Built-Using: gcc, libestr-dev, libfastjson-dev, zlib1g-dev
+Static-Built-Using: gcc, libestr-dev, libfastjson-dev, zlib1g-dev, zstd (= 1.6.0)
 Depends: ${shlibs:Depends}
 Description: reliable system and network logging daemon
