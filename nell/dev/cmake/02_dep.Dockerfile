@@ -1,7 +1,7 @@
 ARG VERSION=4.5.1
 ARG OPENSSL_VERSION=3.6.5
 ARG ZLIB_VERSION=1.3.1
-ARG ZSTD_VERSION=1.5.7
+ARG ZSTD_VERSION=1.6.0
 
 FROM oci.badsysadm.local:80/src/dev/cmake:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image

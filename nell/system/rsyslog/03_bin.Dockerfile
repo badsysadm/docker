@@ -21,19 +21,6 @@ RUN make -C /src/civetweb lib \
         /src/civetweb/include/civetweb.h \
         /usr/local/include/civetweb.h
 
-RUN cd /src/zlib && \
-    CFLAGS="-O2 -fPIC" ./configure \
-        --static \
-        --prefix=/usr/local/static && \
-    make -j$(nproc) && \
-    make install
-
-RUN make -C /src/zstd/lib libzstd.a \
-        CFLAGS="-O2 -fPIC" && \
-    make -C /src/zstd/lib \
-        PREFIX=/usr/local/static \
-        install-static install-pc install-includes
-
 RUN find /src/apr /src/apr-util /src/libxcrypt -type f \( \
         -name "configure" \
         -o -name "Makefile.in" \
@@ -90,53 +77,6 @@ RUN cd /src/libfastjson && \
         --enable-static && \
     make -j$(nproc)
 
-RUN cd /src/curl && \
-    PKG_CONFIG="pkg-config --static" \
-    PKG_CONFIG_PATH="/usr/local/static/lib/pkgconfig:/usr/local/lib64/pkgconfig" \
-    CFLAGS="-O2 -fPIC" \
-    CPPFLAGS="-I/usr/local/include" \
-    LDFLAGS="-L/usr/local/lib64 -L/usr/local/static/lib" \
-    LIBS="-lssl -lcrypto -lz -lzstd" \
-    ./configure \
-        --prefix=/usr/local/curl \
-        --disable-shared \
-        --enable-static \
-        --enable-http \
-        --disable-ftp \
-        --disable-file \
-        --disable-ipfs \
-        --disable-ldap \
-        --disable-ldaps \
-        --disable-rtsp \
-        --disable-dict \
-        --disable-telnet \
-        --disable-tftp \
-        --disable-pop3 \
-        --disable-imap \
-        --disable-smb \
-        --disable-smtp \
-        --disable-gopher \
-        --disable-mqtt \
-        --disable-manual \
-        --disable-docs \
-        --without-libpsl \
-        --without-libgsasl \
-        --without-librtmp \
-        --without-libidn2 \
-        --without-nghttp2 \
-        --without-ngtcp2 \
-        --without-nghttp3 \
-        --without-quiche \
-        --without-msh3 \
-        --without-libuv \
-        --without-brotli \
-        --without-zstd \
-        --with-openssl=/usr/local \
-        --with-zlib=/usr/local/static && \
-    make -j$(nproc) && \
-    make install && \
-    rm -f /usr/local/curl/lib/libcurl.la
-
 RUN mkdir -p /src/static-libs && \
     cp \
         /src/civetweb/libcivetweb.a \
@@ -150,12 +90,22 @@ RUN mkdir -p /src/static-libs && \
         /src/static-libs/
 
 RUN PKG_CONFIG="pkg-config --static" \
-    PKG_CONFIG_PATH="/usr/local/static/lib/pkgconfig:/usr/local/curl/lib/pkgconfig:/usr/local/lib64/pkgconfig" \
+    PKG_CONFIG_PATH="/usr/local/static/lib/pkgconfig:/usr/local/lib64/pkgconfig" \
+    CURL_CFLAGS="-I/usr/local/include" \
+    CURL_LIBS="-Wl,-Bstatic -Wl,--start-group \
+        /usr/local/lib/libcurl.a \
+        /usr/local/lib/libssh2.a \
+        /usr/local/lib/libnghttp2.a \
+        /usr/local/lib64/libssl.a \
+        /usr/local/lib64/libcrypto.a \
+        /usr/local/static/lib/libzstd.a \
+        /usr/local/static/lib/libz.a \
+        -Wl,--end-group -Wl,-Bdynamic -ldl -pthread" \
     APU_CFLAGS="$(/usr/local/static/bin/apu-1-config --includes)" \
     APU_LIBS="/src/static-libs/libaprutil-1.a /src/static-libs/libapr-1.a /src/static-libs/libcrypt.a" \
-    CFLAGS="-I/usr/local/curl/include -I/usr/local/include" \
-    CPPFLAGS="-I/usr/local/curl/include -I/usr/local/include" \
-    LDFLAGS="-L/usr/local/static/lib -L/usr/local/curl/lib -L/src/static-libs -L/usr/local/lib64 -Wl,--as-needed" \
+    CFLAGS="-I/usr/local/include" \
+    CPPFLAGS="-I/usr/local/include" \
+    LDFLAGS="-L/usr/local/static/lib -L/src/static-libs -L/usr/local/lib64 -Wl,--as-needed" \
     LIBS="-lssl -lcrypto -lz -lzstd" \
     ./configure \
         --prefix=/usr \

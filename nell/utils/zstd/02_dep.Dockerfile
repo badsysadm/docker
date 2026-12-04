@@ -1,6 +1,6 @@
-ARG VERSION=1.5.7
+ARG VERSION=1.6.0
 ARG ZLIB_VERSION=1.3.1
-ARG XZUTILS_VERSION=5.6.2
+ARG XZUTILS_VERSION=5.8.5
 
 FROM oci.badsysadm.local:80/src/utils/zstd:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image

@@ -1,4 +1,4 @@
-ARG VERSION=5.6.2
+ARG VERSION=5.8.5
 
 FROM oci.badsysadm.local:80/src/utils/xzutils:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build

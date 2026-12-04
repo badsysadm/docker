@@ -1,5 +1,5 @@
 FROM oci.badsysadm.local:80/get/source:latest AS build
-ARG VERSION=1.5.7
+ARG VERSION=1.6.0
 
 RUN mkdir -p /src/zstd && \
     wget -qO- \

@@ -1,4 +1,4 @@
-ARG VERSION=1.12.4
+ARG VERSION=1.12.6
 ARG OPENSSL_VERSION=3.6.5
 
 FROM oci.badsysadm.local:80/src/www/angie:${VERSION} AS src_image
