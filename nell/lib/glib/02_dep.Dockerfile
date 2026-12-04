@@ -19,6 +19,4 @@ COPY --from=zlib_image /target/usr/include/ /usr/include/
 COPY --from=zlib_image /target/usr/lib/x86_64-linux-gnu/libz.a /usr/lib/x86_64-linux-gnu/libz.a
 COPY --from=zlib_image /target/usr/lib/x86_64-linux-gnu/pkgconfig/zlib.pc /usr/lib/x86_64-linux-gnu/pkgconfig/zlib.pc
 
-RUN ln -sf libffi_pic.a /usr/lib/x86_64-linux-gnu/libffi.a
-
 COPY --from=src_image /src/ /src/

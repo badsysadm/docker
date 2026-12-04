@@ -5,9 +5,8 @@ Build-Depends:
  debhelper-compat (= 13),
  build-essential,
  libffi-dev (= 3.4.8-2),
- meson (>= 1.6.0),
+ meson,
  ninja-build,
- patch,
  pkg-config,
  python3
 
