@@ -15,9 +15,10 @@ RUN make install PREFIX=/src/target/usr CFLAGS="-O2 -fPIC -D_FILE_OFFSET_BITS=64
 RUN rm -rf /src/target/usr/man
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="bzip2"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Bzip2 static and shared compression libraries"
 COPY --from=build /src/target/ /target/

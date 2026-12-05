@@ -45,9 +45,10 @@ RUN find /src/target/usr/lib/python3.14 \
 RUN find /src/target/usr/lib/python3.14 -type f -name '*.pyc' -delete
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="rss2email"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Convert RSS and Atom feeds to email"
 COPY --from=build /src/target/ /target/

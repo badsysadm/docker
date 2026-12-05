@@ -9,9 +9,10 @@ RUN install -D -m 0644 \
     /src/target/etc/ssl/certs/ca-certificates.crt
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="ca-certificates"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Mozilla CA bundle for OpenSSL"
 COPY --from=build /src/target/ /target/

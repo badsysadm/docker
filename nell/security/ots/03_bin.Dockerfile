@@ -20,9 +20,10 @@ RUN go build -mod=vendor -buildvcs=false -trimpath \
 RUN install -D -m 0755 ots /src/target/usr/bin/ots
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="ots"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="One-time secret sharing server with embedded Web UI"
 COPY --from=build /src/target/ /target/

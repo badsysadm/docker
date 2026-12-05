@@ -29,8 +29,10 @@ RUN make install DESTDIR=/src/target
 RUN rm -rf /src/target/usr/share/man /src/target/usr/share/info /src/target/usr/share/doc
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="util-linux"
-LABEL org.opencontainers.image.version=${VERSION}
+ARG NAME
+ARG VERSION
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="util-linux binaries"
 COPY --from=build /src/target/ /target/

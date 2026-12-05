@@ -21,9 +21,10 @@ RUN ln -s flex /src/target/usr/bin/flex++ && \
     rm -f /src/target/usr/lib/libfl.la
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="flex"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Fast lexical analyzer generator"
 COPY --from=build /src/target/ /target/

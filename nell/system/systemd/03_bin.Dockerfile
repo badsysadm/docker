@@ -135,8 +135,10 @@ RUN DESTDIR=/src/target ninja -C build install
 RUN rm -rf /src/target/usr/share/man /src/target/usr/share/doc /src/target/usr/share/info
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="systemd"
-LABEL org.opencontainers.image.version=${VERSION}
+ARG NAME
+ARG VERSION
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="systemd bundle"
 COPY --from=build /src/target/ /target/

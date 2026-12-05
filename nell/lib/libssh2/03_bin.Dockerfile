@@ -28,9 +28,10 @@ RUN DESTDIR=/src/target cmake --install build
 RUN rm -rf /src/target/usr/share/doc /src/target/usr/share/man /src/target/usr/share/info
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="libssh2"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="SSH2 client library, static and shared"
 COPY --from=build /src/target/ /target/

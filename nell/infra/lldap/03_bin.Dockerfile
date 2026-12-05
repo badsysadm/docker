@@ -32,9 +32,10 @@ RUN install -D -m 0755 target/release/lldap /src/target/usr/sbin/lldap \
         /src/target/usr/share/lldap/app/static/fonts/fonts.txt
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="lldap"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Light LDAP directory server and Web UI"
 COPY --from=build /src/target/ /target/

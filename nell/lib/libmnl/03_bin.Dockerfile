@@ -26,9 +26,10 @@ RUN rm -rf \
 RUN rm -f /src/target/usr/lib/*.la
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="libmnl"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Minimalistic Netlink user-space library"
 COPY --from=build /src/target/ /target/

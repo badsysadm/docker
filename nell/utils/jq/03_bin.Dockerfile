@@ -18,9 +18,10 @@ RUN make -j1
 RUN install -D -m 0755 jq /src/target/usr/bin/jq
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="jq"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Command-line JSON processor"
 COPY --from=build /src/target/ /target/

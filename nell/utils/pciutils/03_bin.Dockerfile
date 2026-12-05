@@ -22,9 +22,10 @@ RUN install -D -m 0755 update-pciids /src/target/usr/sbin/update-pciids
 RUN install -D -m 0644 pci.ids.gz /src/target/usr/share/pci.ids.gz
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="pciutils"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="PCI bus inspection and configuration utilities"
 COPY --from=build /src/target/ /target/

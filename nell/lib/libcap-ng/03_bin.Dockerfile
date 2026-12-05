@@ -30,9 +30,10 @@ RUN rm -rf \
 RUN rm -f /src/target/usr/lib/*.la
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="libcap-ng"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Linux capabilities library and utilities"
 COPY --from=build /src/target/ /target/

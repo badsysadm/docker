@@ -63,8 +63,10 @@ RUN rm -rf \
     /src/target/share
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="dump"
-LABEL org.opencontainers.image.version=${VERSION}
+ARG NAME
+ARG VERSION
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="backup and restore for ext2/3/4 filesystems"
 

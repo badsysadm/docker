@@ -28,9 +28,10 @@ RUN install -D -m 0755 -t /src/target/usr/bin \
     zot zli
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="zot"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="OCI image registry and client"
 COPY --from=build /src/target/ /target/

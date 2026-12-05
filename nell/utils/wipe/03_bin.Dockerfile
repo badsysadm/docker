@@ -13,8 +13,10 @@ RUN make -j$(nproc) linux LDFLAGS="-static"
 RUN install -D -m 0755 wipe /src/target/usr/bin/wipe
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="wipe"
-LABEL org.opencontainers.image.version=${VERSION}
+ARG NAME
+ARG VERSION
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="secure file deletion utility"
 

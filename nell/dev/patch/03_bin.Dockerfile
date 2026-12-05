@@ -19,9 +19,10 @@ RUN make -C lib -j$(nproc) && \
 RUN install -Dm755 src/patch /src/target/usr/bin/patch
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="patch"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="GNU Patch diff application utility"
 COPY --from=build /src/target/ /target/

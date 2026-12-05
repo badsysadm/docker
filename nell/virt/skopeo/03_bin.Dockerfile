@@ -17,9 +17,10 @@ RUN go build -mod=vendor -buildvcs=false -trimpath \
 RUN install -D -m 0755 skopeo /src/target/usr/bin/skopeo
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="skopeo"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Container image inspection and transfer"
 COPY --from=build /src/target/ /target/

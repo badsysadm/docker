@@ -15,9 +15,10 @@ RUN go build -mod=vendor -buildvcs=false -trimpath \
 RUN install -D -m 0755 umoci /src/target/usr/bin/umoci
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="umoci"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="OCI image unpacking and repacking"
 COPY --from=build /src/target/ /target/

@@ -71,8 +71,10 @@ RUN rm -rf \
     find /src/target -type f -name '*.la' -delete
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="shadow"
-LABEL org.opencontainers.image.version=${VERSION}
+ARG NAME
+ARG VERSION
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Shadow password and account management utilities"
 

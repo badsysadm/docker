@@ -116,8 +116,10 @@ RUN rm -rf \
     /src/target/bios/usr/share/man
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="grub"
-LABEL org.opencontainers.image.version=${VERSION}
+ARG NAME
+ARG VERSION
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="GRUB x86_64 EFI and i386 PC bundle"
 

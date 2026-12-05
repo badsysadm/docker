@@ -86,10 +86,11 @@ RUN rm -rf \
 
 FROM scratch AS bundle
 
+ARG NAME
 ARG VERSION
 
-LABEL org.opencontainers.image.title="krb5"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="MIT Kerberos 5 bundle"
 

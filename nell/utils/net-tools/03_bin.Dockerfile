@@ -14,8 +14,10 @@ RUN make -j$(nproc)
 RUN make installbin DESTDIR=/src/target
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="net-tools"
-LABEL org.opencontainers.image.version=${VERSION}
+ARG NAME
+ARG VERSION
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Linux networking utilities"
 

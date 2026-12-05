@@ -40,9 +40,10 @@ RUN rm -rf \
     /src/target/usr/lib/x86_64-linux-gnu/*.la
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="audit"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Linux Audit userspace daemon, tools and static libraries"
 COPY --from=build /src/target/ /target/

@@ -69,8 +69,10 @@ RUN rm -rf /src/target/usr/share/man /src/target/usr/share/info /src/target/usr/
 RUN find /src/target -type f -name '*.la' -delete
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="dpkg"
-LABEL org.opencontainers.image.version=${VERSION}
+ARG NAME
+ARG VERSION
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Low-level package manager"
 COPY --from=build /src/target/ /target/

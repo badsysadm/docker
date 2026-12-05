@@ -17,9 +17,10 @@ RUN install -D -m 0755 target/release/binary-security-check \
     /src/target/usr/bin/binary-security-check
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="binary-security-check"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Binary security feature analyzer"
 COPY --from=build /src/target/ /target/

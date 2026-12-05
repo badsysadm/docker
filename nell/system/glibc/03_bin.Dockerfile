@@ -17,8 +17,10 @@ RUN echo "SUPPORTED-LOCALES=\\" > ../localedata/SUPPORTED && \
 RUN make localedata/install-locale-files DESTDIR=/src/target
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="glibc"
-LABEL org.opencontainers.image.version=${VERSION}
+ARG NAME
+ARG VERSION
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="glibc bundle"
 COPY --from=build /src/target/ /target/

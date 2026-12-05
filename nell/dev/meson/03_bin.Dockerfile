@@ -15,9 +15,10 @@ RUN find meson.py mesonbuild -exec touch -d '@315532800' {} + && \
     chmod 755 /src/target/usr/bin/meson
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="meson"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Meson build system"
 COPY --from=build /src/target/ /target/

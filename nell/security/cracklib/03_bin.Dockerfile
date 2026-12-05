@@ -34,8 +34,10 @@ RUN rm -rf \
     find /src/target -type f -name '*.la' -delete
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="cracklib"
-LABEL org.opencontainers.image.version=${VERSION}
+ARG NAME
+ARG VERSION
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="CrackLib password checker and dictionary utilities"
 COPY --from=build /src/target/ /target/

@@ -18,9 +18,10 @@ RUN mkdir -p /src/target/usr/share/hyperfine/completions && \
     install -D -m 0755 target/release/hyperfine /src/target/usr/bin/hyperfine
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="hyperfine"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Command-line benchmarking tool"
 COPY --from=build /src/target/ /target/

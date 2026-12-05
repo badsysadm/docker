@@ -13,9 +13,10 @@ RUN make -j$(nproc) \
 RUN install -Dm755 tree /src/target/usr/bin/tree
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="tree"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Directory tree listing utility"
 COPY --from=build /src/target/ /target/

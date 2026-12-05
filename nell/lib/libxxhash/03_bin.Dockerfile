@@ -16,9 +16,10 @@ RUN make \
     install_libxxhash.a install_libxxhash install_libxxhash.includes install_libxxhash.pc install_xxhsum
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="libxxhash"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="xxHash static and shared hashing libraries"
 COPY --from=build /src/target/ /target/

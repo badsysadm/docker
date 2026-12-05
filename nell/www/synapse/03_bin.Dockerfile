@@ -48,9 +48,10 @@ RUN find /src/target/usr/lib/python3.14 \
 RUN find /src/target/usr/lib/python3.14 -type f -name '*.pyc' -delete
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="synapse"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Matrix Synapse homeserver"
 COPY --from=build /src/target/ /target/

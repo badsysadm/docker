@@ -47,8 +47,10 @@ RUN rm -rf \
     /src/target/usr/share/info
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="dbus"
-LABEL org.opencontainers.image.version=${VERSION}
+ARG NAME
+ARG VERSION
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Message bus daemon"
 

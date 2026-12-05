@@ -44,8 +44,10 @@ RUN rm -rf \
     rm -f /src/target/sbin/routel
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="iproute2"
-LABEL org.opencontainers.image.version=${VERSION}
+ARG NAME
+ARG VERSION
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="networking and traffic control utilities"
 

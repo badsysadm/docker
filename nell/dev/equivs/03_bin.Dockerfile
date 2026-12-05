@@ -22,9 +22,10 @@ RUN mkdir -p /src/target/usr/bin /src/target/usr/share/equivs && \
 RUN cp -a usr/share/equivs/. /src/target/usr/share/equivs/
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="equivs"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="equivs-build (PAR::Packer) and equivs-control (shell)"
 COPY --from=build /src/target/ /target/

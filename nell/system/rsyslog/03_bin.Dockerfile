@@ -158,8 +158,10 @@ RUN find /src/target -type f -name '*.la' -delete && \
         /src/target/usr/share/locale
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="rsyslog"
-LABEL org.opencontainers.image.version=${VERSION}
+ARG NAME
+ARG VERSION
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="system and network logging daemon"
 

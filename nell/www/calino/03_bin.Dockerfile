@@ -17,9 +17,10 @@ RUN cp -a /src/calino/dist/. /src/target/usr/share/calino/
 COPY debian/config.json /src/target/usr/share/calino/config.json
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="calino"
-LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="Static CalDAV and CardDAV web client"
 COPY --from=build /src/target/ /target/

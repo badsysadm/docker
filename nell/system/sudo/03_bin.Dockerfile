@@ -45,8 +45,10 @@ RUN rm -rf \
     /src/target/usr/share/man
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="sudo"
-LABEL org.opencontainers.image.version=${VERSION}
+ARG NAME
+ARG VERSION
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.description="sudo privilege management utilities"
 
