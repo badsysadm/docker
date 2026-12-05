@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=bison
 ARG VERSION=3.8.2
 
-FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
 
 WORKDIR /src/bison
 

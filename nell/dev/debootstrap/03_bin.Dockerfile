@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=debootstrap
 ARG VERSION=1.0.145
 
-FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
 
 WORKDIR /src/debootstrap
 COPY patches/nell-inrelease-trailing-whitespace.patch /src/patches/nell-inrelease-trailing-whitespace.patch

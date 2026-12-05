@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=gawk
 ARG VERSION=5.4.1
 
-FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS build
 
 WORKDIR /src/gawk
 

@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=systemd
 ARG VERSION=262.2
 
-FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS build
 ARG VERSION
 ARG SOURCE_DATE_EPOCH=0
 

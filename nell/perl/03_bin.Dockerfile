@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=perl
 ARG VERSION=5.44.0
 
-FROM ${REGISTRY}/dep/perl/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/perl/${NAME}:${VERSION} AS build
 ARG VERSION
 
 RUN ./Configure -des \

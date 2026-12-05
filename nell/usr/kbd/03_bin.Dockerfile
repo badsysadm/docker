@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=kbd
 ARG VERSION=2.10.0
 
-FROM ${REGISTRY}/dep/usr/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/usr/${NAME}:${VERSION} AS build
 
 WORKDIR /src/kbd
 

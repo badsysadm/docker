@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=liblz4
 ARG VERSION=1.10.0
 
-FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
 
 WORKDIR /src/lz4
 

@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=shadow
 ARG VERSION=4.20.3
 
-FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS build
 
 WORKDIR /src/shadow
 

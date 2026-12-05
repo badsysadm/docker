@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=ca-certificates
 ARG VERSION=2026-11-05
 
-FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS build
 
 RUN install -D -m 0644 \
     /src/ca-certificates/cacert.pem \

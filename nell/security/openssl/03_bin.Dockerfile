@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=openssl
 ARG VERSION=3.6.5
 
-FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS build
 ARG SOURCE_DATE_EPOCH=0
 
 WORKDIR /src/openssl

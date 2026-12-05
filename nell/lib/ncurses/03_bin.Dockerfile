@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=ncurses
 ARG VERSION=6.6
 
-FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
 
 WORKDIR /src/ncurses
 

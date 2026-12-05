@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=dbus
 ARG VERSION=1.16.2
 
-FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS build
 
 WORKDIR /src/dbus
 

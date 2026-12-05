@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=etcd
 ARG VERSION=3.7.4
 
-FROM ${REGISTRY}/dep/db/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/db/${NAME}:${VERSION} AS build
 
 ENV GOOS=linux GOARCH=amd64 CGO_ENABLED=0
 ENV GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off

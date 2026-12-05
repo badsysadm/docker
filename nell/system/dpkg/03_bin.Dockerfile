@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=dpkg
 ARG VERSION=1.22.22
 
-FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/dpkg

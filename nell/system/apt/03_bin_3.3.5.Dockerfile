@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=apt
 ARG VERSION=3.3.3
 
-FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS build
 
 ENV SOURCE_DATE_EPOCH=1700000000
 

@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=libssh2
 ARG VERSION=1.11.1
 
-FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
 
 WORKDIR /src/libssh2
 

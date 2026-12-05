@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=libgcrypt
 ARG VERSION=1.12.4
 
-FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
 
 WORKDIR /src/libgcrypt
 

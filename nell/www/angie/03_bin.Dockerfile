@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=angie
 ARG VERSION=1.12.6
 
-FROM ${REGISTRY}/dep/www/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/www/${NAME}:${VERSION} AS build
 ARG SOURCE_DATE_EPOCH=1700000000
 
 WORKDIR /src/angie

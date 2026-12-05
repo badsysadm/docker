@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=mailutils
 ARG VERSION=3.21
 
-FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS build
 ARG SOURCE_DATE_EPOCH=0
 
 WORKDIR /src/mailutils

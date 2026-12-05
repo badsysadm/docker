@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=curl
 ARG VERSION=8.23.0
 
-FROM ${REGISTRY}/dep/net/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/net/${NAME}:${VERSION} AS build
 
 WORKDIR /src/curl
 

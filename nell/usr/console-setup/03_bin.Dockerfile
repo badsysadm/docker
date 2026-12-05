@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=console-setup
 ARG VERSION=1.249
 
-FROM ${REGISTRY}/dep/usr/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/usr/${NAME}:${VERSION} AS build
 
 WORKDIR /src/console-setup
 

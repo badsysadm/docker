@@ -1,9 +1,7 @@
 ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=apparmor
 ARG VERSION=4.1.8
-FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS build
 ARG SOURCE_DATE_EPOCH=0
 
 WORKDIR /src/apparmor

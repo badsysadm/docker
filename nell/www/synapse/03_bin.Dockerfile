@@ -10,9 +10,7 @@ FROM ${REGISTRY}/pkg/dev/python3.14:${PYTHON_VERSION} AS python_image
 FROM ${REGISTRY}/bin/system/glibc:${GLIBC_VERSION} AS glibc_image
 FROM ${REGISTRY}/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
 FROM ${REGISTRY}/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
-FROM ${REGISTRY}/dep/www/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/www/${NAME}:${VERSION} AS build
 ARG VERSION
 
 COPY --from=python_image /usr/bin/python3.14 /src/target/usr/bin/python3.14

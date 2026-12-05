@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=iproute2
 ARG VERSION=7.2.0
 
-FROM ${REGISTRY}/dep/net/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/net/${NAME}:${VERSION} AS build
 
 WORKDIR /src/iproute2
 

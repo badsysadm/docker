@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=calino
 ARG VERSION=0.42.0
 
-FROM ${REGISTRY}/dep/www/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/www/${NAME}:${VERSION} AS build
 ARG CALINO_SELF_HOSTED=true
 
 COPY debian/patches /src/patches/

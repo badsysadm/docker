@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=fsverity-utils
 ARG VERSION=1.7
 
-FROM ${REGISTRY}/dep/kernel/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/kernel/${NAME}:${VERSION} AS build
 
 WORKDIR /src/fsverity-utils
 

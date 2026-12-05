@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=htop
 ARG VERSION=3.5.3
 
-FROM ${REGISTRY}/dep/tui/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/tui/${NAME}:${VERSION} AS build
 
 WORKDIR /src/htop
 

@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=aide
 ARG VERSION=0.19.4
 
-FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS build
 
 WORKDIR /src/aide
 

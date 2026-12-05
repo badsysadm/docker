@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=tcpdump
 ARG VERSION=4.99.7
 
-FROM ${REGISTRY}/dep/net/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/net/${NAME}:${VERSION} AS build
 
 WORKDIR /src/tcpdump
 

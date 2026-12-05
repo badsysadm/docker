@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=nano
 ARG VERSION=9.2
 
-FROM ${REGISTRY}/dep/usr/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/usr/${NAME}:${VERSION} AS build
 
 WORKDIR /src/nano
 

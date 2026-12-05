@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=vault
 ARG VERSION=2.2.1
 
-FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS build
 
 # All toolchains and dependencies are supplied by the dep image.
 ENV GOOS=linux GOARCH=amd64 CGO_ENABLED=0
