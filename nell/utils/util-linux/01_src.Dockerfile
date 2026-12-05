@@ -10,4 +10,4 @@ RUN SERIES=$(printf '%s' "$VERSION" | cut -d. -f1-2) && \
     tar -xJf - -C /src/util-linux --strip-components=1 || { cat /tmp/util-linux-wget.err >&2; exit 1; }
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

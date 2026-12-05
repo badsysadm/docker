@@ -9,4 +9,4 @@ RUN mkdir -p /src/diffutils /src/target && \
     tar -xJf - -C /src/diffutils --strip-components=1 || { cat /tmp/diffutils-wget.err >&2; exit 1; }
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

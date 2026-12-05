@@ -8,4 +8,4 @@ RUN git clone -q --single-branch --branch "glibc-${VERSION}" --depth 1 \
     https://sourceware.org/git/glibc.git /src/glibc
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

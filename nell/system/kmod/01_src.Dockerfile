@@ -10,4 +10,4 @@ RUN git clone -q --single-branch --branch "v${VERSION}" --depth 1 \
     https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git /src/kmod
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

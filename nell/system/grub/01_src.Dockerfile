@@ -15,4 +15,4 @@ RUN mkdir -p /src/grub /src/efivar /src/lvm2 /src/target && \
     tar -xzf - -C /src/lvm2 --strip-components=1 || { cat /tmp/lvm2-wget.err >&2; exit 1; }
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

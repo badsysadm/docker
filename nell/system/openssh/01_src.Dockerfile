@@ -11,4 +11,4 @@ RUN MAJOR_MINOR=$(echo ${VERSION} | cut -d'p' -f1 | tr '.' '_') && \
         https://github.com/openssh/openssh-portable.git /src/openssh
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

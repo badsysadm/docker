@@ -8,4 +8,4 @@ RUN git clone -q --single-branch --branch "${VERSION}" --depth 1 \
     https://salsa.debian.org/apt-team/apt.git /src/apt
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

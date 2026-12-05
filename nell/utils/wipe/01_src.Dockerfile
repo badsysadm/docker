@@ -9,4 +9,4 @@ RUN mkdir -p /src/target && \
         https://github.com/berke/wipe.git /src/wipe
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

@@ -9,4 +9,4 @@ RUN mkdir -p /src/sudo /src/target && \
     tar -xzf - -C /src/sudo --strip-components=1 || { cat /tmp/sudo-wget.err >&2; exit 1; }
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

@@ -9,4 +9,4 @@ RUN BRANCH="openssl-${VERSION}" && \
         https://github.com/openssl/openssl.git /src/openssl
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

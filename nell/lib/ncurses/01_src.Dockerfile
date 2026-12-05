@@ -9,4 +9,4 @@ RUN mkdir -p /src/ncurses && \
     tar -xzf - -C /src/ncurses --strip-components=1 || { cat /tmp/ncurses-wget.err >&2; exit 1; }
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

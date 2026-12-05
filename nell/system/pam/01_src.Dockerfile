@@ -9,4 +9,4 @@ RUN mkdir -p /src/pam /src/target && \
     tar -xJf - -C /src/pam --strip-components=1 || { cat /tmp/pam-wget.err >&2; exit 1; }
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

@@ -9,4 +9,4 @@ RUN mkdir -p /src/strace /src/target && \
     tar -xJf - -C /src/strace --strip-components=1 || { cat /tmp/strace-wget.err >&2; exit 1; }
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

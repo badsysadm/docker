@@ -10,4 +10,4 @@ RUN git clone -q --single-branch --branch "v${VERSION}" --depth 1 \
 RUN mkdir -p /src/xzutils/.build /src/target
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

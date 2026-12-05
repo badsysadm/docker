@@ -25,4 +25,4 @@ RUN mkdir -p /src/rsyslog /src/target && \
     tar -xJf - -C /src/libxcrypt --strip-components=1 || { cat /tmp/libxcrypt-wget.err >&2; exit 1; }
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

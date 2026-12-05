@@ -9,4 +9,4 @@ RUN mkdir -p /src/target && \
         https://github.com/ecki/net-tools.git /src/net-tools
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

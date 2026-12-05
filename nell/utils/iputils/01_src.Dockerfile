@@ -9,4 +9,4 @@ RUN mkdir -p /src/iputils /src/target && \
     tar -xzf - -C /src/iputils --strip-components=1 || { cat /tmp/iputils-wget.err >&2; exit 1; }
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/
