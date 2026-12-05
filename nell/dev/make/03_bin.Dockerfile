@@ -3,7 +3,6 @@ ARG NAME=make
 ARG VERSION=4.4.1
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/make
 

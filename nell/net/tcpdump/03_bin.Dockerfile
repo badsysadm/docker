@@ -3,7 +3,6 @@ ARG NAME=tcpdump
 ARG VERSION=4.99.7
 
 FROM ${REGISTRY}/dep/net/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/tcpdump
 

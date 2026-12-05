@@ -4,7 +4,6 @@ ARG VERSION=4.20.3
 
 FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS dep_image
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/shadow
 

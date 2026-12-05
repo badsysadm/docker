@@ -3,7 +3,6 @@ ARG NAME=mc
 ARG VERSION=4.8.33
 
 FROM ${REGISTRY}/dep/tui/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/mc
 

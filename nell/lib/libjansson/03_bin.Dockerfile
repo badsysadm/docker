@@ -3,7 +3,6 @@ ARG NAME=libjansson
 ARG VERSION=2.14.1
 
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/jansson
 

@@ -5,7 +5,6 @@ ARG VERSION=1.3-20260721
 FROM ${REGISTRY}/dep/usr/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/dialog
 

@@ -5,7 +5,6 @@ ARG VERSION=5.4.1
 FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/gawk
 

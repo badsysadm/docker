@@ -3,7 +3,6 @@ ARG NAME=calino
 ARG VERSION=0.42.0
 
 FROM ${REGISTRY}/dep/www/${NAME}:${VERSION} AS build
-ARG VERSION
 ARG CALINO_SELF_HOSTED=true
 
 COPY debian/patches /src/patches/

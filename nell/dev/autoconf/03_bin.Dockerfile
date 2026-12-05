@@ -3,7 +3,6 @@ ARG NAME=autoconf
 ARG VERSION=2.73
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/autoconf
 

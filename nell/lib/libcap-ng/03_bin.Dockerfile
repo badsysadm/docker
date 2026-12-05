@@ -3,7 +3,6 @@ ARG NAME=libcap-ng
 ARG VERSION=0.8.5
 
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/libcap-ng
 

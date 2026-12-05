@@ -3,7 +3,6 @@ ARG NAME=debootstrap
 ARG VERSION=1.0.145
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/debootstrap
 COPY patches/nell-inrelease-trailing-whitespace.patch /src/patches/nell-inrelease-trailing-whitespace.patch

@@ -3,7 +3,6 @@ ARG NAME=libssh2
 ARG VERSION=1.11.1
 
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/libssh2
 

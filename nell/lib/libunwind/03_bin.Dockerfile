@@ -3,7 +3,6 @@ ARG NAME=libunwind
 ARG VERSION=1.8.3
 
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/libunwind
 

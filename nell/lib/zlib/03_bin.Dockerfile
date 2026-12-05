@@ -4,7 +4,6 @@ ARG VERSION=1.3.1
 
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS dep_image
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/zlib
 

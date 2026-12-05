@@ -3,7 +3,6 @@ ARG NAME=debhelper
 ARG VERSION=14.5
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/debhelper
 

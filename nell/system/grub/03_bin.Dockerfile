@@ -5,7 +5,6 @@ ARG VERSION=2.14
 FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/efivar
 

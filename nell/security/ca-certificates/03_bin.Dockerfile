@@ -3,7 +3,6 @@ ARG NAME=ca-certificates
 ARG VERSION=2026-11-05
 
 FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS build
-ARG VERSION
 
 RUN install -D -m 0644 \
     /src/ca-certificates/cacert.pem \

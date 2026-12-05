@@ -5,7 +5,6 @@ ARG VERSION=3.6.5
 FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 ARG SOURCE_DATE_EPOCH=0
 
 WORKDIR /src/openssl

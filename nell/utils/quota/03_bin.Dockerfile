@@ -4,7 +4,6 @@ ARG VERSION=4.11
 
 FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/quota
 

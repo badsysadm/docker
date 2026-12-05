@@ -10,8 +10,6 @@ FROM ${REGISTRY}/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
 FROM ${REGISTRY}/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
 FROM ${REGISTRY}/get/dep:latest AS build
 
-ARG OPENSSL_VERSION
-
 COPY debian ./debian/
 RUN apt-get -qq update
 RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"'

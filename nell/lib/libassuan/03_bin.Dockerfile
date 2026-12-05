@@ -3,7 +3,6 @@ ARG NAME=libassuan
 ARG VERSION=3.0.2
 
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/libassuan
 RUN ./autogen.sh

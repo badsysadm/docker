@@ -3,7 +3,6 @@ ARG NAME=libxxhash
 ARG VERSION=0.8.3
 
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/xxhash
 

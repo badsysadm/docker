@@ -5,7 +5,6 @@ ARG VERSION=2.42.2
 FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/util-linux
 

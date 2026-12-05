@@ -3,7 +3,6 @@ ARG NAME=binary-security-check
 ARG VERSION=1.3.1
 
 FROM ${REGISTRY}/dep/test/${NAME}:${VERSION} AS build
-ARG VERSION
 
 ENV CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup
 ENV PATH=/opt/cargo/bin:${PATH}

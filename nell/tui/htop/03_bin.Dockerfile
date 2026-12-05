@@ -3,7 +3,6 @@ ARG NAME=htop
 ARG VERSION=3.5.3
 
 FROM ${REGISTRY}/dep/tui/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/htop
 

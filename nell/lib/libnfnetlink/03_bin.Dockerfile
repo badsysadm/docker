@@ -3,7 +3,6 @@ ARG NAME=libnfnetlink
 ARG VERSION=1.0.2
 
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/libnfnetlink
 

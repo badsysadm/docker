@@ -3,7 +3,6 @@ ARG NAME=libgpg-error
 ARG VERSION=1.61
 
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/libgpg-error
 RUN ./autogen.sh

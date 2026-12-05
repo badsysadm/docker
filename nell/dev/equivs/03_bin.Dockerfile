@@ -3,7 +3,6 @@ ARG NAME=equivs
 ARG VERSION=2.3.3
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/equivs
 

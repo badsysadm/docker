@@ -3,7 +3,6 @@ ARG NAME=jq
 ARG VERSION=1.8.2
 
 FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/jq
 

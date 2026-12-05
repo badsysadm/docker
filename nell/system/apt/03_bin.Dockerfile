@@ -5,7 +5,6 @@ ARG VERSION=3.3.8
 FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 ENV SOURCE_DATE_EPOCH=1700000000
 
 WORKDIR /src/apt

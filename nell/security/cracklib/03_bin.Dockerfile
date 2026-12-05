@@ -4,7 +4,6 @@ ARG VERSION=2.10.3
 
 FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS dep_image
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/cracklib
 

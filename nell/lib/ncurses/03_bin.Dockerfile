@@ -5,7 +5,6 @@ ARG VERSION=6.6
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/ncurses
 

@@ -3,7 +3,6 @@ ARG NAME=zstd
 ARG VERSION=1.6.0
 
 FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/zstd
 

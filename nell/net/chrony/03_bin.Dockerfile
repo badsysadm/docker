@@ -4,7 +4,6 @@ ARG VERSION=4.9
 
 FROM ${REGISTRY}/dep/net/${NAME}:${VERSION} AS dep_image
 FROM dep_image AS build
-ARG VERSION
 ARG SOURCE_DATE_EPOCH=946684800
 
 WORKDIR /src/chrony

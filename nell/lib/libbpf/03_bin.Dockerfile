@@ -3,7 +3,6 @@ ARG NAME=libbpf
 ARG VERSION=1.8.0
 
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/libbpf
 

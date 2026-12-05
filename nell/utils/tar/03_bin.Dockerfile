@@ -5,7 +5,6 @@ ARG VERSION=1.35
 FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 ARG FORCE_UNSAFE_CONFIGURE=1
 
 WORKDIR /src/tar

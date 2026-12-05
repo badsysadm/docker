@@ -5,7 +5,6 @@ ARG VERSION=0.4b56
 FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/dump
 

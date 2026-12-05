@@ -3,7 +3,6 @@ ARG NAME=pciutils
 ARG VERSION=3.15.0
 
 FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/pciutils
 RUN make -j$(nproc) \

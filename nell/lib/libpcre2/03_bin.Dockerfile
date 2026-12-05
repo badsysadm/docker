@@ -3,7 +3,6 @@ ARG NAME=libpcre2
 ARG VERSION=10.49
 
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/pcre2
 

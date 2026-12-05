@@ -3,7 +3,6 @@ ARG NAME=quilt
 ARG VERSION=0.69
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/quilt
 

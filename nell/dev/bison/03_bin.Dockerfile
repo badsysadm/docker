@@ -3,7 +3,6 @@ ARG NAME=bison
 ARG VERSION=3.8.2
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/bison
 

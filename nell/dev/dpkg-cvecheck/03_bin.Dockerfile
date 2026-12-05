@@ -3,7 +3,6 @@ ARG NAME=dpkg-cvecheck
 ARG VERSION=0.1.0
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/dpkg-cvecheck
 RUN make install DESTDIR=/src/target

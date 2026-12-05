@@ -3,7 +3,6 @@ ARG NAME=gnupg
 ARG VERSION=2.5.24
 
 FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/gnupg
 RUN ./autogen.sh

@@ -3,7 +3,6 @@ ARG NAME=hyperfine
 ARG VERSION=2.0.0
 
 FROM ${REGISTRY}/dep/test/${NAME}:${VERSION} AS build
-ARG VERSION
 
 ENV CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup
 ENV PATH=/opt/cargo/bin:${PATH}

@@ -3,7 +3,6 @@ ARG NAME=ethtool
 ARG VERSION=7.2
 
 FROM ${REGISTRY}/dep/net/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/ethtool
 

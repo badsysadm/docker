@@ -3,7 +3,6 @@ ARG NAME=nghttp2
 ARG VERSION=1.71.0
 
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/nghttp2
 

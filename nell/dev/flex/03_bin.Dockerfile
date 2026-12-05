@@ -3,7 +3,6 @@ ARG NAME=flex
 ARG VERSION=2.6.4
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/flex
 

@@ -3,7 +3,6 @@ ARG NAME=meson
 ARG VERSION=1.12.1
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/meson
 

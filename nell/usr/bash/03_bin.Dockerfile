@@ -5,7 +5,6 @@ ARG VERSION=5.3
 FROM ${REGISTRY}/dep/usr/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/bash
 

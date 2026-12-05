@@ -3,7 +3,6 @@ ARG NAME=which
 ARG VERSION=2.25
 
 FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/which
 

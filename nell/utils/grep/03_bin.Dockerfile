@@ -3,7 +3,6 @@ ARG NAME=grep
 ARG VERSION=3.12
 
 FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/grep
 

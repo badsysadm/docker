@@ -5,7 +5,6 @@ ARG VERSION=9.5
 FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 ARG FORCE_UNSAFE_CONFIGURE=1
 
 WORKDIR /src/coreutils

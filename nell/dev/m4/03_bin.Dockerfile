@@ -3,7 +3,6 @@ ARG NAME=m4
 ARG VERSION=1.4.21
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/m4
 

@@ -3,7 +3,6 @@ ARG NAME=git
 ARG VERSION=2.56.0
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/git
 

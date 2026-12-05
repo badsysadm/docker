@@ -3,7 +3,6 @@ ARG NAME=bats
 ARG VERSION=1.14.0
 
 FROM ${REGISTRY}/dep/test/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/bats-core
 

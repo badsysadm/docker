@@ -3,7 +3,6 @@ ARG NAME=npth
 ARG VERSION=1.8
 
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/npth
 RUN ./autogen.sh

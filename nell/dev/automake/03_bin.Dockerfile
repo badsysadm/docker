@@ -3,7 +3,6 @@ ARG NAME=automake
 ARG VERSION=1.19
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/automake
 

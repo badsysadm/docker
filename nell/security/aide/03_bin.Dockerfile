@@ -5,7 +5,6 @@ ARG VERSION=0.19.4
 FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/aide
 

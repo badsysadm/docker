@@ -3,7 +3,6 @@ ARG NAME=nano
 ARG VERSION=9.2
 
 FROM ${REGISTRY}/dep/usr/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/nano
 RUN find . -type f \( -name "configure" -o -name "Makefile.in" -o -name "aclocal.m4" \) -exec touch {} +

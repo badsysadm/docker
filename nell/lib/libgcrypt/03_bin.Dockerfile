@@ -3,7 +3,6 @@ ARG NAME=libgcrypt
 ARG VERSION=1.12.4
 
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/libgcrypt
 RUN ./autogen.sh

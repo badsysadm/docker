@@ -3,7 +3,6 @@ ARG NAME=gettext
 ARG VERSION=1.0
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/gettext
 

@@ -5,7 +5,6 @@ ARG VERSION=5.8.5
 FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/xzutils
 RUN cmake -B build \

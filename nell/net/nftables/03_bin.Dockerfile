@@ -5,7 +5,6 @@ ARG VERSION=1.1.7
 FROM ${REGISTRY}/dep/net/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 ARG SOURCE_DATE_EPOCH=0
 
 WORKDIR /src/nftables

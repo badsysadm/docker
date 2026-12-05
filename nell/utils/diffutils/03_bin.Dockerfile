@@ -5,7 +5,6 @@ ARG VERSION=3.12
 FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/diffutils
 

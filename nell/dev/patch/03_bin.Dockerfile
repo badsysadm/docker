@@ -3,7 +3,6 @@ ARG NAME=patch
 ARG VERSION=2.8.1
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/patch
 

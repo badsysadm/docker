@@ -3,7 +3,6 @@ ARG NAME=tree
 ARG VERSION=2.3.2
 
 FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/tree
 

@@ -3,7 +3,6 @@ ARG NAME=audit
 ARG VERSION=4.2.1
 
 FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/audit
 

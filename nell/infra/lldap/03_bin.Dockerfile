@@ -3,7 +3,6 @@ ARG NAME=lldap
 ARG VERSION=0.6.3
 
 FROM ${REGISTRY}/dep/infra/${NAME}:${VERSION} AS build
-ARG VERSION
 
 ENV CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup
 ENV PATH=/opt/cargo/bin:${PATH}

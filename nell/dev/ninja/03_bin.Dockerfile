@@ -3,7 +3,6 @@ ARG NAME=ninja
 ARG VERSION=1.13.2
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/ninja
 

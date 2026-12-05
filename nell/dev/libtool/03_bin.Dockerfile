@@ -3,7 +3,6 @@ ARG NAME=libtool
 ARG VERSION=2.6.2
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/libtool
 

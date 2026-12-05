@@ -3,7 +3,6 @@ ARG NAME=libksba
 ARG VERSION=1.8.1
 
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/libksba
 RUN ./autogen.sh

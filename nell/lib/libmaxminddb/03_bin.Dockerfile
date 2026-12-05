@@ -3,7 +3,6 @@ ARG NAME=libmaxminddb
 ARG VERSION=1.14.1
 
 FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/libmaxminddb
 

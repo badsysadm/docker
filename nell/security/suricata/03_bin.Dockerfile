@@ -3,7 +3,6 @@ ARG NAME=suricata
 ARG VERSION=8.0.8
 
 FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/suricata
 ENV CARGO_NET_OFFLINE=true

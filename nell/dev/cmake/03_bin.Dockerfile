@@ -3,7 +3,6 @@ ARG NAME=cmake
 ARG VERSION=4.5.1
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
-ARG VERSION
 
 WORKDIR /src/cmake
 
