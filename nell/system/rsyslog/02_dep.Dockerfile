@@ -4,8 +4,10 @@ ARG LIBSSH2_VERSION=1.11.1
 ARG NGHTTP2_VERSION=1.71.0
 ARG ZLIB_VERSION=1.3.1
 ARG ZSTD_VERSION=1.6.0
+ARG OPENSSL_VERSION=3.6.5
 
 FROM oci.badsysadm.local:80/src/system/rsyslog:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
 FROM oci.badsysadm.local:80/bin/net/curl:${CURL_VERSION} AS curl_image
 FROM oci.badsysadm.local:80/bin/lib/libssh2:${LIBSSH2_VERSION} AS libssh2_image
 FROM oci.badsysadm.local:80/bin/lib/nghttp2:${NGHTTP2_VERSION} AS nghttp2_image
@@ -35,16 +37,16 @@ COPY --from=zstd_image /target/usr/lib/pkgconfig/libzstd.pc /usr/local/static/li
 RUN sed -i 's|^prefix=/usr$|prefix=/usr/local/static|' \
         /usr/local/static/lib/pkgconfig/libzstd.pc
 
-COPY --from=oci.badsysadm.local:80/bin/security/openssl:3.6.5 \
+COPY --from=openssl_image \
     /target/usr/lib64/libcrypto.a \
     /target/usr/lib64/libssl.a \
     /usr/local/lib64/
 
-COPY --from=oci.badsysadm.local:80/bin/security/openssl:3.6.5 \
+COPY --from=openssl_image \
     /target/usr/include/openssl \
     /usr/local/include/openssl
 
-COPY --from=oci.badsysadm.local:80/bin/security/openssl:3.6.5 \
+COPY --from=openssl_image \
     /target/usr/lib64/pkgconfig \
     /usr/local/lib64/pkgconfig
 

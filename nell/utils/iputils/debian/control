@@ -5,6 +5,7 @@ Build-Depends: debhelper-compat (= 13), build-essential, pkg-config, gettext, me
 
 Package: iputils
 Architecture: amd64
-Static-Built-Using: gcc, libcap-dev, libidn2-dev, libunistring-dev
+Static-Built-Using: gcc-14 (= 14.2.0-19), libcap2 (= 1:2.75-10+deb13u1),
+ libidn2 (= 2.3.8-2), libunistring (= 1.3-2)
 Depends: ${shlibs:Depends}
 Description: iputils binaries and tools

@@ -23,7 +23,8 @@ Build-Depends:
 
 Package: dpkg
 Architecture: amd64
-Static-Built-Using: gcc
+Static-Built-Using: gcc-14 (= 14.2.0-19), bzip2 (= 1.0.8), liblz4 (= 1.10.0),
+ libmd (= 1.3.0), xzutils (= 5.8.5), zlib (= 1.3.1), zstd (= 1.6.0)
 Depends: ${shlibs:Depends}, bash
 Recommends:
  dpkg-query (= ${binary:Version}),

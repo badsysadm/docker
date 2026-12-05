@@ -3,7 +3,14 @@ ARG SASL_VERSION=2.1.28
 ARG OPENLDAP_VERSION=2.6.15
 
 
+ARG OPENSSL_VERSION=3.6.5
+ARG ZLIB_VERSION=1.3.1
+ARG ZSTD_VERSION=1.6.0
+
 FROM oci.badsysadm.local:80/src/security/krb5:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
+FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
+FROM oci.badsysadm.local:80/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
 
 
 FROM oci.badsysadm.local:80/get/source:latest AS deps_src
@@ -12,12 +19,10 @@ ARG SASL_VERSION
 ARG OPENLDAP_VERSION
 
 RUN mkdir -p /src/cyrus-sasl /src/openldap && \
-    wget -qO- \
-        https://github.com/cyrusimap/cyrus-sasl/releases/download/cyrus-sasl-${SASL_VERSION}/cyrus-sasl-${SASL_VERSION}.tar.gz | \
-        tar -xzf - -C /src/cyrus-sasl --strip-components=1 && \
-    wget -qO- \
-        https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-${OPENLDAP_VERSION}.tgz | \
-        tar -xzf - -C /src/openldap --strip-components=1
+    wget --tries=3 -nv -O- "https://github.com/cyrusimap/cyrus-sasl/releases/download/cyrus-sasl-${SASL_VERSION}/cyrus-sasl-${SASL_VERSION}.tar.gz" 2>/tmp/cyrus-sasl-wget.err | \
+    tar -xzf - -C /src/cyrus-sasl --strip-components=1 || { cat /tmp/cyrus-sasl-wget.err >&2; exit 1; } && \
+    wget --tries=3 -nv -O- "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-${OPENLDAP_VERSION}.tgz" 2>/tmp/openldap-wget.err | \
+    tar -xzf - -C /src/openldap --strip-components=1 || { cat /tmp/openldap-wget.err >&2; exit 1; }
 
 
 FROM oci.badsysadm.local:80/get/dep:latest AS dep_base
@@ -30,6 +35,18 @@ RUN mk-build-deps \
         --remove \
         --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' \
         debian/control
+
+COPY --from=openssl_image /target/usr/include/openssl/ /usr/include/openssl/
+COPY --from=openssl_image /target/usr/lib64/libssl.a /usr/lib/x86_64-linux-gnu/libssl.a
+COPY --from=openssl_image /target/usr/lib64/libcrypto.a /usr/lib/x86_64-linux-gnu/libcrypto.a
+
+COPY --from=zlib_image /target/usr/include/ /usr/include/
+COPY --from=zlib_image /target/usr/lib/x86_64-linux-gnu/libz.a /usr/lib/x86_64-linux-gnu/libz.a
+COPY --from=zlib_image /target/usr/lib/x86_64-linux-gnu/pkgconfig/zlib.pc /usr/lib/x86_64-linux-gnu/pkgconfig/zlib.pc
+
+COPY --from=zstd_image /target/usr/include/ /usr/include/
+COPY --from=zstd_image /target/usr/lib/libzstd.a /usr/lib/x86_64-linux-gnu/libzstd.a
+COPY --from=zstd_image /target/usr/lib/pkgconfig/libzstd.pc /usr/lib/pkgconfig/libzstd.pc
 
 COPY --from=src_image /src/ /src/
 

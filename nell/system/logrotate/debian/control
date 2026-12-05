@@ -8,6 +8,6 @@ Build-Depends:
 
 Package: logrotate
 Architecture: amd64
-Static-Built-Using: gcc, libpopt-dev
+Static-Built-Using: gcc-14 (= 14.2.0-19), popt (= 1.19+dfsg-2)
 Depends: ${shlibs:Depends}
 Description: log file rotation utility

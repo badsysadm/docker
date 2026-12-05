@@ -8,6 +8,6 @@ Build-Depends:
 
 Package: acl
 Architecture: amd64
-Static-Built-Using: gcc, libattr1-dev
+Static-Built-Using: gcc-14 (= 14.2.0-19), attr (= 1:2.5.2-3)
 Depends: ${shlibs:Depends}
 Description: POSIX access control list utilities and library

@@ -1,6 +1,6 @@
 ARG VERSION=9.5
 
-FROM oci.badsysadm.local:80/src/usr/coreutils:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/utils/coreutils:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

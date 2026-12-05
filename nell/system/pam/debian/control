@@ -9,12 +9,10 @@ Build-Depends:
  bison,
  flex,
  meson,
- ninja-build,
- libaudit-dev,
- libcap-ng-dev
+ ninja-build
 
 Package: pam
 Architecture: amd64
-Static-Built-Using: gcc, libaudit-dev, libcap-ng-dev
+Static-Built-Using: gcc-14 (= 14.2.0-19), audit (= 4.2.1), libcap-ng (= 0.8.5)
 Depends: ${shlibs:Depends}
 Description: Linux Pluggable Authentication Modules

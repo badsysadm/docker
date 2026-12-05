@@ -20,8 +20,10 @@ ARG DBUS_VERSION=1.16.2
 ARG ZLIB_VERSION=1.3.1
 ARG ZSTD_VERSION=1.6.0
 ARG XZUTILS_VERSION=5.8.5
+ARG PAM_VERSION=1.7.2
 
 FROM oci.badsysadm.local:80/src/system/systemd:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/bin/system/pam:${PAM_VERSION} AS pam_image
 FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
 FROM oci.badsysadm.local:80/bin/lib/libgcrypt:${LIBGCRYPT_VERSION} AS libgcrypt_image
 FROM oci.badsysadm.local:80/bin/lib/libgpg-error:${LIBGPG_ERROR_VERSION} AS libgpg_error_image
@@ -128,5 +130,11 @@ COPY --from=libgpg_error_image /target/usr/lib/pkgconfig/gpg-error.pc /usr/lib/p
 COPY --from=util_linux_image /target/usr/lib/pkgconfig/blkid.pc /usr/lib/pkgconfig/blkid.pc
 COPY --from=util_linux_image /target/usr/lib/pkgconfig/mount.pc /usr/lib/pkgconfig/mount.pc
 COPY --from=util_linux_image /target/usr/lib/pkgconfig/fdisk.pc /usr/lib/pkgconfig/fdisk.pc
+
+COPY --from=pam_image /target/usr/include/security/ /usr/include/security/
+COPY --from=pam_image /target/usr/lib64/libpam*.so* /usr/lib/x86_64-linux-gnu/
+COPY --from=pam_image /target/usr/lib64/pkgconfig/ /usr/lib/x86_64-linux-gnu/pkgconfig/
+RUN sed -i 's|^libdir=.*|libdir=/usr/lib/x86_64-linux-gnu|' \
+        /usr/lib/x86_64-linux-gnu/pkgconfig/pam*.pc
 
 COPY --from=src_image /src/ /src

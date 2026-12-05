@@ -5,12 +5,10 @@ Build-Depends:
  debhelper-compat (= 13),
  build-essential,
  perl,
- pkg-config,
- zlib1g-dev,
- libzstd-dev
+ pkg-config
 
 Package: openssl
 Architecture: amd64
-Static-Built-Using: gcc, zlib1g-dev, libzstd-dev
+Static-Built-Using: gcc-14 (= 14.2.0-19), zlib (= 1.3.1), zstd (= 1.6.0)
 Depends: ${shlibs:Depends}
 Description: OpenSSL cryptographic toolkit
