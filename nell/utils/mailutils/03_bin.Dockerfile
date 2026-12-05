@@ -23,7 +23,7 @@ RUN export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH}" && \
         --disable-build-servers \
         --disable-nls \
         --disable-pam \
-        --without-python \
+        --disable-python \
         --without-guile \
         --with-gdbm
 
