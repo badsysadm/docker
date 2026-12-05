@@ -9,6 +9,7 @@ ENV PATH=/opt/cargo/bin:${PATH}
 ENV CARGO_NET_OFFLINE=true
 
 WORKDIR /src/lldap
+
 RUN OPENSSL_STATIC=1 \
     OPENSSL_INCLUDE_DIR=/usr/local/include \
     OPENSSL_LIB_DIR=/usr/local/lib64 \
@@ -17,10 +18,12 @@ RUN OPENSSL_STATIC=1 \
     -p lldap -p lldap_migration_tool -p lldap_set_password
 
 WORKDIR /src/lldap/app
+
 RUN wasm-pack build --mode no-install --target web --release \
     && gzip -9 -n -k -f pkg/lldap_app_bg.wasm
 
 WORKDIR /src/lldap
+
 RUN install -D -m 0755 target/release/lldap /src/target/usr/sbin/lldap \
     && install -D -m 0755 target/release/lldap_migration_tool /src/target/usr/bin/lldap_migration_tool \
     && install -D -m 0755 target/release/lldap_set_password /src/target/usr/bin/lldap_set_password \
@@ -35,8 +38,10 @@ FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Light LDAP directory server and Web UI"
+
 COPY --from=build /src/target/ /target/

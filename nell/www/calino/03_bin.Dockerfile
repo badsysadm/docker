@@ -10,6 +10,7 @@ RUN git -C /src/calino apply /src/patches/_remove-product-metadata.patch
 RUN git -C /src/calino apply /src/patches/_runtime-config.patch
 
 WORKDIR /src/calino
+
 RUN pnpm exec vite build
 
 RUN mkdir -p /src/target/usr/share/calino
@@ -20,8 +21,10 @@ FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Static CalDAV and CardDAV web client"
+
 COPY --from=build /src/target/ /target/

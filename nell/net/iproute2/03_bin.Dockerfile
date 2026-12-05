@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=iproute2
 ARG VERSION=7.2.0
 
-FROM ${REGISTRY}/dep/net/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/net/${NAME}:${VERSION} AS build
 
 WORKDIR /src/iproute2
 
@@ -37,16 +35,17 @@ RUN make install \
     LDFLAGS="-static-libgcc -L/src/static-libs -Wl,--as-needed"
 
 RUN rm -rf \
-        /src/target/usr/share/man \
-        /src/target/usr/share/doc \
-        /src/target/usr/share/bash-completion \
-        /src/target/usr/include && \
+    /src/target/usr/share/doc \
+    /src/target/usr/share/man \
+    /src/target/usr/share/bash-completion \
+    /src/target/usr/include && \
     rm -f /src/target/sbin/routel
 
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"

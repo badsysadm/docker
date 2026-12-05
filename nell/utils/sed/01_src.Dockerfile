@@ -9,4 +9,4 @@ RUN mkdir -p /src/sed /src/target && \
     tar -xJf - -C /src/sed --strip-components=1 || { cat /tmp/sed-wget.err >&2; exit 1; }
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

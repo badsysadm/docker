@@ -16,7 +16,7 @@ FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update
-RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"'
+RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
 
 COPY --from=bzip2_image /target/usr/include/bzlib.h /usr/include/bzlib.h
 COPY --from=bzip2_image /target/usr/lib/libbz2.a /usr/lib/x86_64-linux-gnu/libbz2.a
@@ -38,4 +38,4 @@ COPY --from=util_linux_image /target/usr/include/uuid/ /usr/include/uuid/
 COPY --from=util_linux_image /target/usr/lib/libuuid.a /usr/lib/x86_64-linux-gnu/libuuid.a
 COPY --from=util_linux_image /target/usr/lib/pkgconfig/uuid.pc /usr/lib/pkgconfig/uuid.pc
 
-COPY --from=src_image /src/ /src
+COPY --from=src_image /src/ /src/

@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=mailutils
 ARG VERSION=3.21
 
-FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS build
 ARG SOURCE_DATE_EPOCH=0
 
 WORKDIR /src/mailutils
@@ -41,15 +39,16 @@ RUN make -j$(nproc)
 RUN make install DESTDIR=/src/target
 
 RUN rm -rf \
-        /src/target/usr/share/doc \
-        /src/target/usr/share/man \
-        /src/target/usr/share/info \
-        /src/target/usr/share/locale
+    /src/target/usr/share/doc \
+    /src/target/usr/share/man \
+    /src/target/usr/share/info \
+    /src/target/usr/share/locale
 
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"

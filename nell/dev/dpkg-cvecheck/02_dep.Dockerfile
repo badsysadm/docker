@@ -8,12 +8,10 @@ ARG VERSION
 
 COPY --from=src_image /src/ /src/
 WORKDIR /src/dpkg-cvecheck
-COPY debian/ ./debian/
+COPY debian ./debian/
 RUN sed -i "1s/@VERSION@/${VERSION}/" debian/changelog
 
 RUN apt-get -qq update && \
-    mk-build-deps --install --remove \
-        --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' \
-        debian/control
+    mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
 
 RUN make build

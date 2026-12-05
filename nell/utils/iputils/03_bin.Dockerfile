@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=iputils
 ARG VERSION=20250605
 
-FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS build
 
 WORKDIR /src/iputils
 
@@ -30,8 +28,10 @@ FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="IPUtils binaries and tools"
+
 COPY --from=build /src/target/ /target/

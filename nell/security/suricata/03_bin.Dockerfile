@@ -67,13 +67,14 @@ RUN rm -rf \
     /src/target/usr/lib/*.la \
     /src/target/usr/lib64/*.la
 
-
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Suricata network intrusion detection and prevention engine"
+
 COPY --from=build /src/target/ /target/

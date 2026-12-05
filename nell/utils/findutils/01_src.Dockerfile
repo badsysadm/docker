@@ -9,4 +9,4 @@ RUN mkdir -p /src/findutils /src/target && \
     tar -xJf - -C /src/findutils --strip-components=1 || { cat /tmp/findutils-wget.err >&2; exit 1; }
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

@@ -9,4 +9,4 @@ RUN mkdir -p /src/tar /src/target && \
     tar -xzf - -C /src/tar --strip-components=1 || { cat /tmp/tar-wget.err >&2; exit 1; }
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

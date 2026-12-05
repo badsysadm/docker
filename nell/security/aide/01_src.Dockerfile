@@ -9,4 +9,4 @@ RUN mkdir -p /src/aide /src/target && \
     tar -xzf - -C /src/aide --strip-components=1 || { cat /tmp/aide-wget.err >&2; exit 1; }
 
 FROM scratch
-COPY --from=build /src/ /src
+COPY --from=build /src/ /src/

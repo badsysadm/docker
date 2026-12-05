@@ -4,7 +4,6 @@ ARG VERSION=1.22.2
 ARG SASL_VERSION=2.1.28
 ARG OPENLDAP_VERSION=2.6.15
 
-
 ARG OPENSSL_VERSION=3.6.5
 ARG ZLIB_VERSION=1.3.1
 ARG ZSTD_VERSION=1.6.0
@@ -14,9 +13,7 @@ FROM ${REGISTRY}/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
 FROM ${REGISTRY}/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
 FROM ${REGISTRY}/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
 
-
 FROM ${REGISTRY}/get/source:latest AS deps_src
-
 ARG SASL_VERSION
 ARG OPENLDAP_VERSION
 
@@ -26,17 +23,11 @@ RUN mkdir -p /src/cyrus-sasl /src/openldap && \
     wget --tries=3 -nv -O- "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-${OPENLDAP_VERSION}.tgz" 2>/tmp/openldap-wget.err | \
     tar -xzf - -C /src/openldap --strip-components=1 || { cat /tmp/openldap-wget.err >&2; exit 1; }
 
-
 FROM ${REGISTRY}/get/dep:latest AS dep_base
 
 COPY debian ./debian/
-
 RUN apt-get -qq update
-RUN mk-build-deps \
-        --install \
-        --remove \
-        --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' \
-        debian/control
+RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
 
 COPY --from=openssl_image /target/usr/include/openssl/ /usr/include/openssl/
 COPY --from=openssl_image /target/usr/lib64/libssl.a /usr/lib/x86_64-linux-gnu/libssl.a
@@ -52,12 +43,10 @@ COPY --from=zstd_image /target/usr/lib/pkgconfig/libzstd.pc /usr/lib/pkgconfig/l
 
 COPY --from=src_image /src/ /src/
 
-
 FROM dep_base AS deps_builder
 
 COPY --from=deps_src /src/cyrus-sasl/ /build-src/cyrus-sasl/
 COPY --from=deps_src /src/openldap/ /build-src/openldap/
-
 
 # ----------------------------------------------------------------------
 # Bootstrap krb5
@@ -84,7 +73,6 @@ RUN mkdir -p /build/krb5-bootstrap && \
         --without-keyutils && \
     make -j$(nproc) && \
     make install
-
 
 # ----------------------------------------------------------------------
 # Cyrus SASL
@@ -194,7 +182,6 @@ RUN find /opt/deps -name '*.la' -delete && \
         /opt/deps/sbin \
         /opt/deps/share \
         /opt/deps/lib/sasl2
-
 
 # ----------------------------------------------------------------------
 # Итоговый образ зависимостей

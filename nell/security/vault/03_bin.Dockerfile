@@ -13,20 +13,24 @@ COPY debian/patches /src/patches/
 RUN git -C /src/vault apply /src/patches/_ui-reproducible-build.patch
 
 WORKDIR /src/vault/ui
+
 RUN pnpm run build
 
 WORKDIR /src/vault
+
 RUN mkdir -p /src/target/usr/bin \
     && go build -mod=vendor -trimpath -buildvcs=false \
-       -tags "vault ui" \
-       -o /src/target/usr/bin/vault ./command/server/cmd
+        -tags "vault ui" \
+        -o /src/target/usr/bin/vault ./command/server/cmd
 
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="HashiCorp Vault server with embedded Web UI"
+
 COPY --from=build /src/target/ /target/

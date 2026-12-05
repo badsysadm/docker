@@ -2,9 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=dpkg
 ARG VERSION=1.22.22
 
-FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS dep_image
-
-FROM dep_image AS build
+FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/dpkg
@@ -66,15 +64,20 @@ RUN set -- -M Dpkg; \
         mv "/src/target/usr/bin/${name}.par" "/src/target/usr/bin/${name}" || exit 1; \
     done
 
-RUN rm -rf /src/target/usr/share/man /src/target/usr/share/info /src/target/usr/share/doc
+RUN rm -rf \
+    /src/target/usr/share/doc \
+    /src/target/usr/share/man \
+    /src/target/usr/share/info
 RUN find /src/target -type f -name '*.la' -delete
 
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Low-level package manager"
+
 COPY --from=build /src/target/ /target/

@@ -53,7 +53,7 @@ ARG VERSION
 COPY debian ./debian/
 RUN sed -i "1s/@VERSION@/${VERSION}/" debian/changelog
 RUN apt-get -qq update
-RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"'
+RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
 
 COPY --from=openssl_image /target/usr/include/ /usr/include/
 COPY --from=acl_image /target/usr/include/ /usr/include/
@@ -141,4 +141,4 @@ RUN ln -sfn libpam.so.0.85.1 /usr/lib/x86_64-linux-gnu/libpam.so.0 && \
     sed -i 's|^libdir=.*|libdir=/usr/lib/x86_64-linux-gnu|' \
         /usr/lib/x86_64-linux-gnu/pkgconfig/pam.pc
 
-COPY --from=src_image /src/ /src
+COPY --from=src_image /src/ /src/

@@ -45,4 +45,4 @@ COPY --from=pam_image /target/usr/lib64/pkgconfig/ /usr/lib/x86_64-linux-gnu/pkg
 RUN sed -i 's|^libdir=.*|libdir=/usr/lib/x86_64-linux-gnu|' \
         /usr/lib/x86_64-linux-gnu/pkgconfig/pam*.pc
 
-COPY --from=src_image /src/ /src
+COPY --from=src_image /src/ /src/

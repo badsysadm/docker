@@ -21,7 +21,7 @@ ARG VERSION
 COPY debian ./debian/
 RUN sed -i "1s/@VERSION@/${VERSION}/" debian/changelog
 RUN apt-get -qq update
-RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"'
+RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
 
 COPY --from=curl_image /target/usr/include/curl/ /usr/local/include/curl/
 COPY --from=curl_image /target/usr/lib/libcurl.a /usr/local/lib/libcurl.a
