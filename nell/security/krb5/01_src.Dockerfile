@@ -2,7 +2,6 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=krb5
 
 FROM ${REGISTRY}/get/source:latest AS build
-
 ARG VERSION=1.22.2
 
 RUN SERIES=$(printf '%s' "$VERSION" | cut -d. -f1-2) && \
