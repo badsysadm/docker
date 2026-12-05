@@ -51,6 +51,14 @@ RUN git clone -q --single-branch --branch "v${VERSION}" --depth 1 \
 Префикс `v` в имени тега используется только если он принят у конкретного
 upstream; в остальных случаях указывается `"${VERSION}"`.
 
+Во всех Dockerfile профиля указывается `ARG NAME` с именем проекта
+по умолчанию. При сборке через `make <project>` аргумент передаётся из
+имени цели. В `FROM` он подставляется в имя собственных образов проекта.
+
+`REGISTRY` в Makefile задаёт единый хост и порт реестра для образов
+NELL. `AUTHORS` задаёт значение метки `org.opencontainers.image.authors`.
+При прямой сборке Dockerfile используются значения по умолчанию из `ARG`.
+
 ### `02_dep.Dockerfile`
 
 Все аргументы, используемые в `FROM` (включая версии зависимостей),
@@ -58,12 +66,14 @@ upstream; в остальных случаях указывается `"${VERSIO
 не доступен для подстановки в `FROM` следующих стадий. Например:
 
 ```dockerfile
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=example
 ARG VERSION=1.0.0
 ARG ZLIB_VERSION=1.3.1
 
-FROM oci.badsysadm.local:80/src/lib/example:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/lib/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
+FROM ${REGISTRY}/get/dep:latest AS build
 ```
 
 При необходимости использовать аргумент в инструкциях конкретной стадии
@@ -112,6 +122,10 @@ COPY --from=build /src/target/ /target/
 ```
 
 ## Генерация Debian-пакетов (`04_deb.Dockerfile`)
+
+Поле `Maintainer` в `debian/control` использует подстановку
+`${nell:Authors}`. Этап `04_deb` передаёт значение `AUTHORS` через
+`dh_gencontrol -- "-Vnell:Authors=${AUTHORS}"`.
 
 Для проектов с Debian-пакетами **стандартное правило** — хранить
 `debian/changelog` в репозитории с маркером `@VERSION@` вместо

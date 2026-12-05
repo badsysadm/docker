@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=quilt
 ARG VERSION=0.69
 
-FROM oci.badsysadm.local:80/dep/dev/quilt:${VERSION} AS build
-ARG VERSION
+FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
 
 WORKDIR /src/quilt
 
@@ -23,9 +24,11 @@ RUN rm -rf \
     /src/target/usr/share/locale
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="quilt"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Quilt patch stack management tools"
 COPY --from=build /src/target/ /target/

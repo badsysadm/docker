@@ -1,6 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=checksec
 ARG VERSION=3.2.0
 
-FROM oci.badsysadm.local:80/dep/test/checksec:${VERSION} AS build
+FROM ${REGISTRY}/dep/test/${NAME}:${VERSION} AS build
 ARG VERSION
 
 ENV GOOS=linux GOARCH=amd64 CGO_ENABLED=0
@@ -14,9 +16,11 @@ RUN go build -mod=vendor -buildvcs=false -trimpath \
     -o /src/target/usr/bin/checksec .
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="checksec"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Executable hardening and security property checker"
 COPY --from=build /src/target/ /target/

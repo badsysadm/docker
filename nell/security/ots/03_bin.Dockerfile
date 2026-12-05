@@ -1,6 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=ots
 ARG VERSION=1.23.1
 
-FROM oci.badsysadm.local:80/dep/security/ots:${VERSION} AS build
+FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS build
 ARG VERSION
 
 ENV GOOS=linux GOARCH=amd64 CGO_ENABLED=0
@@ -19,9 +21,11 @@ RUN go build -mod=vendor -buildvcs=false -trimpath \
 RUN install -D -m 0755 ots /src/target/usr/bin/ots
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="ots"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="One-time secret sharing server with embedded Web UI"
 COPY --from=build /src/target/ /target/

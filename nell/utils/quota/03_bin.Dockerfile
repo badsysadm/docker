@@ -1,8 +1,9 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=quota
 ARG VERSION=4.11
 
-FROM oci.badsysadm.local:80/dep/utils/quota:${VERSION} AS dep_image
+FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/quota
 
@@ -38,9 +39,12 @@ RUN rm -rf \
     /src/target/usr/share/locale
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="quota"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG NAME
+ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Linux filesystem disk quota utilities"
 
 COPY --from=build /src/target/ /target/

@@ -1,9 +1,11 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=libksba
 ARG VERSION=1.8.1
 ARG LIBGPG_ERROR_VERSION=1.61
 
-FROM oci.badsysadm.local:80/src/lib/libksba:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/lib/libgpg-error:${LIBGPG_ERROR_VERSION} AS libgpg_error_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/lib/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/lib/libgpg-error:${LIBGPG_ERROR_VERSION} AS libgpg_error_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

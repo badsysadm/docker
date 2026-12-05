@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=fsverity-utils
 ARG VERSION=1.7
 
-FROM oci.badsysadm.local:80/dep/kernel/fsverity-utils:${VERSION} AS build
-ARG VERSION
+FROM ${REGISTRY}/dep/kernel/${NAME}:${VERSION} AS build
 
 WORKDIR /src/fsverity-utils
 
@@ -27,9 +28,11 @@ RUN rm -rf \
     /src/target/usr/share/locale
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="fsverity-utils"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="fs-verity command-line utility and libfsverity"
 COPY --from=build /src/target/ /target/

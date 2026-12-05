@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=debhelper
 ARG VERSION=14.5
 
-FROM oci.badsysadm.local:80/dep/dev/debhelper:${VERSION} AS build
-ARG VERSION
+FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
 
 WORKDIR /src/debhelper
 
@@ -34,9 +35,11 @@ RUN mkdir -p /src/target/usr/share/debhelper && \
         /src/target/usr/share/debhelper/
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="debhelper"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Debian dh and dh_* programs packaged with PAR::Packer"
 COPY --from=build /src/target/ /target/

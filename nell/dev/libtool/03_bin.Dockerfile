@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=libtool
 ARG VERSION=2.6.2
 
-FROM oci.badsysadm.local:80/dep/dev/libtool:${VERSION} AS build
-ARG VERSION
+FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
 
 WORKDIR /src/libtool
 
@@ -30,9 +31,11 @@ RUN rm -rf \
     find /src/target -type f -name '*.la' -delete
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="libtool"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="GNU Libtool and libltdl"
 COPY --from=build /src/target/ /target/

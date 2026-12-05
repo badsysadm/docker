@@ -1,4 +1,7 @@
-FROM oci.badsysadm.local:80/get/source:latest AS build
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=elfutils
+
+FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=0.196
 
 RUN mkdir -p /src/elfutils && \

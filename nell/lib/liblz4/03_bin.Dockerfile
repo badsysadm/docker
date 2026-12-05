@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=liblz4
 ARG VERSION=1.10.0
 
-FROM oci.badsysadm.local:80/dep/lib/liblz4:${VERSION} AS build
-ARG VERSION
+FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
 
 WORKDIR /src/lz4
 
@@ -19,9 +20,11 @@ RUN make -C programs install \
 RUN rm -rf /src/target/usr/share/man
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="liblz4"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="LZ4 static and shared compression libraries"
 COPY --from=build /src/target/ /target/

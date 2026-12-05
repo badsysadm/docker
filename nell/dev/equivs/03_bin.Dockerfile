@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=equivs
 ARG VERSION=2.3.3
 
-FROM oci.badsysadm.local:80/dep/dev/equivs:${VERSION} AS build
-ARG VERSION
+FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
 
 WORKDIR /src/equivs
 
@@ -21,9 +22,11 @@ RUN mkdir -p /src/target/usr/bin /src/target/usr/share/equivs && \
 RUN cp -a usr/share/equivs/. /src/target/usr/share/equivs/
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="equivs"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="equivs-build (PAR::Packer) and equivs-control (shell)"
 COPY --from=build /src/target/ /target/

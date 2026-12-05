@@ -1,6 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=cosign
 ARG VERSION=3.1.4
 
-FROM oci.badsysadm.local:80/dep/security/cosign:${VERSION} AS build
+FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS build
 ARG VERSION
 
 ENV GOOS=linux GOARCH=amd64 CGO_ENABLED=0
@@ -13,9 +15,11 @@ RUN mkdir -p /src/target/usr/bin && \
     -o /src/target/usr/bin/cosign ./cmd/cosign
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="cosign"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Sigstore Cosign artifact signing and verification"
 COPY --from=build /src/target/ /target/

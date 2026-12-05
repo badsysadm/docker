@@ -1,4 +1,7 @@
-FROM oci.badsysadm.local:80/get/source:latest AS build
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=bats
+
+FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=1.14.0
 ARG BATS_SUPPORT_VERSION=0.3.0
 ARG BATS_ASSERT_VERSION=2.2.4

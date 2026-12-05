@@ -1,9 +1,11 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=bison
 ARG VERSION=3.8.2
 ARG M4_VERSION=1.4.21
 
-FROM oci.badsysadm.local:80/src/dev/bison:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/dev/m4:${M4_VERSION} AS m4_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/dev/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/dev/m4:${M4_VERSION} AS m4_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

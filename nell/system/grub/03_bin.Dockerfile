@@ -1,9 +1,10 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=grub
 ARG VERSION=2.14
 
-FROM oci.badsysadm.local:80/dep/system/grub:${VERSION} AS dep_image
+FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/efivar
 
@@ -115,9 +116,12 @@ RUN rm -rf \
     /src/target/bios/usr/share/man
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="grub"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG NAME
+ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="GRUB x86_64 EFI and i386 PC bundle"
 
 COPY --from=build /src/target/ /target/

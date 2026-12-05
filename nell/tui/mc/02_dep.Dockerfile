@@ -1,3 +1,5 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=mc
 ARG VERSION=4.8.33
 ARG GLIB_VERSION=2.91.0
 ARG NCURSES_VERSION=6.6
@@ -5,12 +7,12 @@ ARG ZLIB_VERSION=1.3.1
 
 ARG LIBPCRE2_VERSION=10.49
 
-FROM oci.badsysadm.local:80/src/tui/mc:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/lib/libpcre2:${LIBPCRE2_VERSION} AS libpcre2_image
-FROM oci.badsysadm.local:80/bin/lib/glib:${GLIB_VERSION} AS glib_image
-FROM oci.badsysadm.local:80/bin/lib/ncurses:${NCURSES_VERSION} AS ncurses_image
-FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/tui/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/lib/libpcre2:${LIBPCRE2_VERSION} AS libpcre2_image
+FROM ${REGISTRY}/bin/lib/glib:${GLIB_VERSION} AS glib_image
+FROM ${REGISTRY}/bin/lib/ncurses:${NCURSES_VERSION} AS ncurses_image
+FROM ${REGISTRY}/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

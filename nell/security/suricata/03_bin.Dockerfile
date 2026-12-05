@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=suricata
 ARG VERSION=8.0.8
 
-FROM oci.badsysadm.local:80/dep/security/suricata:${VERSION} AS build
-ARG VERSION
+FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS build
 
 WORKDIR /src/suricata
 ENV CARGO_NET_OFFLINE=true
@@ -68,9 +69,11 @@ RUN rm -rf \
 
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="suricata"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Suricata network intrusion detection and prevention engine"
 COPY --from=build /src/target/ /target/

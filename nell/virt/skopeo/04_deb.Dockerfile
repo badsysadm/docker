@@ -1,9 +1,12 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=skopeo
 ARG VERSION=1.24.1
 
-FROM oci.badsysadm.local:80/bin/virt/skopeo:${VERSION} AS bin_image
+FROM ${REGISTRY}/bin/virt/${NAME}:${VERSION} AS bin_image
 
-FROM 127.0.0.1:12670/get/dep:latest AS build
+FROM ${REGISTRY}/get/dep:latest AS build
 ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 
 WORKDIR /src
 RUN mkdir -p /target
@@ -36,7 +39,7 @@ RUN dh_shlibdeps
 RUN dh_perl
 RUN dh_ucf
 RUN dh_md5sums
-RUN dh_gencontrol
+RUN dh_gencontrol -- "-Vnell:Authors=${AUTHORS}"
 RUN dh_builddeb --destdir=/target -- -Zxz -z9
 
 FROM scratch

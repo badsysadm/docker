@@ -1,6 +1,6 @@
 Source: glibc
 Section: system
-Maintainer: badsysadm <me@badsysadm.com>
+Maintainer: ${nell:Authors}
 Build-Depends: debhelper-compat (= 13), build-essential, git, gawk, pkg-config, bison, python3, linux-libc-dev
 
 Package: glibc-runtime

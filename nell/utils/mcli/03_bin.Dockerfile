@@ -1,6 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=mcli
 ARG VERSION=2026-10-26T00-00-00Z
 
-FROM oci.badsysadm.local:80/dep/utils/mcli:${VERSION} AS build
+FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS build
 ARG VERSION
 
 ENV GOOS=linux GOARCH=amd64 CGO_ENABLED=0
@@ -14,9 +16,11 @@ RUN go build -mod=vendor -buildvcs=false -trimpath -tags kqueue \
 RUN install -D -m 0755 /src/mcli/mcli /src/target/usr/bin/mcli
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="mcli"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="S3-compatible object storage client (Silo mcli fork)"
 COPY --from=build /src/target/ /target/

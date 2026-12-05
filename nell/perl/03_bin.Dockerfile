@@ -1,6 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=perl
 ARG VERSION=5.44.0
 
-FROM oci.badsysadm.local:80/dep/perl/perl:${VERSION} AS dep_image
+FROM ${REGISTRY}/dep/perl/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION
@@ -30,8 +32,11 @@ RUN find /src/target/usr/share/perl5 -name "*.pod" -delete -o -type d -name "pod
 RUN rm -rf /src/target/usr/share/man /src/target/usr/share/doc /src/target/usr/share/info
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="perl"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG NAME
+ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="perl binary and tools"
 COPY --from=build /src/target/ /target/

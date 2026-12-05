@@ -1,7 +1,9 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=debhelper
 ARG VERSION=14.5
 
-FROM oci.badsysadm.local:80/src/dev/debhelper:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/dev/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

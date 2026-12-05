@@ -1,9 +1,10 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=diffutils
 ARG VERSION=3.12
 
-FROM oci.badsysadm.local:80/dep/utils/diffutils:${VERSION} AS dep_image
+FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/diffutils
 
@@ -20,8 +21,11 @@ RUN make DESTDIR=/src/target install
 RUN rm -rf /src/target/usr/share/man /src/target/usr/share/info
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="diffutils"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG NAME
+ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="GNU diffutils binaries"
 COPY --from=build /src/target/ /target/

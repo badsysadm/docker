@@ -1,15 +1,17 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=socat
 ARG VERSION=1.8.1.3
 ARG OPENSSL_VERSION=3.6.5
 ARG NCURSES_VERSION=6.6
 ARG ZLIB_VERSION=1.3.1
 ARG ZSTD_VERSION=1.6.0
 
-FROM oci.badsysadm.local:80/src/net/socat:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
-FROM oci.badsysadm.local:80/bin/lib/ncurses:${NCURSES_VERSION} AS ncurses_image
-FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
-FROM oci.badsysadm.local:80/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/net/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
+FROM ${REGISTRY}/bin/lib/ncurses:${NCURSES_VERSION} AS ncurses_image
+FROM ${REGISTRY}/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
+FROM ${REGISTRY}/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

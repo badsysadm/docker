@@ -1,4 +1,7 @@
-FROM oci.badsysadm.local:80/get/source:latest AS build
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=libnet
+
+FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=1.3
 
 RUN git clone -q --single-branch --branch "v${VERSION}" --depth 1 \

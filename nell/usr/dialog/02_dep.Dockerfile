@@ -1,9 +1,11 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=dialog
 ARG VERSION=1.3-20260721
 ARG NCURSES_VERSION=6.6
 
-FROM oci.badsysadm.local:80/src/usr/dialog:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/lib/ncurses:${NCURSES_VERSION} AS ncurses_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/usr/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/lib/ncurses:${NCURSES_VERSION} AS ncurses_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

@@ -1,3 +1,5 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=suricata
 ARG VERSION=8.0.8
 ARG OPENSSL_VERSION=3.6.5
 ARG ZLIB_VERSION=1.3.1
@@ -18,26 +20,26 @@ ARG LIBNFNETLINK_VERSION=1.0.2
 ARG LIBNETFILTER_QUEUE_VERSION=1.0.5
 ARG LIBNETFILTER_LOG_VERSION=1.0.2
 
-FROM oci.badsysadm.local:80/src/security/suricata:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
-FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
-FROM oci.badsysadm.local:80/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
-FROM oci.badsysadm.local:80/bin/lib/liblz4:${LIBLZ4_VERSION} AS liblz4_image
-FROM oci.badsysadm.local:80/bin/lib/libxxhash:${LIBXXHASH_VERSION} AS libxxhash_image
-FROM oci.badsysadm.local:80/bin/lib/libmaxminddb:${LIBMAXMINDDB_VERSION} AS libmaxminddb_image
-FROM oci.badsysadm.local:80/bin/lib/libbpf:${LIBBPF_VERSION} AS libbpf_image
-FROM oci.badsysadm.local:80/bin/lib/libcap-ng:${LIBCAP_NG_VERSION} AS libcap_ng_image
-FROM oci.badsysadm.local:80/bin/lib/libnet:${LIBNET_VERSION} AS libnet_image
-FROM oci.badsysadm.local:80/bin/lib/libjansson:${LIBJANSSON_VERSION} AS libjansson_image
-FROM oci.badsysadm.local:80/bin/lib/libyaml:${LIBYAML_VERSION} AS libyaml_image
-FROM oci.badsysadm.local:80/bin/lib/libpcre2:${LIBPCRE2_VERSION} AS libpcre2_image
-FROM oci.badsysadm.local:80/bin/system/dbus:${DBUS_VERSION} AS dbus_image
-FROM oci.badsysadm.local:80/bin/utils/elfutils:${ELFUTILS_VERSION} AS elfutils_image
-FROM oci.badsysadm.local:80/bin/lib/libmnl:${LIBMNL_VERSION} AS libmnl_image
-FROM oci.badsysadm.local:80/bin/lib/libnfnetlink:${LIBNFNETLINK_VERSION} AS libnfnetlink_image
-FROM oci.badsysadm.local:80/bin/lib/libnetfilter-queue:${LIBNETFILTER_QUEUE_VERSION} AS libnetfilter_queue_image
-FROM oci.badsysadm.local:80/bin/lib/libnetfilter-log:${LIBNETFILTER_LOG_VERSION} AS libnetfilter_log_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/security/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
+FROM ${REGISTRY}/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
+FROM ${REGISTRY}/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
+FROM ${REGISTRY}/bin/lib/liblz4:${LIBLZ4_VERSION} AS liblz4_image
+FROM ${REGISTRY}/bin/lib/libxxhash:${LIBXXHASH_VERSION} AS libxxhash_image
+FROM ${REGISTRY}/bin/lib/libmaxminddb:${LIBMAXMINDDB_VERSION} AS libmaxminddb_image
+FROM ${REGISTRY}/bin/lib/libbpf:${LIBBPF_VERSION} AS libbpf_image
+FROM ${REGISTRY}/bin/lib/libcap-ng:${LIBCAP_NG_VERSION} AS libcap_ng_image
+FROM ${REGISTRY}/bin/lib/libnet:${LIBNET_VERSION} AS libnet_image
+FROM ${REGISTRY}/bin/lib/libjansson:${LIBJANSSON_VERSION} AS libjansson_image
+FROM ${REGISTRY}/bin/lib/libyaml:${LIBYAML_VERSION} AS libyaml_image
+FROM ${REGISTRY}/bin/lib/libpcre2:${LIBPCRE2_VERSION} AS libpcre2_image
+FROM ${REGISTRY}/bin/system/dbus:${DBUS_VERSION} AS dbus_image
+FROM ${REGISTRY}/bin/utils/elfutils:${ELFUTILS_VERSION} AS elfutils_image
+FROM ${REGISTRY}/bin/lib/libmnl:${LIBMNL_VERSION} AS libmnl_image
+FROM ${REGISTRY}/bin/lib/libnfnetlink:${LIBNFNETLINK_VERSION} AS libnfnetlink_image
+FROM ${REGISTRY}/bin/lib/libnetfilter-queue:${LIBNETFILTER_QUEUE_VERSION} AS libnetfilter_queue_image
+FROM ${REGISTRY}/bin/lib/libnetfilter-log:${LIBNETFILTER_LOG_VERSION} AS libnetfilter_log_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

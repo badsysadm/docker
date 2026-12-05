@@ -1,7 +1,9 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=glibc
 ARG VERSION=2.44
 
-FROM oci.badsysadm.local:80/src/system/glibc:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/system/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

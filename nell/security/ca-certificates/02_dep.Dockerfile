@@ -1,7 +1,9 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=ca-certificates
 ARG VERSION=2026-11-05
 
-FROM oci.badsysadm.local:80/src/security/ca-certificates:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/security/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

@@ -1,4 +1,7 @@
-FROM oci.badsysadm.local:80/get/source:latest AS build
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=rsyslog
+
+FROM ${REGISTRY}/get/source:latest AS build
 
 ARG VERSION=8.2608.0
 ARG CIVETWEB_VERSION=1.16

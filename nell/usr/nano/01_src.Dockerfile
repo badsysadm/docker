@@ -1,4 +1,7 @@
-FROM oci.badsysadm.local:80/get/source:latest AS build
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=nano
+
+FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=9.2
 ARG NANO_SYNTAX_VERSION=2026.11.01
 

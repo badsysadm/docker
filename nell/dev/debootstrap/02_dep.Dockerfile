@@ -1,7 +1,9 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=debootstrap
 ARG VERSION=1.0.145
 
-FROM oci.badsysadm.local:80/src/dev/debootstrap:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/dev/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/get/dep:latest AS build
 ARG VERSION
 
 WORKDIR /src/debootstrap

@@ -1,6 +1,6 @@
 Source: vault
 Section: admin
-Maintainer: badsysadm <me@badsysadm.com>
+Maintainer: ${nell:Authors}
 Build-Depends:
  debhelper-compat (= 13),
  build-essential,

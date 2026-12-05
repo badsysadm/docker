@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=audit
 ARG VERSION=4.2.1
 
-FROM oci.badsysadm.local:80/dep/security/audit:${VERSION} AS build
-ARG VERSION
+FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS build
 
 WORKDIR /src/audit
 
@@ -39,9 +40,11 @@ RUN rm -rf \
     /src/target/usr/lib/x86_64-linux-gnu/*.la
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="audit"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Linux Audit userspace daemon, tools and static libraries"
 COPY --from=build /src/target/ /target/

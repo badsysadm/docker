@@ -1,6 +1,6 @@
 Source: quilt
 Section: devel
-Maintainer: badsysadm <me@badsysadm.com>
+Maintainer: ${nell:Authors}
 Build-Depends:
  debhelper-compat (= 13),
  autoconf,

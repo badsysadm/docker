@@ -1,8 +1,10 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=nnd
 ARG VERSION=0.80
 ARG RUST_VERSION=1.89.0
 
-FROM oci.badsysadm.local:80/src/test/nnd:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/test/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 ARG RUST_VERSION
 

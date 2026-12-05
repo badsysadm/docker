@@ -1,4 +1,7 @@
-FROM oci.badsysadm.local:80/get/source:latest AS build
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=openssh
+
+FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=10.5p1
 
 RUN MAJOR_MINOR=$(echo ${VERSION} | cut -d'p' -f1 | tr '.' '_') && \

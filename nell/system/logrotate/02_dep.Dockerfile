@@ -1,9 +1,11 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=logrotate
 ARG VERSION=3.22.0
 ARG ACL_VERSION=2.4.0
 
-FROM oci.badsysadm.local:80/src/system/logrotate:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/security/acl:${ACL_VERSION} AS acl_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/system/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/security/acl:${ACL_VERSION} AS acl_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

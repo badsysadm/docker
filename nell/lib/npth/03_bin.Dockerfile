@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=npth
 ARG VERSION=1.8
 
-FROM oci.badsysadm.local:80/dep/lib/npth:${VERSION} AS build
-ARG VERSION
+FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
 
 WORKDIR /src/npth
 RUN ./autogen.sh
@@ -25,8 +26,10 @@ RUN rm -rf /src/target/usr/share/doc \
     find /src/target -type f -name '*.la' -delete
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="npth"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 COPY --from=build /src/target/ /target/

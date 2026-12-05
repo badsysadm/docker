@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=calino
 ARG VERSION=0.42.0
 
-FROM oci.badsysadm.local:80/dep/www/calino:${VERSION} AS build
-ARG VERSION
+FROM ${REGISTRY}/dep/www/${NAME}:${VERSION} AS build
 ARG CALINO_SELF_HOSTED=true
 
 COPY debian/patches /src/patches/
@@ -16,9 +17,11 @@ RUN cp -a /src/calino/dist/. /src/target/usr/share/calino/
 COPY debian/config.json /src/target/usr/share/calino/config.json
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="calino"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Static CalDAV and CardDAV web client"
 COPY --from=build /src/target/ /target/

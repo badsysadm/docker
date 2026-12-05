@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=curl
 ARG VERSION=8.23.0
 
-FROM oci.badsysadm.local:80/dep/net/curl:${VERSION} AS build
-ARG VERSION
+FROM ${REGISTRY}/dep/net/${NAME}:${VERSION} AS build
 
 WORKDIR /src/curl
 
@@ -48,9 +49,11 @@ RUN rm -rf /src/target/usr/share/doc \
     /src/target/usr/share/info
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="curl"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="curl, libcurl and wcurl"
 COPY --from=build /src/target/ /target/

@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=nnd
 ARG VERSION=0.80
 
-FROM oci.badsysadm.local:80/dep/test/nnd:${VERSION} AS build
-ARG VERSION
+FROM ${REGISTRY}/dep/test/${NAME}:${VERSION} AS build
 
 ENV CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup
 ENV PATH=/opt/cargo/bin:${PATH}
@@ -15,9 +16,11 @@ RUN RUSTFLAGS="-C link-arg=-static-libgcc" \
 RUN install -D -m 0755 target/release/nnd /src/target/usr/bin/nnd
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="nnd"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Fast native TUI debugger for Linux"
 COPY --from=build /src/target/ /target/

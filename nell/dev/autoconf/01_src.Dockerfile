@@ -1,4 +1,7 @@
-FROM oci.badsysadm.local:80/get/source:latest AS build
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=autoconf
+
+FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=2.73
 
 RUN mkdir -p /src/autoconf && \

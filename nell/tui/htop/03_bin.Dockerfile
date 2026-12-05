@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=htop
 ARG VERSION=3.5.3
 
-FROM oci.badsysadm.local:80/dep/tui/htop:${VERSION} AS build
-ARG VERSION
+FROM ${REGISTRY}/dep/tui/${NAME}:${VERSION} AS build
 
 WORKDIR /src/htop
 
@@ -37,9 +38,11 @@ RUN rm -rf \
     /src/target/usr/share/icons
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="htop"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Interactive process viewer"
 COPY --from=build /src/target/ /target/

@@ -1,3 +1,5 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=apt
 ARG VERSION=3.3.8
 ARG OPENSSL_VERSION=3.6.5
 ARG ZLIB_VERSION=1.3.1
@@ -10,17 +12,17 @@ ARG LIBXXHASH_VERSION=0.8.3
 ARG LIBGCRYPT_VERSION=1.12.4
 ARG LIBGPG_ERROR_VERSION=1.61
 
-FROM oci.badsysadm.local:80/src/system/apt:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/lib/libgcrypt:${LIBGCRYPT_VERSION} AS libgcrypt_image
-FROM oci.badsysadm.local:80/bin/lib/libgpg-error:${LIBGPG_ERROR_VERSION} AS libgpg_error_image
-FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
-FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
-FROM oci.badsysadm.local:80/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
-FROM oci.badsysadm.local:80/bin/utils/xzutils:${XZUTILS_VERSION} AS xzutils_image
-FROM oci.badsysadm.local:80/bin/lib/bzip2:${BZIP2_VERSION} AS bzip2_image
-FROM oci.badsysadm.local:80/bin/lib/liblz4:${LIBLZ4_VERSION} AS liblz4_image
-FROM oci.badsysadm.local:80/bin/lib/libxxhash:${LIBXXHASH_VERSION} AS xxhash_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/system/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/lib/libgcrypt:${LIBGCRYPT_VERSION} AS libgcrypt_image
+FROM ${REGISTRY}/bin/lib/libgpg-error:${LIBGPG_ERROR_VERSION} AS libgpg_error_image
+FROM ${REGISTRY}/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
+FROM ${REGISTRY}/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
+FROM ${REGISTRY}/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
+FROM ${REGISTRY}/bin/utils/xzutils:${XZUTILS_VERSION} AS xzutils_image
+FROM ${REGISTRY}/bin/lib/bzip2:${BZIP2_VERSION} AS bzip2_image
+FROM ${REGISTRY}/bin/lib/liblz4:${LIBLZ4_VERSION} AS liblz4_image
+FROM ${REGISTRY}/bin/lib/libxxhash:${LIBXXHASH_VERSION} AS xxhash_image
+FROM ${REGISTRY}/get/dep:latest AS build
 ARG VERSION
 COPY debian ./debian/
 RUN sed -i "1s/@VERSION@/${VERSION}/" debian/changelog

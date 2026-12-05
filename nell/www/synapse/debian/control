@@ -1,6 +1,6 @@
 Source: matrix-synapse
 Section: www
-Maintainer: badsysadm <me@badsysadm.com>
+Maintainer: ${nell:Authors}
 Build-Depends:
  debhelper-compat (= 13),
  build-essential,

@@ -1,4 +1,7 @@
-FROM oci.badsysadm.local:80/get/source:latest AS build
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=nftables
+
+FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=1.1.7
 
 RUN mkdir -p /src/nftables && \

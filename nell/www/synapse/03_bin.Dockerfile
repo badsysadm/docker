@@ -1,14 +1,16 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=synapse
 ARG VERSION=1.164.2
 ARG PYTHON_VERSION=3.14.7
 ARG GLIBC_VERSION=2.44
 ARG OPENSSL_VERSION=3.6.5
 ARG ZLIB_VERSION=1.3.1
 
-FROM oci.badsysadm.local:80/pkg/dev/python3.14:${PYTHON_VERSION} AS python_image
-FROM oci.badsysadm.local:80/bin/system/glibc:${GLIBC_VERSION} AS glibc_image
-FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
-FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
-FROM oci.badsysadm.local:80/dep/www/synapse:${VERSION} AS build
+FROM ${REGISTRY}/pkg/dev/python3.14:${PYTHON_VERSION} AS python_image
+FROM ${REGISTRY}/bin/system/glibc:${GLIBC_VERSION} AS glibc_image
+FROM ${REGISTRY}/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
+FROM ${REGISTRY}/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
+FROM ${REGISTRY}/dep/www/${NAME}:${VERSION} AS build
 ARG VERSION
 
 COPY --from=python_image /usr/bin/python3.14 /src/target/usr/bin/python3.14
@@ -47,9 +49,11 @@ RUN find /src/target/usr/lib/python3.14 \
 RUN find /src/target/usr/lib/python3.14 -type f -name '*.pyc' -delete
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="synapse"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Matrix Synapse homeserver"
 COPY --from=build /src/target/ /target/

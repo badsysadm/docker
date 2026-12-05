@@ -1,4 +1,7 @@
-FROM oci.badsysadm.local:80/get/source:latest AS build
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=sudo
+
+FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=1.9.17p2
 
 RUN mkdir -p /src/sudo /src/target && \

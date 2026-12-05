@@ -1,4 +1,7 @@
-FROM oci.badsysadm.local:80/get/source:latest AS build
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=util-linux
+
+FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=2.42.2
 
 RUN export UTIL_LINUX_MAJOR=$(echo v${VERSION} | cut -d. -f1-2) && \

@@ -1,8 +1,9 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=cracklib
 ARG VERSION=2.10.3
 
-FROM oci.badsysadm.local:80/dep/security/cracklib:${VERSION} AS dep_image
+FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS dep_image
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/cracklib
 
@@ -33,8 +34,11 @@ RUN rm -rf \
     find /src/target -type f -name '*.la' -delete
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="cracklib"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG NAME
+ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="CrackLib password checker and dictionary utilities"
 COPY --from=build /src/target/ /target/

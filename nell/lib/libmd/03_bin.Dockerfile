@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=libmd
 ARG VERSION=1.3.0
 
-FROM oci.badsysadm.local:80/dep/lib/libmd:${VERSION} AS build
-ARG VERSION
+FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
 
 WORKDIR /src/libmd
 
@@ -17,9 +18,11 @@ RUN make install DESTDIR=/src/target SUBDIRS="include src"
 RUN find /src/target -type f -name '*.la' -delete
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="libmd"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="BSD message digest static and shared libraries"
 COPY --from=build /src/target/ /target/

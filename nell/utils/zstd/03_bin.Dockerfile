@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=zstd
 ARG VERSION=1.6.0
 
-FROM oci.badsysadm.local:80/dep/utils/zstd:${VERSION} AS build
-ARG VERSION
+FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS build
 
 WORKDIR /src/zstd
 
@@ -23,8 +24,11 @@ RUN rm -rf /src/target/usr/share/doc \
     /src/target/usr/share/info
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="zstd"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG NAME
+ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Zstandard compressor and compression library"
 COPY --from=build /src/target/ /target/

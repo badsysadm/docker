@@ -1,9 +1,10 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=dialog
 ARG VERSION=1.3-20260721
 
-FROM oci.badsysadm.local:80/dep/usr/dialog:${VERSION} AS dep_image
+FROM ${REGISTRY}/dep/usr/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/dialog
 
@@ -30,8 +31,11 @@ RUN find /src/target -name '*.la' -delete
 RUN rm -rf /src/target/usr/share/man /src/target/usr/share/info /src/target/usr/share/doc
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="dialog"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG NAME
+ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="dialog bundle"
 COPY --from=build /src/target/ /target/

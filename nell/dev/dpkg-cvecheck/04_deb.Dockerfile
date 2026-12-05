@@ -1,11 +1,12 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=dpkg-cvecheck
 ARG VERSION=0.1.0
 
-FROM oci.badsysadm.local:80/bin/dev/dpkg-cvecheck:${VERSION} AS bin_image
+FROM ${REGISTRY}/bin/dev/${NAME}:${VERSION} AS bin_image
 
-FROM 127.0.0.1:12670/get/dep:latest AS build
+FROM ${REGISTRY}/get/dep:latest AS build
 ARG VERSION
-ARG EMAIL="me@badsysadm.com"
-ARG DEBFULLNAME="Egor Artemov"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 ARG SOURCE_DATE_EPOCH=728438400
 
 WORKDIR /src
@@ -41,7 +42,7 @@ RUN dh_shlibdeps
 RUN dh_perl
 RUN dh_ucf
 RUN dh_md5sums
-RUN dh_gencontrol
+RUN dh_gencontrol -- "-Vnell:Authors=${AUTHORS}"
 RUN dh_builddeb --destdir=/target -- -Zxz -z9
 
 FROM scratch

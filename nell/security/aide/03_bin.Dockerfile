@@ -1,9 +1,10 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=aide
 ARG VERSION=0.19.4
 
-FROM oci.badsysadm.local:80/dep/security/aide:${VERSION} AS dep_image
+FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
-ARG VERSION
 
 WORKDIR /src/aide
 
@@ -32,9 +33,12 @@ RUN make install DESTDIR=/src/target
 RUN rm -rf /src/target/usr/share
 
 FROM scratch AS bundle
-LABEL org.opencontainers.image.title="aide"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG NAME
+ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="AIDE static bundle"
 
 COPY --from=build /src/target/ /target/

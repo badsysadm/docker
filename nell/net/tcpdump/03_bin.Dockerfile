@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=tcpdump
 ARG VERSION=4.99.7
 
-FROM oci.badsysadm.local:80/dep/net/tcpdump:${VERSION} AS build
-ARG VERSION
+FROM ${REGISTRY}/dep/net/${NAME}:${VERSION} AS build
 
 WORKDIR /src/tcpdump
 
@@ -31,9 +32,11 @@ RUN rm -rf \
     /src/target/usr/share/doc
 
 FROM scratch AS bundle
+ARG NAME
 ARG VERSION
-LABEL org.opencontainers.image.title="tcpdump"
-LABEL org.opencontainers.image.version=${VERSION}
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="TCP packet capture and protocol analysis utility"
 COPY --from=build /src/target/ /target/
