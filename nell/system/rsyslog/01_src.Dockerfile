@@ -13,11 +13,8 @@ ARG LIBXCRYPT_VERSION=4.4.38
 RUN mkdir -p /src/rsyslog /src/target && \
     wget --tries=3 -nv -O- "https://www.rsyslog.com/files/download/rsyslog/rsyslog-${VERSION}.tar.gz" 2>/tmp/rsyslog-wget.err | \
     tar -xzf - -C /src/rsyslog --strip-components=1 || { cat /tmp/rsyslog-wget.err >&2; exit 1; } && \
-    git clone -q --single-branch \
-        --branch v${CIVETWEB_VERSION} \
-        --depth 1 \
-        https://github.com/civetweb/civetweb.git \
-        /src/civetweb && \
+    git clone -q --single-branch --branch "v${CIVETWEB_VERSION}" --depth 1 \
+        https://github.com/civetweb/civetweb.git /src/civetweb && \
     mkdir -p /src/libfastjson /src/apr /src/apr-util /src/libxcrypt && \
     wget --tries=3 -nv -O- "https://github.com/rsyslog/libfastjson/releases/download/v${LIBFASTJSON_VERSION}/libfastjson-${LIBFASTJSON_VERSION}.tar.gz" 2>/tmp/libfastjson-wget.err | \
     tar -xzf - -C /src/libfastjson --strip-components=1 || { cat /tmp/libfastjson-wget.err >&2; exit 1; } && \
