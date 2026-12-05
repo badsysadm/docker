@@ -14,7 +14,7 @@ FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update
-RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"'
+RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
 
 COPY --from=audit_image /target/usr/include/ /usr/include/
 COPY --from=audit_image /target/usr/lib/libaudit.a /usr/lib/x86_64-linux-gnu/libaudit.a
@@ -30,4 +30,4 @@ COPY --from=pam_image /target/usr/lib64/pkgconfig/ /usr/lib/x86_64-linux-gnu/pkg
 RUN sed -i 's|^libdir=.*|libdir=/usr/lib/x86_64-linux-gnu|' \
         /usr/lib/x86_64-linux-gnu/pkgconfig/pam*.pc
 
-COPY --from=src_image /src/ /src
+COPY --from=src_image /src/ /src/

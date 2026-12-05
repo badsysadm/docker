@@ -12,13 +12,12 @@ FROM ${REGISTRY}/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
 FROM ${REGISTRY}/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
 FROM ${REGISTRY}/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
 FROM ${REGISTRY}/get/dep:latest AS build
-
 ARG RUST_VERSION
 ARG WASM_PACK_VERSION
 
 COPY debian ./debian/
 RUN apt-get -qq update
-RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"'
+RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
 
 ENV CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup
 ENV PATH=/opt/cargo/bin:${PATH}

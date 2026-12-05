@@ -19,7 +19,7 @@ ARG VERSION
 COPY debian ./debian/
 RUN sed -i "1s/@VERSION@/${VERSION}/" debian/changelog
 RUN apt-get -qq update
-RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"'
+RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
 
 COPY --from=openssl_image /target/usr/include/openssl/ /usr/local/include/openssl/
 COPY --from=openssl_image /target/usr/lib64/libssl.a /usr/local/lib64/libssl.a
@@ -39,4 +39,3 @@ COPY --from=nghttp2_image /target/usr/include/nghttp2/ /usr/local/include/nghttp
 COPY --from=nghttp2_image /target/usr/lib/libnghttp2.a /usr/local/lib/libnghttp2.a
 
 COPY --from=src_image /src/ /src/
-

@@ -89,6 +89,7 @@ WORKDIR /src/suricata
 
 # Prepare Cargo manifests for vendoring.
 ARG VERSION
+
 RUN for manifest in \
         rust/Cargo.toml.in \
         rust/derive/Cargo.toml.in \

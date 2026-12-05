@@ -6,13 +6,12 @@ ARG PNPM_VERSION=10.30.3
 
 FROM ${REGISTRY}/src/www/${NAME}:${VERSION} AS src_image
 FROM ${REGISTRY}/get/dep:latest AS build
-
 ARG NODE_VERSION
 ARG PNPM_VERSION
 
 COPY debian ./debian/
 RUN apt-get -qq update
-RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"'
+RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
 
 RUN mkdir -p /opt/node \
     && curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz" \

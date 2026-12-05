@@ -7,14 +7,13 @@ ARG PNPM_VERSION=10.22.0
 
 FROM ${REGISTRY}/src/security/${NAME}:${VERSION} AS src_image
 FROM ${REGISTRY}/get/dep:latest AS build
-
 ARG GO_VERSION
 ARG NODE_VERSION
 ARG PNPM_VERSION
 
 COPY debian ./debian/
 RUN apt-get -qq update
-RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"'
+RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
 
 # Install upstream toolchains and register their executables.
 RUN curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" | tar -xz -C /usr/local
@@ -37,4 +36,3 @@ RUN GOTOOLCHAIN=local go work vendor
 # Resolve UI dependencies while networking is available in the dep stage.
 WORKDIR /src/vault/ui
 RUN pnpm install --frozen-lockfile --package-import-method=hardlink
-

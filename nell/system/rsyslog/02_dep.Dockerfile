@@ -58,7 +58,6 @@ RUN sed -i \
         -e 's|/usr/lib/x86_64-linux-gnu/libzstd\.a|-lzstd|g' \
         /usr/local/lib64/pkgconfig/*.pc
 
-
 COPY --from=src_image /src/ /src/
 
 COPY debian/rsyslog.service /src/rsyslog/debian/rsyslog.service

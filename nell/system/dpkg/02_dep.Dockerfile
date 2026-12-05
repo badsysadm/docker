@@ -21,7 +21,7 @@ ARG VERSION
 COPY debian ./debian/
 RUN sed -i "1s/@VERSION@/${VERSION}/" debian/changelog
 RUN apt-get -qq update
-RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"'
+RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
 
 COPY --from=zlib_image /target/usr/include/ /usr/local/include/
 COPY --from=zlib_image /target/usr/lib/x86_64-linux-gnu/libz.a /usr/local/lib/libz.a
@@ -37,4 +37,4 @@ COPY --from=bzip2_image /target/usr/lib/libbz2.a /usr/local/lib/libbz2.a
 COPY --from=libmd_image /target/usr/include/ /usr/local/include/
 COPY --from=libmd_image /target/usr/lib/libmd.a /usr/local/lib/libmd.a
 
-COPY --from=src_image /src/ /src
+COPY --from=src_image /src/ /src/

@@ -14,7 +14,7 @@ FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update
-RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"'
+RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
 
 COPY --from=libjansson_image /target/usr/include/ /usr/include/
 COPY --from=libjansson_image /target/usr/lib/libjansson.a /usr/lib/x86_64-linux-gnu/libjansson.a

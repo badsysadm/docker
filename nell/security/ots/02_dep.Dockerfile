@@ -7,14 +7,13 @@ ARG PNPM_VERSION=11.28.6
 
 FROM ${REGISTRY}/src/security/${NAME}:${VERSION} AS src_image
 FROM ${REGISTRY}/get/dep:latest AS build
-
 ARG GO_VERSION
 ARG NODE_VERSION
 ARG PNPM_VERSION
 
 COPY debian ./debian/
 RUN apt-get -qq update
-RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"'
+RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
 
 RUN curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" | tar -xz -C /usr/local
 RUN update-alternatives --install /usr/bin/go go /usr/local/go/bin/go 100
