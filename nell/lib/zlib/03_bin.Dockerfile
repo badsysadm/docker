@@ -1,6 +1,7 @@
+ARG NAME=zlib
 ARG VERSION=1.3.1
 
-FROM oci.badsysadm.local:80/dep/lib/zlib:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS dep_image
 FROM dep_image AS build
 ARG VERSION
 

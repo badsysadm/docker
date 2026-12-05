@@ -1,6 +1,7 @@
+ARG NAME=m4
 ARG VERSION=1.4.21
 
-FROM oci.badsysadm.local:80/dep/dev/m4:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/m4

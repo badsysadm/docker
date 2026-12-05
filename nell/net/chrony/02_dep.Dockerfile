@@ -1,7 +1,8 @@
+ARG NAME=chrony
 ARG VERSION=4.9
 ARG GNUTLS_VERSION=3.8.13
 
-FROM oci.badsysadm.local:80/src/net/chrony:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/net/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/security/gnutls:${GNUTLS_VERSION} AS gnutls_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 

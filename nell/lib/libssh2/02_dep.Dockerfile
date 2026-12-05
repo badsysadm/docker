@@ -1,7 +1,8 @@
+ARG NAME=libssh2
 ARG VERSION=1.11.1
 ARG OPENSSL_VERSION=3.6.5
 
-FROM oci.badsysadm.local:80/src/lib/libssh2:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/lib/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 

@@ -1,3 +1,4 @@
+ARG NAME=dpkg
 ARG VERSION=1.22.22
 ARG ZLIB_VERSION=1.3.1
 ARG ZSTD_VERSION=1.6.0
@@ -6,7 +7,7 @@ ARG LIBLZ4_VERSION=1.10.0
 ARG BZIP2_VERSION=1.0.8
 ARG LIBMD_VERSION=1.3.0
 
-FROM oci.badsysadm.local:80/src/system/dpkg:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/system/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
 FROM oci.badsysadm.local:80/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
 FROM oci.badsysadm.local:80/bin/utils/xzutils:${XZUTILS_VERSION} AS xzutils_image

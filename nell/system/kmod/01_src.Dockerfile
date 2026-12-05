@@ -1,3 +1,5 @@
+ARG NAME=kmod
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 ARG VERSION=34.2
 

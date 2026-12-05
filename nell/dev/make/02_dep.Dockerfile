@@ -1,6 +1,7 @@
+ARG NAME=make
 ARG VERSION=4.4.1
 
-FROM oci.badsysadm.local:80/src/dev/make:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/dev/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

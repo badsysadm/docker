@@ -1,3 +1,5 @@
+ARG NAME=zstd
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 ARG VERSION=1.6.0
 

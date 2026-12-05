@@ -1,6 +1,7 @@
+ARG NAME=krb5
 ARG VERSION=1.22.2
 
-FROM oci.badsysadm.local:80/dep/security/krb5:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/security/${NAME}:${VERSION} AS dep_image
 
 
 FROM dep_image AS build

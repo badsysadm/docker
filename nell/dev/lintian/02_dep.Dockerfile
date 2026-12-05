@@ -1,6 +1,7 @@
+ARG NAME=lintian
 ARG VERSION=2.142.0
 
-FROM oci.badsysadm.local:80/src/dev/lintian:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/dev/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 ARG VERSION
 

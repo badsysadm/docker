@@ -1,6 +1,7 @@
+ARG NAME=dbus
 ARG VERSION=1.16.2
 
-FROM oci.badsysadm.local:80/dep/system/dbus:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/system/${NAME}:${VERSION} AS dep_image
 FROM dep_image AS build
 ARG VERSION
 

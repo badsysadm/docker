@@ -1,6 +1,7 @@
+ARG NAME=glibc
 ARG VERSION=2.44
 
-FROM oci.badsysadm.local:80/src/system/glibc:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/system/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

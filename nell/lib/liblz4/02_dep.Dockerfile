@@ -1,6 +1,7 @@
+ARG NAME=liblz4
 ARG VERSION=1.10.0
 
-FROM oci.badsysadm.local:80/src/lib/liblz4:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/lib/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

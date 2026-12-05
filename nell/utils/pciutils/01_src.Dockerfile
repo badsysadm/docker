@@ -1,3 +1,5 @@
+ARG NAME=pciutils
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 ARG VERSION=3.15.0
 

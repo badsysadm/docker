@@ -1,3 +1,4 @@
+ARG NAME=openssh
 ARG VERSION=10.5p1
 
 ARG AUDIT_VERSION=4.2.1
@@ -6,7 +7,7 @@ ARG ZSTD_VERSION=1.6.0
 ARG OPENSSL_VERSION=3.6.5
 ARG PAM_VERSION=1.7.2
 
-FROM oci.badsysadm.local:80/src/system/openssh:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/system/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/system/pam:${PAM_VERSION} AS pam_image
 FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
 FROM oci.badsysadm.local:80/bin/security/audit:${AUDIT_VERSION} AS audit_image

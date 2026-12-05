@@ -1,6 +1,7 @@
+ARG NAME=libgcrypt
 ARG VERSION=1.12.4
 
-FROM oci.badsysadm.local:80/dep/lib/libgcrypt:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/libgcrypt

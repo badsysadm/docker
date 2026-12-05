@@ -1,6 +1,7 @@
+ARG NAME=quota
 ARG VERSION=4.11
 
-FROM oci.badsysadm.local:80/src/utils/quota:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/utils/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

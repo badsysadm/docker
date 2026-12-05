@@ -1,6 +1,7 @@
+ARG NAME=wipe
 ARG VERSION=0.24
 
-FROM oci.badsysadm.local:80/src/utils/wipe:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/utils/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

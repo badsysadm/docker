@@ -1,7 +1,8 @@
+ARG NAME=trivy
 ARG VERSION=0.76.2
 ARG GO_VERSION=1.27.3
 
-FROM oci.badsysadm.local:80/src/security/trivy:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/security/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 ARG VERSION
 

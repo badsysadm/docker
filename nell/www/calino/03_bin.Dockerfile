@@ -1,6 +1,7 @@
+ARG NAME=calino
 ARG VERSION=0.42.0
 
-FROM oci.badsysadm.local:80/dep/www/calino:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/www/${NAME}:${VERSION} AS build
 ARG VERSION
 ARG CALINO_SELF_HOSTED=true
 

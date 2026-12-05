@@ -1,6 +1,7 @@
+ARG NAME=nano
 ARG VERSION=9.2
 
-FROM oci.badsysadm.local:80/dep/usr/nano:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/usr/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/nano

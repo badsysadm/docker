@@ -1,3 +1,5 @@
+ARG NAME=dump
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 ARG VERSION=0.4b56
 

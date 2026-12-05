@@ -1,6 +1,7 @@
+ARG NAME=libjansson
 ARG VERSION=2.14.1
 
-FROM oci.badsysadm.local:80/dep/lib/libjansson:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/jansson

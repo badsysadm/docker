@@ -1,6 +1,7 @@
+ARG NAME=bash
 ARG VERSION=5.3
 
-FROM oci.badsysadm.local:80/src/usr/bash:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/usr/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

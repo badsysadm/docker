@@ -1,6 +1,7 @@
+ARG NAME=jq
 ARG VERSION=1.8.2
 
-FROM oci.badsysadm.local:80/src/utils/jq:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/utils/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

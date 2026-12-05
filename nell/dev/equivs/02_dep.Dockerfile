@@ -1,6 +1,7 @@
+ARG NAME=equivs
 ARG VERSION=2.3.3
 
-FROM oci.badsysadm.local:80/src/dev/equivs:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/dev/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

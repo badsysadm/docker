@@ -1,8 +1,9 @@
+ARG NAME=grep
 ARG VERSION=3.12
 
 ARG LIBPCRE2_VERSION=10.49
 
-FROM oci.badsysadm.local:80/src/utils/grep:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/utils/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/lib/libpcre2:${LIBPCRE2_VERSION} AS libpcre2_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 

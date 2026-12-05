@@ -1,3 +1,4 @@
+ARG NAME=tcpdump
 ARG VERSION=4.99.7
 ARG OPENSSL_VERSION=3.6.5
 ARG ZLIB_VERSION=1.3.1
@@ -5,7 +6,7 @@ ARG ZSTD_VERSION=1.6.0
 
 ARG LIBCAP_NG_VERSION=0.8.5
 
-FROM oci.badsysadm.local:80/src/net/tcpdump:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/net/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/lib/libcap-ng:${LIBCAP_NG_VERSION} AS libcap_ng_image
 FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
 FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image

@@ -1,6 +1,7 @@
+ARG NAME=binsider
 ARG VERSION=0.3.2
 
-FROM oci.badsysadm.local:80/dep/test/binsider:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/test/${NAME}:${VERSION} AS build
 ARG VERSION
 
 ENV CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup

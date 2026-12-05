@@ -1,6 +1,7 @@
+ARG NAME=libgpg-error
 ARG VERSION=1.61
 
-FROM oci.badsysadm.local:80/dep/lib/libgpg-error:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/libgpg-error

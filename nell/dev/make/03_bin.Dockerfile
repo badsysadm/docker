@@ -1,6 +1,7 @@
+ARG NAME=make
 ARG VERSION=4.4.1
 
-FROM oci.badsysadm.local:80/dep/dev/make:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/make

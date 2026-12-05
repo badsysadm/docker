@@ -1,7 +1,8 @@
+ARG NAME=checksec
 ARG VERSION=3.2.0
 ARG GO_VERSION=1.27.3
 
-FROM oci.badsysadm.local:80/src/test/checksec:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/test/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 ARG GO_VERSION

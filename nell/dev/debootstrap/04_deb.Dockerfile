@@ -1,6 +1,7 @@
+ARG NAME=debootstrap
 ARG VERSION=1.0.145
 
-FROM oci.badsysadm.local:80/bin/dev/debootstrap:${VERSION} AS bin_image
+FROM oci.badsysadm.local:80/bin/dev/${NAME}:${VERSION} AS bin_image
 
 FROM 127.0.0.1:12670/get/dep:latest AS build
 ARG VERSION

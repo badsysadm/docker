@@ -1,6 +1,7 @@
+ARG NAME=libmnl
 ARG VERSION=1.0.5
 
-FROM oci.badsysadm.local:80/src/lib/libmnl:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/lib/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

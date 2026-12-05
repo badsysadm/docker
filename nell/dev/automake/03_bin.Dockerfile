@@ -1,6 +1,7 @@
+ARG NAME=automake
 ARG VERSION=1.19
 
-FROM oci.badsysadm.local:80/dep/dev/automake:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/automake

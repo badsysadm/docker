@@ -1,6 +1,7 @@
+ARG NAME=findutils
 ARG VERSION=4.11.0
 
-FROM oci.badsysadm.local:80/dep/utils/findutils:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/utils/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

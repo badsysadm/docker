@@ -1,6 +1,7 @@
+ARG NAME=libjansson
 ARG VERSION=2.14.1
 
-FROM oci.badsysadm.local:80/src/lib/libjansson:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/lib/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

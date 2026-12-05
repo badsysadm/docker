@@ -1,3 +1,4 @@
+ARG NAME=iproute2
 ARG VERSION=7.2.0
 ARG ELFUTILS_VERSION=0.196
 
@@ -6,7 +7,7 @@ ARG LIBMNL_VERSION=1.0.5
 ARG ZLIB_VERSION=1.3.1
 ARG ZSTD_VERSION=1.6.0
 
-FROM oci.badsysadm.local:80/src/net/iproute2:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/net/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/lib/libbpf:${LIBBPF_VERSION} AS libbpf_image
 FROM oci.badsysadm.local:80/bin/lib/libmnl:${LIBMNL_VERSION} AS libmnl_image
 FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image

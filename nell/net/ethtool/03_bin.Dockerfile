@@ -1,6 +1,7 @@
+ARG NAME=ethtool
 ARG VERSION=7.2
 
-FROM oci.badsysadm.local:80/dep/net/ethtool:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/net/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/ethtool

@@ -1,6 +1,7 @@
+ARG NAME=umoci
 ARG VERSION=0.6.0
 
-FROM oci.badsysadm.local:80/dep/virt/umoci:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/virt/${NAME}:${VERSION} AS build
 ARG VERSION
 
 ENV GOOS=linux GOARCH=amd64 CGO_ENABLED=0

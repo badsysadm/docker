@@ -1,6 +1,7 @@
+ARG NAME=libunwind
 ARG VERSION=1.8.3
 
-FROM oci.badsysadm.local:80/src/lib/libunwind:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/lib/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

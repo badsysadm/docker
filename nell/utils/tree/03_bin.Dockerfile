@@ -1,6 +1,7 @@
+ARG NAME=tree
 ARG VERSION=2.3.2
 
-FROM oci.badsysadm.local:80/dep/utils/tree:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/utils/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/tree

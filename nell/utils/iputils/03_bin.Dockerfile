@@ -1,6 +1,7 @@
+ARG NAME=iputils
 ARG VERSION=20250605
 
-FROM oci.badsysadm.local:80/dep/utils/iputils:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/utils/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

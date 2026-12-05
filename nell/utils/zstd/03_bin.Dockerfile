@@ -1,6 +1,7 @@
+ARG NAME=zstd
 ARG VERSION=1.6.0
 
-FROM oci.badsysadm.local:80/dep/utils/zstd:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/utils/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/zstd

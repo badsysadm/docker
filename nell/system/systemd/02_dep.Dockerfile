@@ -1,3 +1,4 @@
+ARG NAME=systemd
 ARG VERSION=262.2
 ARG OPENSSL_VERSION=3.6.5
 ARG LIBGCRYPT_VERSION=1.12.4
@@ -22,7 +23,7 @@ ARG ZSTD_VERSION=1.6.0
 ARG XZUTILS_VERSION=5.8.5
 ARG PAM_VERSION=1.7.2
 
-FROM oci.badsysadm.local:80/src/system/systemd:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/system/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/system/pam:${PAM_VERSION} AS pam_image
 FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
 FROM oci.badsysadm.local:80/bin/lib/libgcrypt:${LIBGCRYPT_VERSION} AS libgcrypt_image

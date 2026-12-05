@@ -1,8 +1,9 @@
+ARG NAME=libnetfilter-log
 ARG VERSION=1.0.2
 ARG LIBNFNETLINK_VERSION=1.0.2
 ARG LIBMNL_VERSION=1.0.5
 
-FROM oci.badsysadm.local:80/src/lib/libnetfilter-log:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/lib/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/lib/libnfnetlink:${LIBNFNETLINK_VERSION} AS libnfnetlink_image
 FROM oci.badsysadm.local:80/bin/lib/libmnl:${LIBMNL_VERSION} AS libmnl_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build

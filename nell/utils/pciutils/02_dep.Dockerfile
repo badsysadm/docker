@@ -1,3 +1,4 @@
+ARG NAME=pciutils
 ARG VERSION=3.15.0
 
 ARG LIBLZ4_VERSION=1.10.0
@@ -8,7 +9,7 @@ ARG SYSTEMD_VERSION=261
 ARG ZLIB_VERSION=1.3.1
 ARG UTIL_LINUX_VERSION=2.42.2
 
-FROM oci.badsysadm.local:80/src/utils/pciutils:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/utils/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/utils/util-linux:${UTIL_LINUX_VERSION} AS util_linux_image
 FROM oci.badsysadm.local:80/bin/system/systemd:${SYSTEMD_VERSION} AS systemd_image
 FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image

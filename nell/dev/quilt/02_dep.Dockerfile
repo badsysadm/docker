@@ -1,6 +1,7 @@
+ARG NAME=quilt
 ARG VERSION=0.69
 
-FROM oci.badsysadm.local:80/src/dev/quilt:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/dev/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

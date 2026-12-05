@@ -1,3 +1,5 @@
+ARG NAME=umoci
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 ARG VERSION=0.6.0
 

@@ -1,6 +1,7 @@
+ARG NAME=glib
 ARG VERSION=2.91.0
 
-FROM oci.badsysadm.local:80/dep/lib/glib:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

@@ -1,6 +1,7 @@
+ARG NAME=acl
 ARG VERSION=2.4.0
 
-FROM oci.badsysadm.local:80/dep/security/acl:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/security/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

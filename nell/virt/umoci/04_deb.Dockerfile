@@ -1,6 +1,7 @@
+ARG NAME=umoci
 ARG VERSION=0.6.0
 
-FROM oci.badsysadm.local:80/bin/virt/umoci:${VERSION} AS bin_image
+FROM oci.badsysadm.local:80/bin/virt/${NAME}:${VERSION} AS bin_image
 
 FROM 127.0.0.1:12670/get/dep:latest AS build
 ARG VERSION

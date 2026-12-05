@@ -1,6 +1,7 @@
+ARG NAME=perl
 ARG VERSION=5.44.0
 
-FROM oci.badsysadm.local:80/src/perl/perl:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/perl/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 ARG VERSION
 

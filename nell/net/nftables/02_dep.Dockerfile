@@ -1,10 +1,11 @@
+ARG NAME=nftables
 ARG VERSION=1.1.7
 ARG LIBNFTNL_VERSION=1.3.2
 
 ARG LIBJANSSON_VERSION=2.14.1
 ARG LIBMNL_VERSION=1.0.5
 
-FROM oci.badsysadm.local:80/src/net/nftables:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/net/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/lib/libjansson:${LIBJANSSON_VERSION} AS libjansson_image
 FROM oci.badsysadm.local:80/bin/lib/libmnl:${LIBMNL_VERSION} AS libmnl_image
 FROM oci.badsysadm.local:80/bin/lib/libnftnl:${LIBNFTNL_VERSION} AS libnftnl_image

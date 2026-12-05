@@ -1,6 +1,7 @@
+ARG NAME=ca-certificates
 ARG VERSION=2026-11-05
 
-FROM oci.badsysadm.local:80/dep/security/ca-certificates:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/security/${NAME}:${VERSION} AS build
 ARG VERSION
 
 RUN install -D -m 0644 \

@@ -1,6 +1,7 @@
+ARG NAME=chrony
 ARG VERSION=4.9
 
-FROM oci.badsysadm.local:80/dep/net/chrony:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/net/${NAME}:${VERSION} AS dep_image
 FROM dep_image AS build
 ARG VERSION
 ARG SOURCE_DATE_EPOCH=946684800

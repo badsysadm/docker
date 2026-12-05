@@ -1,6 +1,7 @@
+ARG NAME=equivs
 ARG VERSION=2.3.3
 
-FROM oci.badsysadm.local:80/dep/dev/equivs:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/equivs

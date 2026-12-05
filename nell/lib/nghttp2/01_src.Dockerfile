@@ -1,3 +1,5 @@
+ARG NAME=nghttp2
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 ARG VERSION=1.71.0
 

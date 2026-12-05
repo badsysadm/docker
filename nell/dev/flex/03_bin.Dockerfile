@@ -1,6 +1,7 @@
+ARG NAME=flex
 ARG VERSION=2.6.4
 
-FROM oci.badsysadm.local:80/dep/dev/flex:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/flex

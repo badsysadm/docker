@@ -1,6 +1,7 @@
+ARG NAME=git
 ARG VERSION=2.56.0
 
-FROM oci.badsysadm.local:80/dep/dev/git:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/git

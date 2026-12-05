@@ -1,6 +1,7 @@
+ARG NAME=debhelper
 ARG VERSION=14.5
 
-FROM oci.badsysadm.local:80/src/dev/debhelper:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/dev/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

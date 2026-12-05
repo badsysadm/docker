@@ -1,6 +1,7 @@
+ARG NAME=patch
 ARG VERSION=2.8.1
 
-FROM oci.badsysadm.local:80/dep/dev/patch:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/patch

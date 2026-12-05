@@ -1,7 +1,8 @@
+ARG NAME=cosign
 ARG VERSION=3.1.4
 ARG GO_VERSION=1.27.3
 
-FROM oci.badsysadm.local:80/src/security/cosign:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/security/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 ARG GO_VERSION

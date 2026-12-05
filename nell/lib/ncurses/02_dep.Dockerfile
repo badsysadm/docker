@@ -1,6 +1,7 @@
+ARG NAME=ncurses
 ARG VERSION=6.6
 
-FROM oci.badsysadm.local:80/src/lib/ncurses:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/lib/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

@@ -1,3 +1,4 @@
+ARG NAME=buildbot
 ARG VERSION=4.3.0
 ARG PYTHON_VERSION=3.14.7
 ARG GLIBC_VERSION=2.44
@@ -10,7 +11,7 @@ FROM oci.badsysadm.local:80/bin/system/glibc:${GLIBC_VERSION} AS glibc_image
 FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
 FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
 FROM 127.0.0.1:12670/pkg/utils/git:${GIT_VERSION} AS git_image
-FROM oci.badsysadm.local:80/dep/infra/buildbot:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/infra/${NAME}:${VERSION} AS build
 ARG VERSION
 
 COPY --from=python_image /usr/bin/python3 /usr/bin/python3.14 /src/target/usr/bin/

@@ -1,3 +1,5 @@
+ARG NAME=rsyslog
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 
 ARG VERSION=8.2608.0

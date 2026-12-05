@@ -1,3 +1,5 @@
+ARG NAME=sudo
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 ARG VERSION=1.9.17p2
 

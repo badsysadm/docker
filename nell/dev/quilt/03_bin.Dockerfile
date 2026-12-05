@@ -1,6 +1,7 @@
+ARG NAME=quilt
 ARG VERSION=0.69
 
-FROM oci.badsysadm.local:80/dep/dev/quilt:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/quilt

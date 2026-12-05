@@ -1,3 +1,4 @@
+ARG NAME=krb5
 ARG VERSION=1.22.2
 ARG SASL_VERSION=2.1.28
 ARG OPENLDAP_VERSION=2.6.15
@@ -7,7 +8,7 @@ ARG OPENSSL_VERSION=3.6.5
 ARG ZLIB_VERSION=1.3.1
 ARG ZSTD_VERSION=1.6.0
 
-FROM oci.badsysadm.local:80/src/security/krb5:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/security/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
 FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
 FROM oci.badsysadm.local:80/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image

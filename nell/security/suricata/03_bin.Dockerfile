@@ -1,6 +1,7 @@
+ARG NAME=suricata
 ARG VERSION=8.0.8
 
-FROM oci.badsysadm.local:80/dep/security/suricata:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/security/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/suricata

@@ -1,6 +1,7 @@
+ARG NAME=wipe
 ARG VERSION=0.24
 
-FROM oci.badsysadm.local:80/dep/utils/wipe:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/utils/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

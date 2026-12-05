@@ -1,6 +1,7 @@
+ARG NAME=tree
 ARG VERSION=2.3.2
 
-FROM oci.badsysadm.local:80/src/utils/tree:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/utils/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

@@ -1,6 +1,7 @@
+ARG NAME=libnftnl
 ARG VERSION=1.3.2
 
-FROM oci.badsysadm.local:80/dep/lib/libnftnl:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

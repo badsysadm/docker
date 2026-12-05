@@ -1,6 +1,7 @@
+ARG NAME=xzutils
 ARG VERSION=5.8.5
 
-FROM oci.badsysadm.local:80/dep/utils/xzutils:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/utils/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

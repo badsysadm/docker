@@ -1,6 +1,7 @@
+ARG NAME=cmake
 ARG VERSION=4.5.1
 
-FROM oci.badsysadm.local:80/dep/dev/cmake:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/cmake

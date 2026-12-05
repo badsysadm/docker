@@ -1,6 +1,7 @@
+ARG NAME=bats
 ARG VERSION=1.14.0
 
-FROM oci.badsysadm.local:80/src/test/bats:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/test/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

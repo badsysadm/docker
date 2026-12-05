@@ -1,3 +1,4 @@
+ARG NAME=suricata
 ARG VERSION=8.0.8
 ARG OPENSSL_VERSION=3.6.5
 ARG ZLIB_VERSION=1.3.1
@@ -18,7 +19,7 @@ ARG LIBNFNETLINK_VERSION=1.0.2
 ARG LIBNETFILTER_QUEUE_VERSION=1.0.5
 ARG LIBNETFILTER_LOG_VERSION=1.0.2
 
-FROM oci.badsysadm.local:80/src/security/suricata:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/security/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
 FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
 FROM oci.badsysadm.local:80/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image

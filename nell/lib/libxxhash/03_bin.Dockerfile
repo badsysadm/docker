@@ -1,6 +1,7 @@
+ARG NAME=libxxhash
 ARG VERSION=0.8.3
 
-FROM oci.badsysadm.local:80/dep/lib/libxxhash:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/xxhash

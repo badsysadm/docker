@@ -1,6 +1,7 @@
+ARG NAME=apt
 ARG VERSION=3.3.5
 
-FROM oci.badsysadm.local:80/src/system/apt:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/system/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

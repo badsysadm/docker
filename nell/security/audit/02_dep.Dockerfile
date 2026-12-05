@@ -1,8 +1,9 @@
+ARG NAME=audit
 ARG VERSION=4.2.1
 
 ARG LIBCAP_NG_VERSION=0.8.5
 
-FROM oci.badsysadm.local:80/src/security/audit:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/security/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/lib/libcap-ng:${LIBCAP_NG_VERSION} AS libcap_ng_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 

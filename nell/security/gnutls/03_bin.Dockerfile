@@ -1,6 +1,7 @@
+ARG NAME=gnutls
 ARG VERSION=3.8.14
 
-FROM oci.badsysadm.local:80/dep/security/gnutls:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/security/${NAME}:${VERSION} AS dep_image
 FROM dep_image AS build
 ARG VERSION
 

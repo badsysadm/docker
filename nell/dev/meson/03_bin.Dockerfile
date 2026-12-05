@@ -1,6 +1,7 @@
+ARG NAME=meson
 ARG VERSION=1.12.1
 
-FROM oci.badsysadm.local:80/dep/dev/meson:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/meson

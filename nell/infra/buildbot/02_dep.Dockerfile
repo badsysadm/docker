@@ -1,7 +1,8 @@
+ARG NAME=buildbot
 ARG VERSION=4.3.0
 ARG PYTHON_VERSION=3.14.7
 
-FROM oci.badsysadm.local:80/src/infra/buildbot:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/infra/${NAME}:${VERSION} AS src_image
 FROM 127.0.0.1:12670/pkg/dev/python3.14:${PYTHON_VERSION} AS python_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 

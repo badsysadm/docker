@@ -1,9 +1,10 @@
+ARG NAME=ots
 ARG VERSION=1.23.1
 ARG GO_VERSION=1.27.3
 ARG NODE_VERSION=24.19.0
 ARG PNPM_VERSION=11.28.6
 
-FROM oci.badsysadm.local:80/src/security/ots:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/security/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 ARG GO_VERSION

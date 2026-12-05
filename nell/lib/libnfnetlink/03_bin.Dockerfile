@@ -1,6 +1,7 @@
+ARG NAME=libnfnetlink
 ARG VERSION=1.0.2
 
-FROM oci.badsysadm.local:80/dep/lib/libnfnetlink:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/libnfnetlink

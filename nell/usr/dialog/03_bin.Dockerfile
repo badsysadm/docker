@@ -1,6 +1,7 @@
+ARG NAME=dialog
 ARG VERSION=1.3-20260721
 
-FROM oci.badsysadm.local:80/dep/usr/dialog:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/usr/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

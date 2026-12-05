@@ -1,3 +1,4 @@
+ARG NAME=polkit
 ARG VERSION=127
 
 ARG LIBPCRE2_VERSION=10.49
@@ -6,7 +7,7 @@ ARG PAM_VERSION=1.7.2
 ARG SYSTEMD_VERSION=261
 ARG GLIB_VERSION=2.91.0
 
-FROM oci.badsysadm.local:80/src/security/polkit:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/security/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/system/pam:${PAM_VERSION} AS pam_image
 FROM oci.badsysadm.local:80/bin/system/systemd:${SYSTEMD_VERSION} AS systemd_image
 FROM oci.badsysadm.local:80/bin/lib/glib:${GLIB_VERSION} AS glib_image

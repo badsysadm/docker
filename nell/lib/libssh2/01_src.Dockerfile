@@ -1,3 +1,5 @@
+ARG NAME=libssh2
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 ARG VERSION=1.11.1
 

@@ -1,3 +1,5 @@
+ARG NAME=binsider
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 ARG VERSION=0.3.2
 

@@ -1,3 +1,5 @@
+ARG NAME=coreutils
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 ARG VERSION=9.5
 

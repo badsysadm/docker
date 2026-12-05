@@ -1,6 +1,7 @@
+ARG NAME=m4
 ARG VERSION=1.4.21
 
-FROM oci.badsysadm.local:80/src/dev/m4:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/dev/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

@@ -1,6 +1,7 @@
+ARG NAME=audit
 ARG VERSION=4.2.1
 
-FROM oci.badsysadm.local:80/dep/security/audit:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/security/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/audit

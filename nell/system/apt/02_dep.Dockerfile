@@ -1,3 +1,4 @@
+ARG NAME=apt
 ARG VERSION=3.3.8
 ARG OPENSSL_VERSION=3.6.5
 ARG ZLIB_VERSION=1.3.1
@@ -10,7 +11,7 @@ ARG LIBXXHASH_VERSION=0.8.3
 ARG LIBGCRYPT_VERSION=1.12.4
 ARG LIBGPG_ERROR_VERSION=1.61
 
-FROM oci.badsysadm.local:80/src/system/apt:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/system/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/lib/libgcrypt:${LIBGCRYPT_VERSION} AS libgcrypt_image
 FROM oci.badsysadm.local:80/bin/lib/libgpg-error:${LIBGPG_ERROR_VERSION} AS libgpg_error_image
 FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image

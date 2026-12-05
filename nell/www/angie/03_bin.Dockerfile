@@ -1,6 +1,7 @@
+ARG NAME=angie
 ARG VERSION=1.12.6
 
-FROM oci.badsysadm.local:80/dep/www/angie:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/www/${NAME}:${VERSION} AS build
 ARG VERSION
 ARG SOURCE_DATE_EPOCH=1700000000
 

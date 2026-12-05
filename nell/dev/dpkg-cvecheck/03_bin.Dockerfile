@@ -1,6 +1,7 @@
+ARG NAME=dpkg-cvecheck
 ARG VERSION=0.1.0
 
-FROM oci.badsysadm.local:80/dep/dev/dpkg-cvecheck:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/dpkg-cvecheck

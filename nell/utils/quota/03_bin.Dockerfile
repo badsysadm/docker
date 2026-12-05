@@ -1,6 +1,7 @@
+ARG NAME=quota
 ARG VERSION=4.11
 
-FROM oci.badsysadm.local:80/dep/utils/quota:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/utils/${NAME}:${VERSION} AS dep_image
 FROM dep_image AS build
 ARG VERSION
 

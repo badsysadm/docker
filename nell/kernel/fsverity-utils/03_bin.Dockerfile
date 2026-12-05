@@ -1,6 +1,7 @@
+ARG NAME=fsverity-utils
 ARG VERSION=1.7
 
-FROM oci.badsysadm.local:80/dep/kernel/fsverity-utils:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/kernel/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/fsverity-utils

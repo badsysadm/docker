@@ -1,6 +1,7 @@
+ARG NAME=grep
 ARG VERSION=3.12
 
-FROM oci.badsysadm.local:80/dep/utils/grep:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/utils/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/grep

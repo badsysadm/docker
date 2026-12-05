@@ -1,6 +1,7 @@
+ARG NAME=console-setup
 ARG VERSION=1.249
 
-FROM oci.badsysadm.local:80/dep/usr/console-setup:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/usr/${NAME}:${VERSION} AS dep_image
 FROM dep_image AS build
 ARG VERSION
 

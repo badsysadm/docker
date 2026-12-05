@@ -1,6 +1,7 @@
+ARG NAME=kbd
 ARG VERSION=2.10.0
 
-FROM oci.badsysadm.local:80/dep/usr/kbd:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/usr/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

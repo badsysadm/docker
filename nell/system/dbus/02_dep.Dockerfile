@@ -1,6 +1,7 @@
+ARG NAME=dbus
 ARG VERSION=1.16.2
 
-FROM oci.badsysadm.local:80/src/system/dbus:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/system/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

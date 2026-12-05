@@ -1,6 +1,7 @@
+ARG NAME=vault
 ARG VERSION=2.2.1
 
-FROM oci.badsysadm.local:80/dep/security/vault:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/security/${NAME}:${VERSION} AS build
 ARG VERSION
 
 # All toolchains and dependencies are supplied by the dep image.

@@ -1,6 +1,7 @@
+ARG NAME=devscripts
 ARG VERSION=2.26.13
 
-FROM oci.badsysadm.local:80/src/dev/devscripts:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/dev/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

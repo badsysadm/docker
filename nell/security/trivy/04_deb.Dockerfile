@@ -1,7 +1,8 @@
+ARG NAME=trivy
 ARG VERSION=0.76.2
 ARG CVECHECK_VERSION=0.1.0
 
-FROM oci.badsysadm.local:80/bin/security/trivy:${VERSION} AS bin_image
+FROM oci.badsysadm.local:80/bin/security/${NAME}:${VERSION} AS bin_image
 FROM oci.badsysadm.local:80/deb/dev/dpkg-cvecheck:${CVECHECK_VERSION} AS cve_image
 
 FROM 127.0.0.1:12670/get/dep:latest AS build

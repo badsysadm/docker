@@ -1,6 +1,7 @@
+ARG NAME=gnupg
 ARG VERSION=2.5.24
 
-FROM oci.badsysadm.local:80/dep/security/gnupg:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/security/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/gnupg

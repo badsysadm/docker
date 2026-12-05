@@ -1,6 +1,7 @@
+ARG NAME=openssl
 ARG VERSION=3.6.5
 
-FROM oci.badsysadm.local:80/dep/security/openssl:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/security/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

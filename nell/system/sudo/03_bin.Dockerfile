@@ -1,6 +1,7 @@
+ARG NAME=sudo
 ARG VERSION=1.9.17p2
 
-FROM oci.badsysadm.local:80/dep/system/sudo:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/system/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

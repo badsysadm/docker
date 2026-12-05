@@ -1,6 +1,7 @@
+ARG NAME=ots
 ARG VERSION=1.23.1
 
-FROM oci.badsysadm.local:80/dep/security/ots:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/security/${NAME}:${VERSION} AS build
 ARG VERSION
 
 ENV GOOS=linux GOARCH=amd64 CGO_ENABLED=0

@@ -42,18 +42,20 @@ def dependencies(package, projects):
             if not image:
                 continue
             section, name, version = image.groups()
-            if section == path.parent.name and name == package:
-                continue
-            if name not in projects:
-                raise ValueError(f"{dockerfile}: unknown NELL project {section}/{name}")
-            if projects[name].parent.name != section:
-                raise ValueError(f"{dockerfile}: section mismatch for {section}/{name}")
 
             def substitute(match):
                 variable = match.group(1)
                 if variable not in args:
                     raise ValueError(f"{dockerfile}: missing ARG {variable} for {section}/{name}")
                 return args[variable]
+
+            name = VARIABLE.sub(substitute, name)
+            if section == path.parent.name and name == package:
+                continue
+            if name not in projects:
+                raise ValueError(f"{dockerfile}: unknown NELL project {section}/{name}")
+            if projects[name].parent.name != section:
+                raise ValueError(f"{dockerfile}: section mismatch for {section}/{name}")
 
             version = VARIABLE.sub(substitute, version)
             if "$" in version:

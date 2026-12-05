@@ -1,7 +1,8 @@
+ARG NAME=logrotate
 ARG VERSION=3.22.0
 ARG ACL_VERSION=2.4.0
 
-FROM oci.badsysadm.local:80/src/system/logrotate:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/system/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/security/acl:${ACL_VERSION} AS acl_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 

@@ -1,3 +1,5 @@
+ARG NAME=vault
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 ARG VERSION=2.2.1
 

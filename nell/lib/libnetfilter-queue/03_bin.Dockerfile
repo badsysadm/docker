@@ -1,6 +1,7 @@
+ARG NAME=libnetfilter-queue
 ARG VERSION=1.0.5
 
-FROM oci.badsysadm.local:80/dep/lib/libnetfilter-queue:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/libnetfilter_queue

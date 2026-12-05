@@ -1,6 +1,7 @@
+ARG NAME=libnet
 ARG VERSION=1.3
 
-FROM oci.badsysadm.local:80/dep/lib/libnet:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/libnet

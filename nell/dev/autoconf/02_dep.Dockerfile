@@ -1,7 +1,8 @@
+ARG NAME=autoconf
 ARG VERSION=2.73
 ARG M4_VERSION=1.4.21
 
-FROM oci.badsysadm.local:80/src/dev/autoconf:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/dev/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/dev/m4:${M4_VERSION} AS m4_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 

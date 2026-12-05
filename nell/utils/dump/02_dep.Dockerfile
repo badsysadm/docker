@@ -1,3 +1,4 @@
+ARG NAME=dump
 ARG VERSION=0.4b56
 
 ARG BZIP2_VERSION=1.0.8
@@ -5,7 +6,7 @@ ARG LIBPCRE2_VERSION=10.49
 ARG ZLIB_VERSION=1.3.1
 ARG UTIL_LINUX_VERSION=2.42.2
 
-FROM oci.badsysadm.local:80/src/utils/dump:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/utils/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/utils/util-linux:${UTIL_LINUX_VERSION} AS util_linux_image
 FROM oci.badsysadm.local:80/bin/lib/bzip2:${BZIP2_VERSION} AS bzip2_image
 FROM oci.badsysadm.local:80/bin/lib/libpcre2:${LIBPCRE2_VERSION} AS libpcre2_image

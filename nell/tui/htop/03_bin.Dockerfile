@@ -1,6 +1,7 @@
+ARG NAME=htop
 ARG VERSION=3.5.3
 
-FROM oci.badsysadm.local:80/dep/tui/htop:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/tui/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/htop

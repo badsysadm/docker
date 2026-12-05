@@ -1,6 +1,7 @@
+ARG NAME=mc
 ARG VERSION=4.8.33
 
-FROM oci.badsysadm.local:80/dep/tui/mc:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/tui/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/mc

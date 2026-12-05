@@ -1,6 +1,7 @@
+ARG NAME=curl
 ARG VERSION=8.23.0
 
-FROM oci.badsysadm.local:80/bin/net/curl:${VERSION} AS bin_image
+FROM oci.badsysadm.local:80/bin/net/${NAME}:${VERSION} AS bin_image
 
 FROM 127.0.0.1:12670/get/dep:latest AS build
 ARG VERSION

@@ -1,8 +1,9 @@
+ARG NAME=procps
 ARG VERSION=4.0.7
 
 ARG NCURSES_VERSION=6.6
 
-FROM oci.badsysadm.local:80/src/utils/procps:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/utils/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/lib/ncurses:${NCURSES_VERSION} AS ncurses_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 

@@ -1,6 +1,7 @@
+ARG NAME=ncurses
 ARG VERSION=6.6
 
-FROM oci.badsysadm.local:80/dep/lib/ncurses:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

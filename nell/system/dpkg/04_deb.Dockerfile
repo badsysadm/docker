@@ -1,6 +1,7 @@
+ARG NAME=dpkg
 ARG VERSION=1.22.22
 
-FROM oci.badsysadm.local:80/bin/system/dpkg:${VERSION} AS bin_image
+FROM oci.badsysadm.local:80/bin/system/${NAME}:${VERSION} AS bin_image
 
 FROM 127.0.0.1:12670/get/dep:latest AS build
 ARG VERSION

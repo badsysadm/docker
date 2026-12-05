@@ -1,3 +1,5 @@
+ARG NAME=calino
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 ARG VERSION=0.42.0
 

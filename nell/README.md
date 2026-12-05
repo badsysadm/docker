@@ -51,6 +51,10 @@ RUN git clone -q --single-branch --branch "v${VERSION}" --depth 1 \
 Префикс `v` в имени тега используется только если он принят у конкретного
 upstream; в остальных случаях указывается `"${VERSION}"`.
 
+Во всех Dockerfile профиля указывается `ARG NAME` с именем проекта
+по умолчанию. При сборке через `make <project>` аргумент передаётся из
+имени цели. В `FROM` он подставляется в имя собственных образов проекта.
+
 ### `02_dep.Dockerfile`
 
 Все аргументы, используемые в `FROM` (включая версии зависимостей),
@@ -58,10 +62,11 @@ upstream; в остальных случаях указывается `"${VERSIO
 не доступен для подстановки в `FROM` следующих стадий. Например:
 
 ```dockerfile
+ARG NAME=example
 ARG VERSION=1.0.0
 ARG ZLIB_VERSION=1.3.1
 
-FROM oci.badsysadm.local:80/src/lib/example:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/lib/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 ```

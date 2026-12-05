@@ -1,6 +1,7 @@
+ARG NAME=npth
 ARG VERSION=1.8
 
-FROM oci.badsysadm.local:80/dep/lib/npth:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/npth

@@ -1,10 +1,11 @@
+ARG NAME=aide
 ARG VERSION=0.19.4
 
 ARG ACL_VERSION=2.4.0
 ARG LIBPCRE2_VERSION=10.49
 ARG ZLIB_VERSION=1.3.1
 
-FROM oci.badsysadm.local:80/src/security/aide:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/security/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/security/acl:${ACL_VERSION} AS acl_image
 FROM oci.badsysadm.local:80/bin/lib/libpcre2:${LIBPCRE2_VERSION} AS libpcre2_image
 FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image

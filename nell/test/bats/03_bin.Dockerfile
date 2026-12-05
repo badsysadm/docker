@@ -1,6 +1,7 @@
+ARG NAME=bats
 ARG VERSION=1.14.0
 
-FROM oci.badsysadm.local:80/dep/test/bats:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/test/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/bats-core

@@ -1,6 +1,7 @@
+ARG NAME=util-linux
 ARG VERSION=2.42.2
 
-FROM oci.badsysadm.local:80/dep/utils/util-linux:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/utils/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

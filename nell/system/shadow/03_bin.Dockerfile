@@ -1,6 +1,7 @@
+ARG NAME=shadow
 ARG VERSION=4.20.3
 
-FROM oci.badsysadm.local:80/dep/system/shadow:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/system/${NAME}:${VERSION} AS dep_image
 FROM dep_image AS build
 ARG VERSION
 

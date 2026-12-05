@@ -1,6 +1,7 @@
+ARG NAME=which
 ARG VERSION=2.25
 
-FROM oci.badsysadm.local:80/dep/utils/which:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/utils/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/which

@@ -1,6 +1,7 @@
+ARG NAME=debhelper
 ARG VERSION=14.5
 
-FROM oci.badsysadm.local:80/dep/dev/debhelper:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/debhelper

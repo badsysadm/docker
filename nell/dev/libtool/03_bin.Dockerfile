@@ -1,6 +1,7 @@
+ARG NAME=libtool
 ARG VERSION=2.6.2
 
-FROM oci.badsysadm.local:80/dep/dev/libtool:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/libtool

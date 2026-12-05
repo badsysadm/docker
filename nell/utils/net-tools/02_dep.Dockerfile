@@ -1,6 +1,7 @@
+ARG NAME=net-tools
 ARG VERSION=2.10
 
-FROM oci.badsysadm.local:80/src/utils/net-tools:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/utils/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/

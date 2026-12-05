@@ -1,3 +1,4 @@
+ARG NAME=gnupg
 ARG VERSION=2.5.24
 ARG LIBGPG_ERROR_VERSION=1.61
 ARG LIBGCRYPT_VERSION=1.12.4
@@ -7,7 +8,7 @@ ARG NPTH_VERSION=1.8
 ARG ZLIB_VERSION=1.3.1
 ARG BZIP2_VERSION=1.0.8
 
-FROM oci.badsysadm.local:80/src/security/gnupg:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/security/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/lib/libgpg-error:${LIBGPG_ERROR_VERSION} AS libgpg_error_image
 FROM oci.badsysadm.local:80/bin/lib/libgcrypt:${LIBGCRYPT_VERSION} AS libgcrypt_image
 FROM oci.badsysadm.local:80/bin/lib/libassuan:${LIBASSUAN_VERSION} AS libassuan_image

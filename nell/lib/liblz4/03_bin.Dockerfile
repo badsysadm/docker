@@ -1,6 +1,7 @@
+ARG NAME=liblz4
 ARG VERSION=1.10.0
 
-FROM oci.badsysadm.local:80/dep/lib/liblz4:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/lz4

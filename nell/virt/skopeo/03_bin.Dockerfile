@@ -1,6 +1,7 @@
+ARG NAME=skopeo
 ARG VERSION=1.24.1
 
-FROM oci.badsysadm.local:80/dep/virt/skopeo:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/virt/${NAME}:${VERSION} AS build
 ARG VERSION
 
 ENV GOOS=linux GOARCH=amd64 CGO_ENABLED=0

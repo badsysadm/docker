@@ -1,6 +1,7 @@
+ARG NAME=libbpf
 ARG VERSION=1.8.0
 
-FROM oci.badsysadm.local:80/dep/lib/libbpf:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/libbpf

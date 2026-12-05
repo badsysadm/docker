@@ -1,3 +1,5 @@
+ARG NAME=apt
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 ARG VERSION=3.3.8
 

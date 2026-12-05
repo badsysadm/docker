@@ -1,6 +1,7 @@
+ARG NAME=nftables
 ARG VERSION=1.1.7
 
-FROM oci.badsysadm.local:80/dep/net/nftables:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/net/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

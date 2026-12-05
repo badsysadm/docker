@@ -1,10 +1,11 @@
+ARG NAME=util-linux
 ARG VERSION=2.42.2
 
 ARG AUDIT_VERSION=4.2.1
 ARG LIBCAP_NG_VERSION=0.8.5
 ARG PAM_VERSION=1.7.2
 
-FROM oci.badsysadm.local:80/src/utils/util-linux:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/utils/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/system/pam:${PAM_VERSION} AS pam_image
 FROM oci.badsysadm.local:80/bin/security/audit:${AUDIT_VERSION} AS audit_image
 FROM oci.badsysadm.local:80/bin/lib/libcap-ng:${LIBCAP_NG_VERSION} AS libcap_ng_image

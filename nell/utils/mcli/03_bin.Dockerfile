@@ -1,6 +1,7 @@
+ARG NAME=mcli
 ARG VERSION=2026-10-26T00-00-00Z
 
-FROM oci.badsysadm.local:80/dep/utils/mcli:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/utils/${NAME}:${VERSION} AS build
 ARG VERSION
 
 ENV GOOS=linux GOARCH=amd64 CGO_ENABLED=0

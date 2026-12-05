@@ -1,3 +1,5 @@
+ARG NAME=libyaml
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 ARG VERSION=0.2.5
 

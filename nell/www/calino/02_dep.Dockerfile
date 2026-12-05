@@ -1,8 +1,9 @@
+ARG NAME=calino
 ARG VERSION=0.42.0
 ARG NODE_VERSION=24.19.0
 ARG PNPM_VERSION=10.30.3
 
-FROM oci.badsysadm.local:80/src/www/calino:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/www/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 ARG NODE_VERSION

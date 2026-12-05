@@ -1,7 +1,8 @@
+ARG NAME=cracklib
 ARG VERSION=2.10.3
 ARG ZLIB_VERSION=1.3.1
 
-FROM oci.badsysadm.local:80/src/security/cracklib:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/security/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 

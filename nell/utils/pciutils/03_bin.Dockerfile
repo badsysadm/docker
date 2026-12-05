@@ -1,6 +1,7 @@
+ARG NAME=pciutils
 ARG VERSION=3.15.0
 
-FROM oci.badsysadm.local:80/dep/utils/pciutils:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/utils/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/pciutils

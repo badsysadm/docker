@@ -1,6 +1,7 @@
+ARG NAME=libmd
 ARG VERSION=1.3.0
 
-FROM oci.badsysadm.local:80/dep/lib/libmd:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/libmd

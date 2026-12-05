@@ -1,9 +1,10 @@
+ARG NAME=vault
 ARG VERSION=2.2.1
 ARG GO_VERSION=1.27.3
 ARG NODE_VERSION=24.19.0
 ARG PNPM_VERSION=10.22.0
 
-FROM oci.badsysadm.local:80/src/security/vault:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/security/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 ARG GO_VERSION

@@ -1,3 +1,4 @@
+ARG NAME=curl
 ARG VERSION=8.23.0
 ARG LIBSSH2_VERSION=1.11.1
 ARG NGHTTP2_VERSION=1.71.0
@@ -5,7 +6,7 @@ ARG OPENSSL_VERSION=3.6.5
 ARG ZLIB_VERSION=1.3.1
 ARG ZSTD_VERSION=1.6.0
 
-FROM oci.badsysadm.local:80/src/net/curl:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/net/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/lib/libssh2:${LIBSSH2_VERSION} AS libssh2_image
 FROM oci.badsysadm.local:80/bin/lib/nghttp2:${NGHTTP2_VERSION} AS nghttp2_image
 FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image

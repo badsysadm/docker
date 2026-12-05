@@ -1,6 +1,7 @@
+ARG NAME=libmaxminddb
 ARG VERSION=1.14.1
 
-FROM oci.badsysadm.local:80/dep/lib/libmaxminddb:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/libmaxminddb

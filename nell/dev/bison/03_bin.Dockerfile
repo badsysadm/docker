@@ -1,6 +1,7 @@
+ARG NAME=bison
 ARG VERSION=3.8.2
 
-FROM oci.badsysadm.local:80/dep/dev/bison:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/bison

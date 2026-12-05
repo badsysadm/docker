@@ -1,3 +1,4 @@
+ARG NAME=tar
 ARG VERSION=1.35
 
 ARG ACL_VERSION=2.4.0
@@ -6,7 +7,7 @@ ARG XZUTILS_VERSION=5.8.5
 ARG ZLIB_VERSION=1.3.1
 ARG ZSTD_VERSION=1.6.0
 
-FROM oci.badsysadm.local:80/src/utils/tar:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/utils/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/security/acl:${ACL_VERSION} AS acl_image
 FROM oci.badsysadm.local:80/bin/lib/bzip2:${BZIP2_VERSION} AS bzip2_image
 FROM oci.badsysadm.local:80/bin/utils/xzutils:${XZUTILS_VERSION} AS xzutils_image

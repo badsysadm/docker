@@ -1,6 +1,7 @@
+ARG NAME=bash
 ARG VERSION=5.3
 
-FROM oci.badsysadm.local:80/dep/usr/bash:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/usr/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

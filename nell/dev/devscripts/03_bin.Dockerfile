@@ -1,6 +1,7 @@
+ARG NAME=devscripts
 ARG VERSION=2.26.13
 
-FROM oci.badsysadm.local:80/dep/dev/devscripts:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/devscripts

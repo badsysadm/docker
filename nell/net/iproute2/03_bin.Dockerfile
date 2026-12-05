@@ -1,6 +1,7 @@
+ARG NAME=iproute2
 ARG VERSION=7.2.0
 
-FROM oci.badsysadm.local:80/dep/net/iproute2:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/net/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

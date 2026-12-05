@@ -1,6 +1,7 @@
+ARG NAME=binutils
 ARG VERSION=2.47
 
-FROM oci.badsysadm.local:80/dep/utils/binutils:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/utils/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

@@ -1,6 +1,7 @@
+ARG NAME=gnupg
 ARG VERSION=2.5.24
 
-FROM oci.badsysadm.local:80/bin/security/gnupg:${VERSION} AS bin_image
+FROM oci.badsysadm.local:80/bin/security/${NAME}:${VERSION} AS bin_image
 
 FROM 127.0.0.1:12670/get/dep:latest AS build
 ARG VERSION

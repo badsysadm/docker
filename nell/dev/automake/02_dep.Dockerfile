@@ -1,8 +1,9 @@
+ARG NAME=automake
 ARG VERSION=1.19
 ARG AUTOCONF_VERSION=2.73
 ARG M4_VERSION=1.4.21
 
-FROM oci.badsysadm.local:80/src/dev/automake:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/dev/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/dev/autoconf:${AUTOCONF_VERSION} AS autoconf_image
 FROM oci.badsysadm.local:80/bin/dev/m4:${M4_VERSION} AS m4_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build

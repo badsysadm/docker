@@ -1,6 +1,7 @@
+ARG NAME=cracklib
 ARG VERSION=2.10.3
 
-FROM oci.badsysadm.local:80/dep/security/cracklib:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/security/${NAME}:${VERSION} AS dep_image
 FROM dep_image AS build
 ARG VERSION
 

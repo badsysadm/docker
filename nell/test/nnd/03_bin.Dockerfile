@@ -1,6 +1,7 @@
+ARG NAME=nnd
 ARG VERSION=0.80
 
-FROM oci.badsysadm.local:80/dep/test/nnd:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/test/${NAME}:${VERSION} AS build
 ARG VERSION
 
 ENV CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup

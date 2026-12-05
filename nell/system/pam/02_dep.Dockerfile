@@ -1,9 +1,10 @@
+ARG NAME=pam
 ARG VERSION=1.7.2
 
 ARG AUDIT_VERSION=4.2.1
 ARG LIBCAP_NG_VERSION=0.8.5
 
-FROM oci.badsysadm.local:80/src/system/pam:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/system/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/security/audit:${AUDIT_VERSION} AS audit_image
 FROM oci.badsysadm.local:80/bin/lib/libcap-ng:${LIBCAP_NG_VERSION} AS libcap_ng_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build

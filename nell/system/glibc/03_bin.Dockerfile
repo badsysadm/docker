@@ -1,6 +1,7 @@
+ARG NAME=glibc
 ARG VERSION=2.44
 
-FROM oci.badsysadm.local:80/dep/system/glibc:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/system/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

@@ -1,3 +1,5 @@
+ARG NAME=libmaxminddb
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 ARG VERSION=1.14.1
 

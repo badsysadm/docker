@@ -1,6 +1,7 @@
+ARG NAME=logrotate
 ARG VERSION=3.22.0
 
-FROM oci.badsysadm.local:80/dep/system/logrotate:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/system/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

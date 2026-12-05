@@ -1,3 +1,5 @@
+ARG NAME=trivy
+
 FROM oci.badsysadm.local:80/get/source:latest AS build
 ARG VERSION=0.76.2
 

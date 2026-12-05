@@ -1,8 +1,9 @@
+ARG NAME=grub
 ARG VERSION=2.14
 
 ARG XZUTILS_VERSION=5.8.5
 
-FROM oci.badsysadm.local:80/src/system/grub:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/src/system/${NAME}:${VERSION} AS src_image
 FROM oci.badsysadm.local:80/bin/utils/xzutils:${XZUTILS_VERSION} AS xzutils_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 

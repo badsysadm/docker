@@ -1,6 +1,7 @@
+ARG NAME=tcpdump
 ARG VERSION=4.99.7
 
-FROM oci.badsysadm.local:80/dep/net/tcpdump:${VERSION} AS build
+FROM oci.badsysadm.local:80/dep/net/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/tcpdump

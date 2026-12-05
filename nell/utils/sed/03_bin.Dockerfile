@@ -1,6 +1,7 @@
+ARG NAME=sed
 ARG VERSION=4.9
 
-FROM oci.badsysadm.local:80/dep/utils/sed:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/utils/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION
