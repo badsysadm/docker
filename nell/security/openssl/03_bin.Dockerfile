@@ -30,15 +30,18 @@ RUN perl -pi -e 's/^BIN_LDFLAGS=/BIN_LDFLAGS=-static /g' Makefile && \
 RUN make -j$(nproc)
 RUN make install DESTDIR=/src/target
 
-RUN rm -rf /src/target/usr/share/doc /src/target/usr/share/man
+RUN rm -rf \
+    /src/target/usr/share/doc \
+    /src/target/usr/share/man
 
-FROM scratch AS bundle 
+FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
-LABEL org.opencontainers.image.description="openssl static bundle" 
+LABEL org.opencontainers.image.description="openssl static bundle"
 
 COPY --from=build /src/target/ /target/

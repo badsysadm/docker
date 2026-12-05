@@ -10,7 +10,9 @@ FROM ${REGISTRY}/pkg/dev/python3.14:${PYTHON_VERSION} AS python_image
 FROM ${REGISTRY}/pkg/libs/glibc:${GLIBC_VERSION} AS glibc_image
 FROM ${REGISTRY}/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
 FROM ${REGISTRY}/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
-FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
+
+FROM dep_image AS build
 ARG VERSION
 
 COPY --from=python_image /usr/bin/python3.14 /src/target/usr/bin/python3.14
@@ -49,8 +51,10 @@ FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Convert RSS and Atom feeds to email"
+
 COPY --from=build /src/target/ /target/

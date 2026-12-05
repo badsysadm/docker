@@ -3,6 +3,7 @@ ARG NAME=gnutls
 ARG VERSION=3.8.14
 
 FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS dep_image
+
 FROM dep_image AS build
 
 WORKDIR /src/gnutls
@@ -41,19 +42,22 @@ RUN make -C src clean && \
 
 RUN make install DESTDIR=/src/target
 
-RUN rm -rf /src/target/usr/share/doc \
-           /src/target/usr/share/man \
-           /src/target/usr/share/info \
-           /src/target/usr/share/locale \
-           /src/target/usr/share/gtk-doc && \
+RUN rm -rf \
+    /src/target/usr/share/doc \
+    /src/target/usr/share/man \
+    /src/target/usr/share/info \
+    /src/target/usr/share/locale \
+    /src/target/usr/share/gtk-doc && \
     find /src/target -type f -name '*.la' -delete
 
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="GnuTLS library without PKCS#11 support"
+
 COPY --from=build /src/target/ /target/

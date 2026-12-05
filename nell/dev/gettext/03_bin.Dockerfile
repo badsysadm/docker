@@ -2,7 +2,9 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=gettext
 ARG VERSION=1.0
 
-FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS dep_image
+
+FROM dep_image AS build
 
 WORKDIR /src/gettext
 
@@ -42,9 +44,9 @@ RUN make install DESTDIR=/src/target \
     man_HTML=
 
 RUN rm -rf \
+    /src/target/usr/share/doc \
     /src/target/usr/share/man \
     /src/target/usr/share/info \
-    /src/target/usr/share/doc \
     /src/target/usr/share/locale && \
     find /src/target -type f -name '*.la' -delete
 
@@ -52,8 +54,10 @@ FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="GNU Gettext internationalization tools"
+
 COPY --from=build /src/target/ /target/

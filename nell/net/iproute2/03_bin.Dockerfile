@@ -37,16 +37,17 @@ RUN make install \
     LDFLAGS="-static-libgcc -L/src/static-libs -Wl,--as-needed"
 
 RUN rm -rf \
-        /src/target/usr/share/man \
-        /src/target/usr/share/doc \
-        /src/target/usr/share/bash-completion \
-        /src/target/usr/include && \
+    /src/target/usr/share/doc \
+    /src/target/usr/share/man \
+    /src/target/usr/share/bash-completion \
+    /src/target/usr/include && \
     rm -f /src/target/sbin/routel
 
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"

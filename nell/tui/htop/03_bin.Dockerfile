@@ -2,7 +2,9 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=htop
 ARG VERSION=3.5.3
 
-FROM ${REGISTRY}/dep/tui/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/tui/${NAME}:${VERSION} AS dep_image
+
+FROM dep_image AS build
 
 WORKDIR /src/htop
 
@@ -30,8 +32,8 @@ RUN ./configure \
 RUN make -j$(nproc)
 RUN make install DESTDIR=/src/target
 RUN rm -rf \
-    /src/target/usr/share/man \
     /src/target/usr/share/doc \
+    /src/target/usr/share/man \
     /src/target/usr/share/info \
     /src/target/usr/share/applications \
     /src/target/usr/share/pixmaps \
@@ -41,8 +43,10 @@ FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Interactive process viewer"
+
 COPY --from=build /src/target/ /target/

@@ -3,6 +3,7 @@ ARG NAME=chrony
 ARG VERSION=4.9
 
 FROM ${REGISTRY}/dep/net/${NAME}:${VERSION} AS dep_image
+
 FROM dep_image AS build
 ARG SOURCE_DATE_EPOCH=946684800
 
@@ -38,6 +39,7 @@ FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"

@@ -2,7 +2,9 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=devscripts
 ARG VERSION=2.26.13
 
-FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS dep_image
+
+FROM dep_image AS build
 ARG VERSION
 
 WORKDIR /src/devscripts
@@ -20,10 +22,10 @@ RUN mkdir -p /src/target/usr/bin /src/target/usr/share/devscripts && \
         TZ=UTC PERL_HASH_SEED=0 PERL_PERTURB_KEYS=0 \
         faketime -f '2020-01-01 00:00:00' \
         pp -B -I lib \
-           -M Dpkg::Changelog::Parse \
-           -M Dpkg::Vendor::Default \
-           -M Dpkg::Vendor::Debian \
-           -o "${output}" "${file}" || exit 1; \
+            -M Dpkg::Changelog::Parse \
+            -M Dpkg::Vendor::Default \
+            -M Dpkg::Vendor::Debian \
+            -o "${output}" "${file}" || exit 1; \
     done
 
 # Keep all shell commands as scripts. debbisect's helpers have a separate
@@ -63,8 +65,10 @@ FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Debian devscripts: PAR-packed Perl tools and original shell/Python programs"
+
 COPY --from=build /src/target/ /target/

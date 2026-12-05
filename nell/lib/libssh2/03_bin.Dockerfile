@@ -2,7 +2,9 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=libssh2
 ARG VERSION=1.11.1
 
-FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS dep_image
+
+FROM dep_image AS build
 
 WORKDIR /src/libssh2
 
@@ -25,14 +27,19 @@ RUN cmake -S . -B build -G Ninja \
 
 RUN cmake --build build -j$(nproc)
 RUN DESTDIR=/src/target cmake --install build
-RUN rm -rf /src/target/usr/share/doc /src/target/usr/share/man /src/target/usr/share/info
+RUN rm -rf \
+    /src/target/usr/share/doc \
+    /src/target/usr/share/man \
+    /src/target/usr/share/info
 
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="SSH2 client library, static and shared"
+
 COPY --from=build /src/target/ /target/

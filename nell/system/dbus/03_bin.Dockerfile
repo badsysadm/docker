@@ -3,6 +3,7 @@ ARG NAME=dbus
 ARG VERSION=1.16.2
 
 FROM ${REGISTRY}/dep/system/${NAME}:${VERSION} AS dep_image
+
 FROM dep_image AS build
 
 WORKDIR /src/dbus
@@ -39,7 +40,7 @@ RUN meson setup build \
     -Dwindows_output_debug_string=false
 
 RUN ninja -C build
-RUN DESTDIR=/src/target ninja -C build/ install
+RUN DESTDIR=/src/target ninja -C build install
 
 RUN rm -rf \
     /src/target/usr/share/doc \
@@ -50,6 +51,7 @@ FROM scratch AS bundle
 ARG NAME
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
