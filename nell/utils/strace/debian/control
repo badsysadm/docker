@@ -9,6 +9,6 @@ Build-Depends:
 
 Package: strace
 Architecture: amd64
-Static-Built-Using: gcc
+Static-Built-Using: gcc-14 (= 14.2.0-19)
 Depends: ${shlibs:Depends}
 Description: strace binary and tools

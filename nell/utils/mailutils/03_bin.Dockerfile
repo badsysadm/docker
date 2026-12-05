@@ -23,14 +23,15 @@ RUN export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH}" && \
         --disable-build-servers \
         --disable-nls \
         --disable-pam \
-        --without-python \
+        --disable-python \
         --without-guile \
         --with-gdbm
 
 RUN find . -type f -name Makefile -exec sed -i \
         -e 's|-lcrypt\>|/usr/lib/x86_64-linux-gnu/libcrypt.a|g' \
-        -e 's|-lreadline\>|/usr/lib/x86_64-linux-gnu/libreadline.a /usr/lib/x86_64-linux-gnu/libtinfo.a|g' \
-        -e 's|-ltinfo\>|/usr/lib/x86_64-linux-gnu/libtinfo.a|g' \
+        -e 's|-lreadline\>|/usr/lib/x86_64-linux-gnu/libreadline.a /usr/lib/x86_64-linux-gnu/libncursesw.a|g' \
+        -e 's|-lncurses\>|/usr/lib/x86_64-linux-gnu/libncursesw.a|g' \
+        -e 's|-ltinfo\>|/usr/lib/x86_64-linux-gnu/libncursesw.a|g' \
         -e 's|-lgdbm\>|/usr/lib/x86_64-linux-gnu/libgdbm.a|g' \
         -e 's|-lunistring\>|/usr/lib/x86_64-linux-gnu/libunistring.a|g' \
         {} +

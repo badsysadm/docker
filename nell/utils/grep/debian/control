@@ -6,10 +6,10 @@ Build-Depends:
  build-essential,
  pkg-config,
  gettext,
- texinfo,
- libpcre2-dev
+ texinfo
 
 Package: grep
 Architecture: amd64
+Static-Built-Using: libpcre2 (= 10.49)
 Depends: ${shlibs:Depends}
 Description: GNU grep text search utilities

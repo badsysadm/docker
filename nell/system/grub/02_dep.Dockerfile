@@ -1,10 +1,17 @@
 ARG VERSION=2.14
 
+ARG XZUTILS_VERSION=5.8.5
+
 FROM oci.badsysadm.local:80/src/system/grub:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/bin/utils/xzutils:${XZUTILS_VERSION} AS xzutils_image
 FROM oci.badsysadm.local:80/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update
 RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"'
+
+COPY --from=xzutils_image /target/usr/include/ /usr/include/
+COPY --from=xzutils_image /target/usr/lib/x86_64-linux-gnu/liblzma.a /usr/lib/x86_64-linux-gnu/liblzma.a
+COPY --from=xzutils_image /target/usr/lib/x86_64-linux-gnu/pkgconfig/liblzma.pc /usr/lib/x86_64-linux-gnu/pkgconfig/liblzma.pc
 
 COPY --from=src_image /src/ /src

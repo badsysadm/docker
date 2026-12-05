@@ -6,6 +6,6 @@ Build-Depends:
 
 Package: wipe
 Architecture: amd64
-Static-Built-Using: gcc
+Static-Built-Using: gcc-14 (= 14.2.0-19)
 Depends: ${shlibs:Depends}
 Description: secure file deletion utility

@@ -1,6 +1,6 @@
 ARG VERSION=9.5
 
-FROM oci.badsysadm.local:80/dep/usr/coreutils:${VERSION} AS dep_image
+FROM oci.badsysadm.local:80/dep/utils/coreutils:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION

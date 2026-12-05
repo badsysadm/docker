@@ -8,13 +8,11 @@ Build-Depends:
  flex,
  pkg-config,
  python3,
- texinfo,
- zlib1g-dev,
- libzstd-dev,
- libjansson-dev
+ texinfo
 
 Package: binutils
 Architecture: amd64
-Static-Built-Using: gcc, zlib1g-dev, libzstd-dev, libjansson-dev
+Static-Built-Using: gcc-14 (= 14.2.0-19), zlib (= 1.3.1), zstd (= 1.6.0),
+ libjansson (= 2.14.1)
 Depends: ${shlibs:Depends}
 Description: GNU assembler, linker and binary utilities

@@ -16,13 +16,11 @@ RUN find . -type f \( \
 
 RUN mkdir -p /src/static-libs && \
     cp \
-        /usr/lib/x86_64-linux-gnu/libncurses.a \
-        /usr/lib/x86_64-linux-gnu/libncursesw.a \
-        /usr/lib/x86_64-linux-gnu/libtinfo.a \
         /usr/lib/x86_64-linux-gnu/libm.a \
         /src/static-libs/
 
 RUN PKG_CONFIG="pkg-config --static" \
+    NCURSES_LIBS="/usr/lib/x86_64-linux-gnu/libncursesw.a" \
     LDFLAGS="-static-libgcc -L/src/static-libs -Wl,--as-needed" \
     ./configure \
         --prefix=/usr \

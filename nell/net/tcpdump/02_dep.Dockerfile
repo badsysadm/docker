@@ -3,7 +3,10 @@ ARG OPENSSL_VERSION=3.6.5
 ARG ZLIB_VERSION=1.3.1
 ARG ZSTD_VERSION=1.6.0
 
+ARG LIBCAP_NG_VERSION=0.8.5
+
 FROM oci.badsysadm.local:80/src/net/tcpdump:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/bin/lib/libcap-ng:${LIBCAP_NG_VERSION} AS libcap_ng_image
 FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
 FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
 FROM oci.badsysadm.local:80/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
@@ -23,5 +26,9 @@ COPY --from=zstd_image /target/usr/include/zstd.h /usr/local/include/zstd.h
 COPY --from=zstd_image /target/usr/include/zstd_errors.h /usr/local/include/zstd_errors.h
 COPY --from=zstd_image /target/usr/include/zdict.h /usr/local/include/zdict.h
 COPY --from=zstd_image /target/usr/lib/libzstd.a /usr/local/lib/libzstd.a
+
+COPY --from=libcap_ng_image /target/usr/include/ /usr/include/
+COPY --from=libcap_ng_image /target/usr/lib/libcap-ng.a /usr/lib/x86_64-linux-gnu/libcap-ng.a
+COPY --from=libcap_ng_image /target/usr/lib/pkgconfig/libcap-ng.pc /usr/lib/pkgconfig/libcap-ng.pc
 
 COPY --from=src_image /src/ /src/

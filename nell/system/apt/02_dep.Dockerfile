@@ -7,7 +7,12 @@ ARG BZIP2_VERSION=1.0.8
 ARG LIBLZ4_VERSION=1.10.0
 ARG LIBXXHASH_VERSION=0.8.3
 
+ARG LIBGCRYPT_VERSION=1.12.4
+ARG LIBGPG_ERROR_VERSION=1.61
+
 FROM oci.badsysadm.local:80/src/system/apt:${VERSION} AS src_image
+FROM oci.badsysadm.local:80/bin/lib/libgcrypt:${LIBGCRYPT_VERSION} AS libgcrypt_image
+FROM oci.badsysadm.local:80/bin/lib/libgpg-error:${LIBGPG_ERROR_VERSION} AS libgpg_error_image
 FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
 FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
 FROM oci.badsysadm.local:80/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
@@ -46,5 +51,13 @@ COPY --from=liblz4_image /target/usr/include/ /usr/local/include/
 COPY --from=liblz4_image /target/usr/lib/liblz4.a /usr/local/lib/liblz4.a
 COPY --from=xxhash_image /target/usr/include/xxhash.h /usr/local/include/xxhash.h
 COPY --from=xxhash_image /target/usr/lib/libxxhash.a /usr/local/lib/libxxhash.a
+
+COPY --from=libgcrypt_image /target/usr/include/gcrypt.h /usr/include/gcrypt.h
+COPY --from=libgcrypt_image /target/usr/lib/libgcrypt.a /usr/lib/x86_64-linux-gnu/libgcrypt.a
+COPY --from=libgcrypt_image /target/usr/lib/pkgconfig/libgcrypt.pc /usr/lib/pkgconfig/libgcrypt.pc
+
+COPY --from=libgpg_error_image /target/usr/include/ /usr/include/
+COPY --from=libgpg_error_image /target/usr/lib/libgpg-error.a /usr/lib/x86_64-linux-gnu/libgpg-error.a
+COPY --from=libgpg_error_image /target/usr/lib/pkgconfig/gpg-error.pc /usr/lib/pkgconfig/gpg-error.pc
 
 COPY --from=src_image /src/ /src

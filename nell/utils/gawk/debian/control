@@ -5,6 +5,6 @@ Build-Depends: debhelper-compat (= 13), build-essential, pkg-config, gettext, te
 
 Package: gawk
 Architecture: amd64
-Static-Built-Using: gcc
+Static-Built-Using: gcc-14 (= 14.2.0-19)
 Depends: ${shlibs:Depends}
 Description: GNU awk binary and utilities

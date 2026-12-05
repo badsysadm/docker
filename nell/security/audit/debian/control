@@ -8,11 +8,10 @@ Build-Depends:
  automake,
  libtool,
  pkg-config,
- linux-libc-dev,
- libcap-ng-dev
+ linux-libc-dev
 
 Package: audit
 Architecture: amd64
-Static-Built-Using: libcap-ng (= 0.8.5-4)
+Static-Built-Using: libcap-ng (= 0.8.5)
 Depends: ${shlibs:Depends}
 Description: Linux Audit daemon, administrative utilities and libraries

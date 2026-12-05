@@ -12,11 +12,11 @@ Build-Depends:
  gettext,
  help2man,
  texinfo,
- liblzma-dev,
  libtasn1-6-dev
 
 Package: grub
 Architecture: amd64
-Static-Built-Using: gcc, liblzma-dev, libtasn1-6-dev
+Static-Built-Using: gcc-14 (= 14.2.0-19), xzutils (= 5.8.5),
+ libtasn1-6 (= 4.20.0-2+deb13u1)
 Depends: ${shlibs:Depends}
 Description: GNU GRUB boot loader

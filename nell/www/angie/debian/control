@@ -13,11 +13,12 @@ Build-Depends:
  perl,
  libmaxminddb-dev,
  libcrypt-dev,
- libzstd-dev,
  zlib1g-dev,
  binutils
 
 Package: angie
 Architecture: amd64
+Static-Built-Using: openssl (= 3.6.5), zstd (= 1.6.0), libmaxminddb (= 1.12.2-1),
+ libxcrypt (= 1:4.4.38-1)
 Depends: ${shlibs:Depends}
 Description: HTTP and reverse proxy server with statically linked third-party libraries

@@ -14,13 +14,10 @@ Build-Depends: debhelper-compat (= 13),
  flex,
  libsqlite3-dev,
  libjson-c-dev,
- libdevmapper-dev,
- libpam0g-dev,
- libaudit-dev,
- libcap-ng-dev
+ libdevmapper-dev
 
 Package: util-linux
 Architecture: amd64
-Static-Built-Using: gcc
+Static-Built-Using: gcc-14 (= 14.2.0-19), audit (= 4.2.1), libcap-ng (= 0.8.5)
 Depends: ${shlibs:Depends}
 Description: util-linux binaries

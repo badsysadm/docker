@@ -7,12 +7,11 @@ Build-Depends:
  pkg-config,
  libtool,
  gettext,
- libpam0g-dev,
- libaudit-dev,
- libacl1-dev,
  libcrypt-dev
 
 Package: shadow
 Architecture: amd64
+Static-Built-Using: acl (= 2.4.0), audit (= 4.2.1), libcap-ng (= 0.8.5),
+ libxcrypt (= 1:4.4.38-1)
 Depends: ${shlibs:Depends}
 Description: User and group account management utilities

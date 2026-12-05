@@ -8,7 +8,11 @@ ENV PATH=/opt/cargo/bin:${PATH}
 ENV CARGO_NET_OFFLINE=true
 
 WORKDIR /src/lldap
-RUN cargo build --offline --locked --release \
+RUN OPENSSL_STATIC=1 \
+    OPENSSL_INCLUDE_DIR=/usr/local/include \
+    OPENSSL_LIB_DIR=/usr/local/lib64 \
+    OPENSSL_LIBS=ssl:crypto:z:zstd \
+    cargo build --offline --locked --release \
     -p lldap -p lldap_migration_tool -p lldap_set_password
 
 WORKDIR /src/lldap/app

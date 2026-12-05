@@ -17,7 +17,6 @@ Build-Depends:
  libmicrohttpd-dev,
  libnss3-dev,
  libp11-kit-dev,
- libpam0g-dev,
  libpasswdqc-dev,
  libpwquality-dev,
  libqrencode-dev,
@@ -36,7 +35,7 @@ Build-Depends:
  libarchive-dev,
  clang,
  bpftool,
- libcrypt-dev,
+ libcrypt-dev
 
 Package: libpam-systemd
 Architecture: amd64
