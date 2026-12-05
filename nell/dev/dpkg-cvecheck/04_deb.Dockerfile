@@ -7,8 +7,6 @@ FROM ${REGISTRY}/bin/dev/${NAME}:${VERSION} AS bin_image
 FROM ${REGISTRY}/get/dep:latest AS build
 ARG VERSION
 ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
-ARG EMAIL="me@badsysadm.com"
-ARG DEBFULLNAME="Egor Artemov"
 ARG SOURCE_DATE_EPOCH=728438400
 
 WORKDIR /src
