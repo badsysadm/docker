@@ -132,9 +132,11 @@ COPY --from=util_linux_image /target/usr/lib/pkgconfig/mount.pc /usr/lib/pkgconf
 COPY --from=util_linux_image /target/usr/lib/pkgconfig/fdisk.pc /usr/lib/pkgconfig/fdisk.pc
 
 COPY --from=pam_image /target/usr/include/security/ /usr/include/security/
-COPY --from=pam_image /target/usr/lib64/libpam*.so* /usr/lib/x86_64-linux-gnu/
-COPY --from=pam_image /target/usr/lib64/pkgconfig/ /usr/lib/x86_64-linux-gnu/pkgconfig/
-RUN sed -i 's|^libdir=.*|libdir=/usr/lib/x86_64-linux-gnu|' \
-        /usr/lib/x86_64-linux-gnu/pkgconfig/pam*.pc
+COPY --from=pam_image /target/usr/lib64/libpam.so.0.85.1 /usr/lib/x86_64-linux-gnu/libpam.so.0.85.1
+COPY --from=pam_image /target/usr/lib64/pkgconfig/pam.pc /usr/lib/x86_64-linux-gnu/pkgconfig/pam.pc
+RUN ln -sfn libpam.so.0.85.1 /usr/lib/x86_64-linux-gnu/libpam.so.0 && \
+    ln -sfn libpam.so.0 /usr/lib/x86_64-linux-gnu/libpam.so && \
+    sed -i 's|^libdir=.*|libdir=/usr/lib/x86_64-linux-gnu|' \
+        /usr/lib/x86_64-linux-gnu/pkgconfig/pam.pc
 
 COPY --from=src_image /src/ /src
