@@ -1,6 +1,7 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=libpcre2
 
-FROM oci.badsysadm.local:80/get/source:latest AS build
+FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=10.49
 
 RUN git clone -q --recurse-submodules --single-branch --branch "pcre2-${VERSION}" --depth 1 \

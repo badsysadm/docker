@@ -1,6 +1,7 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=libnetfilter-queue
 
-FROM oci.badsysadm.local:80/get/source:latest AS build
+FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=1.0.5
 
 RUN install -d /src/libnetfilter_queue && \

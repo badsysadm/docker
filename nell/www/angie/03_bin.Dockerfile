@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=angie
 ARG VERSION=1.12.6
 
-FROM oci.badsysadm.local:80/dep/www/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/www/${NAME}:${VERSION} AS build
 ARG VERSION
 ARG SOURCE_DATE_EPOCH=1700000000
 
@@ -71,8 +72,9 @@ RUN rm -rf /src/target/usr/share/man \
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Angie HTTP and reverse proxy server"
 COPY --from=build /src/target/ /target/

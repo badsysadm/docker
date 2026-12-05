@@ -1,10 +1,11 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=chrony
 ARG VERSION=4.9
 ARG GNUTLS_VERSION=3.8.13
 
-FROM oci.badsysadm.local:80/src/net/${NAME}:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/security/gnutls:${GNUTLS_VERSION} AS gnutls_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/net/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/security/gnutls:${GNUTLS_VERSION} AS gnutls_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

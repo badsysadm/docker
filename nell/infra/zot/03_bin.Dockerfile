@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=zot
 ARG VERSION=2.1.23
 
-FROM oci.badsysadm.local:80/dep/infra/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/infra/${NAME}:${VERSION} AS build
 ARG VERSION
 
 ENV GOOS=linux GOARCH=amd64 CGO_ENABLED=0 GOEXPERIMENT=jsonv2
@@ -30,8 +31,9 @@ RUN install -D -m 0755 -t /src/target/usr/bin \
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="OCI image registry and client"
 COPY --from=build /src/target/ /target/

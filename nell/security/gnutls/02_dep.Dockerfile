@@ -1,8 +1,9 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=gnutls
 ARG VERSION=3.8.14
 
-FROM oci.badsysadm.local:80/src/security/${NAME}:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/security/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

@@ -1,9 +1,10 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=skopeo
 ARG VERSION=1.24.1
 
-FROM oci.badsysadm.local:80/bin/virt/${NAME}:${VERSION} AS bin_image
+FROM ${REGISTRY}/bin/virt/${NAME}:${VERSION} AS bin_image
 
-FROM 127.0.0.1:12670/get/dep:latest AS build
+FROM ${REGISTRY}/get/dep:latest AS build
 ARG VERSION
 
 WORKDIR /src

@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=pciutils
 ARG VERSION=3.15.0
 
-FROM oci.badsysadm.local:80/dep/utils/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/pciutils
@@ -24,8 +25,9 @@ RUN install -D -m 0644 pci.ids.gz /src/target/usr/share/pci.ids.gz
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="PCI bus inspection and configuration utilities"
 COPY --from=build /src/target/ /target/

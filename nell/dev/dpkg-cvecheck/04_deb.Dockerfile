@@ -1,9 +1,10 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=dpkg-cvecheck
 ARG VERSION=0.1.0
 
-FROM oci.badsysadm.local:80/bin/dev/${NAME}:${VERSION} AS bin_image
+FROM ${REGISTRY}/bin/dev/${NAME}:${VERSION} AS bin_image
 
-FROM 127.0.0.1:12670/get/dep:latest AS build
+FROM ${REGISTRY}/get/dep:latest AS build
 ARG VERSION
 ARG EMAIL="me@badsysadm.com"
 ARG DEBFULLNAME="Egor Artemov"

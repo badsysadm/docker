@@ -1,6 +1,7 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=net-tools
 
-FROM oci.badsysadm.local:80/get/source:latest AS build
+FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=2.10
 
 RUN mkdir -p /src/target && \

@@ -1,4 +1,4 @@
 .PHONY: resolve-deps
 
 resolve-deps:
-	@python3 mk/resolve.py "$(package)"
+	@REGISTRY=$(call shell_quote,$(REGISTRY)) python3 mk/resolve.py "$(package)"

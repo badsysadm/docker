@@ -1,11 +1,12 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=trivy
 ARG VERSION=0.76.2
 ARG CVECHECK_VERSION=0.1.0
 
-FROM oci.badsysadm.local:80/bin/security/${NAME}:${VERSION} AS bin_image
-FROM oci.badsysadm.local:80/deb/dev/dpkg-cvecheck:${CVECHECK_VERSION} AS cve_image
+FROM ${REGISTRY}/bin/security/${NAME}:${VERSION} AS bin_image
+FROM ${REGISTRY}/deb/dev/dpkg-cvecheck:${CVECHECK_VERSION} AS cve_image
 
-FROM 127.0.0.1:12670/get/dep:latest AS build
+FROM ${REGISTRY}/get/dep:latest AS build
 ARG VERSION
 
 WORKDIR /src

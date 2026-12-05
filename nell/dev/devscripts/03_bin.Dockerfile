@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=devscripts
 ARG VERSION=2.26.13
 
-FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/devscripts
@@ -61,8 +62,9 @@ RUN mkdir -p /src/target/usr/share/devscripts/templates && \
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Debian devscripts: PAR-packed Perl tools and original shell/Python programs"
 COPY --from=build /src/target/ /target/

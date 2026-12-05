@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=lldap
 ARG VERSION=0.6.3
 
-FROM oci.badsysadm.local:80/dep/infra/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/infra/${NAME}:${VERSION} AS build
 ARG VERSION
 
 ENV CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup
@@ -34,8 +35,9 @@ RUN install -D -m 0755 target/release/lldap /src/target/usr/sbin/lldap \
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Light LDAP directory server and Web UI"
 COPY --from=build /src/target/ /target/

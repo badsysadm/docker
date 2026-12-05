@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=hyperfine
 ARG VERSION=2.0.0
 
-FROM oci.badsysadm.local:80/dep/test/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/test/${NAME}:${VERSION} AS build
 ARG VERSION
 
 ENV CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup
@@ -20,8 +21,9 @@ RUN mkdir -p /src/target/usr/share/hyperfine/completions && \
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Command-line benchmarking tool"
 COPY --from=build /src/target/ /target/

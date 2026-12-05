@@ -1,6 +1,7 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=wipe
 
-FROM oci.badsysadm.local:80/get/source:latest AS build
+FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=0.24
 
 RUN mkdir -p /src/target && \

@@ -1,6 +1,7 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=gawk
 
-FROM oci.badsysadm.local:80/get/source:latest AS build
+FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=5.4.1
 
 RUN mkdir -p /src/gawk /src/target && \

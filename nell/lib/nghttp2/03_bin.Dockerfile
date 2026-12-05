@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=nghttp2
 ARG VERSION=1.71.0
 
-FROM oci.badsysadm.local:80/dep/lib/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/nghttp2
@@ -23,8 +24,9 @@ RUN rm -f /src/target/usr/lib/*.la
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="HTTP/2 library, static and shared"
 COPY --from=build /src/target/ /target/

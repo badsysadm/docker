@@ -1,3 +1,4 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=systemd
 ARG VERSION=262.2
 ARG OPENSSL_VERSION=3.6.5
@@ -23,30 +24,30 @@ ARG ZSTD_VERSION=1.6.0
 ARG XZUTILS_VERSION=5.8.5
 ARG PAM_VERSION=1.7.2
 
-FROM oci.badsysadm.local:80/src/system/${NAME}:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/system/pam:${PAM_VERSION} AS pam_image
-FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
-FROM oci.badsysadm.local:80/bin/lib/libgcrypt:${LIBGCRYPT_VERSION} AS libgcrypt_image
-FROM oci.badsysadm.local:80/bin/lib/libgpg-error:${LIBGPG_ERROR_VERSION} AS libgpg_error_image
-FROM oci.badsysadm.local:80/bin/utils/util-linux:${UTIL_LINUX_VERSION} AS util_linux_image
-FROM oci.badsysadm.local:80/bin/security/acl:${ACL_VERSION} AS acl_image
-FROM oci.badsysadm.local:80/bin/security/apparmor:${APPARMOR_VERSION} AS apparmor_image
-FROM oci.badsysadm.local:80/bin/security/audit:${AUDIT_VERSION} AS audit_image
-FROM oci.badsysadm.local:80/bin/lib/libcap-ng:${LIBCAP_NG_VERSION} AS libcap_ng_image
-FROM oci.badsysadm.local:80/bin/lib/bzip2:${BZIP2_VERSION} AS bzip2_image
-FROM oci.badsysadm.local:80/bin/security/cracklib:${CRACKLIB_VERSION} AS cracklib_image
-FROM oci.badsysadm.local:80/bin/net/curl:${CURL_VERSION} AS curl_image
-FROM oci.badsysadm.local:80/bin/utils/elfutils:${ELFUTILS_VERSION} AS elfutils_image
-FROM oci.badsysadm.local:80/bin/lib/glib:${GLIB_VERSION} AS glib_image
-FROM oci.badsysadm.local:80/bin/security/gnutls:${GNUTLS_VERSION} AS gnutls_image
-FROM oci.badsysadm.local:80/bin/lib/liblz4:${LIBLZ4_VERSION} AS liblz4_image
-FROM oci.badsysadm.local:80/bin/lib/libpcre2:${LIBPCRE2_VERSION} AS libpcre2_image
-FROM oci.badsysadm.local:80/bin/lib/libbpf:${LIBBPF_VERSION} AS libbpf_image
-FROM oci.badsysadm.local:80/bin/system/dbus:${DBUS_VERSION} AS dbus_image
-FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
-FROM oci.badsysadm.local:80/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
-FROM oci.badsysadm.local:80/bin/utils/xzutils:${XZUTILS_VERSION} AS xzutils_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/system/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/system/pam:${PAM_VERSION} AS pam_image
+FROM ${REGISTRY}/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
+FROM ${REGISTRY}/bin/lib/libgcrypt:${LIBGCRYPT_VERSION} AS libgcrypt_image
+FROM ${REGISTRY}/bin/lib/libgpg-error:${LIBGPG_ERROR_VERSION} AS libgpg_error_image
+FROM ${REGISTRY}/bin/utils/util-linux:${UTIL_LINUX_VERSION} AS util_linux_image
+FROM ${REGISTRY}/bin/security/acl:${ACL_VERSION} AS acl_image
+FROM ${REGISTRY}/bin/security/apparmor:${APPARMOR_VERSION} AS apparmor_image
+FROM ${REGISTRY}/bin/security/audit:${AUDIT_VERSION} AS audit_image
+FROM ${REGISTRY}/bin/lib/libcap-ng:${LIBCAP_NG_VERSION} AS libcap_ng_image
+FROM ${REGISTRY}/bin/lib/bzip2:${BZIP2_VERSION} AS bzip2_image
+FROM ${REGISTRY}/bin/security/cracklib:${CRACKLIB_VERSION} AS cracklib_image
+FROM ${REGISTRY}/bin/net/curl:${CURL_VERSION} AS curl_image
+FROM ${REGISTRY}/bin/utils/elfutils:${ELFUTILS_VERSION} AS elfutils_image
+FROM ${REGISTRY}/bin/lib/glib:${GLIB_VERSION} AS glib_image
+FROM ${REGISTRY}/bin/security/gnutls:${GNUTLS_VERSION} AS gnutls_image
+FROM ${REGISTRY}/bin/lib/liblz4:${LIBLZ4_VERSION} AS liblz4_image
+FROM ${REGISTRY}/bin/lib/libpcre2:${LIBPCRE2_VERSION} AS libpcre2_image
+FROM ${REGISTRY}/bin/lib/libbpf:${LIBBPF_VERSION} AS libbpf_image
+FROM ${REGISTRY}/bin/system/dbus:${DBUS_VERSION} AS dbus_image
+FROM ${REGISTRY}/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
+FROM ${REGISTRY}/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
+FROM ${REGISTRY}/bin/utils/xzutils:${XZUTILS_VERSION} AS xzutils_image
+FROM ${REGISTRY}/get/dep:latest AS build
 ARG VERSION
 
 COPY debian ./debian/

@@ -1,9 +1,10 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=binsider
 ARG VERSION=0.3.2
 ARG RUST_VERSION=1.88.0
 
-FROM oci.badsysadm.local:80/src/test/${NAME}:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/test/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 ARG RUST_VERSION
 

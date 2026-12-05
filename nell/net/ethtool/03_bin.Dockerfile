@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=ethtool
 ARG VERSION=7.2
 
-FROM oci.badsysadm.local:80/dep/net/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/net/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/ethtool
@@ -27,8 +28,9 @@ RUN rm -rf \
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Ethernet device configuration and diagnostics"
 COPY --from=build /src/target/ /target/

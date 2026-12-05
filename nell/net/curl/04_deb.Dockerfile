@@ -1,9 +1,10 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=curl
 ARG VERSION=8.23.0
 
-FROM oci.badsysadm.local:80/bin/net/${NAME}:${VERSION} AS bin_image
+FROM ${REGISTRY}/bin/net/${NAME}:${VERSION} AS bin_image
 
-FROM 127.0.0.1:12670/get/dep:latest AS build
+FROM ${REGISTRY}/get/dep:latest AS build
 ARG VERSION
 
 WORKDIR /src

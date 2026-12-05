@@ -1,10 +1,11 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=kmod
 ARG VERSION=34.2
 ARG OPENSSL_VERSION=3.6.5
 
-FROM oci.badsysadm.local:80/src/system/${NAME}:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/system/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

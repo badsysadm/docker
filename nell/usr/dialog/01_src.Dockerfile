@@ -1,6 +1,7 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=dialog
 
-FROM oci.badsysadm.local:80/get/source:latest AS build
+FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=1.3-20260721
 
 RUN wget --tries=3 -nv -O- https://invisible-mirror.net/archives/dialog/dialog-${VERSION}.tgz 2>/tmp/dialog-wget.err | \

@@ -1,11 +1,12 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=audit
 ARG VERSION=4.2.1
 
 ARG LIBCAP_NG_VERSION=0.8.5
 
-FROM oci.badsysadm.local:80/src/security/${NAME}:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/lib/libcap-ng:${LIBCAP_NG_VERSION} AS libcap_ng_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/security/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/lib/libcap-ng:${LIBCAP_NG_VERSION} AS libcap_ng_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

@@ -1,8 +1,9 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=m4
 ARG VERSION=1.4.21
 
-FROM oci.badsysadm.local:80/src/dev/${NAME}:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/dev/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=debootstrap
 ARG VERSION=1.0.145
 
-FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/debootstrap
@@ -18,8 +19,9 @@ RUN make install DESTDIR=/src/target
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="debootstrap shell scripts and runtime helpers"
 COPY --from=build /src/target/ /target/

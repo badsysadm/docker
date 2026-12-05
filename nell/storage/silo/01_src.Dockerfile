@@ -1,6 +1,7 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=silo
 
-FROM oci.badsysadm.local:80/get/source:latest AS build
+FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=2026-10-26T00-00-00Z
 
 RUN git clone -q --single-branch --branch "RELEASE.${VERSION}" --depth 1 \

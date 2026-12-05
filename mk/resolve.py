@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Resolve NELL build dependencies from local Dockerfile FROM instructions."""
 
+import os
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path("nell")
-REGISTRY = "oci.badsysadm.local:80"
 ARG = re.compile(r"^\s*ARG\s+([A-Za-z_][A-Za-z0-9_]*)=([^\s#]+)")
 FROM = re.compile(r"^\s*FROM\s+(?:--\S+\s+)*([^\s#]+)", re.IGNORECASE)
 IMAGE = re.compile(
-    rf"^{re.escape(REGISTRY)}/(?:src|dep|bin)/([^/]+)/([^:@/]+):([^\s]+)$"
+    r"^([^/\s]+)/(?:src|dep|bin)/([^/]+)/([^:@/]+):([^\s]+)$"
 )
 VARIABLE = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
 
@@ -26,7 +26,7 @@ def find_projects():
     return projects
 
 
-def dependencies(package, projects):
+def dependencies(package, projects, registry=None):
     path = projects[package]
     result = {}
     for dockerfile in sorted(path.glob("*Dockerfile")):
@@ -41,7 +41,9 @@ def dependencies(package, projects):
             image = IMAGE.match(match.group(1))
             if not image:
                 continue
-            section, name, version = image.groups()
+            host, section, name, version = image.groups()
+            if host not in ("${REGISTRY}", registry):
+                continue
 
             def substitute(match):
                 variable = match.group(1)
@@ -66,7 +68,7 @@ def dependencies(package, projects):
     return result
 
 
-def resolve(package, projects):
+def resolve(package, projects, registry=None):
     if package not in projects:
         raise ValueError(f"Unknown project: {package}")
     versions = {}
@@ -80,7 +82,7 @@ def resolve(package, projects):
         if name in visited:
             return
         visiting.add(name)
-        for dependency, version in sorted(dependencies(name, projects).items()):
+        for dependency, version in sorted(dependencies(name, projects, registry).items()):
             previous = versions.setdefault(dependency, version)
             if previous != version:
                 raise ValueError(f"Conflicting versions for {dependency}: {previous} vs {version}")
@@ -96,7 +98,7 @@ def resolve(package, projects):
 def main():
     if len(sys.argv) != 2:
         raise ValueError("Usage: resolve.py <package>")
-    for name, version in resolve(sys.argv[1], find_projects()):
+    for name, version in resolve(sys.argv[1], find_projects(), os.environ.get("REGISTRY")):
         print(f"{name}\t{version}")
 
 

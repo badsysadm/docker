@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=skopeo
 ARG VERSION=1.24.1
 
-FROM oci.badsysadm.local:80/dep/virt/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/virt/${NAME}:${VERSION} AS build
 ARG VERSION
 
 ENV GOOS=linux GOARCH=amd64 CGO_ENABLED=0
@@ -19,8 +20,9 @@ RUN install -D -m 0755 skopeo /src/target/usr/bin/skopeo
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Container image inspection and transfer"
 COPY --from=build /src/target/ /target/

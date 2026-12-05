@@ -1,10 +1,11 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=cracklib
 ARG VERSION=2.10.3
 ARG ZLIB_VERSION=1.3.1
 
-FROM oci.badsysadm.local:80/src/security/${NAME}:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/security/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

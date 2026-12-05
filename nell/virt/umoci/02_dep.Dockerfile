@@ -1,9 +1,10 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=umoci
 ARG VERSION=0.6.0
 ARG GO_VERSION=1.24.0
 
-FROM oci.badsysadm.local:80/src/virt/${NAME}:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/virt/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 ARG VERSION
 ARG GO_VERSION

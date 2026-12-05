@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=ca-certificates
 ARG VERSION=2026-11-05
 
-FROM oci.badsysadm.local:80/dep/security/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/security/${NAME}:${VERSION} AS build
 ARG VERSION
 
 RUN install -D -m 0644 \
@@ -11,8 +12,9 @@ RUN install -D -m 0644 \
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Mozilla CA bundle for OpenSSL"
 COPY --from=build /src/target/ /target/

@@ -1,8 +1,9 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=bats
 ARG VERSION=1.14.0
 
-FROM oci.badsysadm.local:80/src/test/${NAME}:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/test/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

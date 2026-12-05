@@ -1,3 +1,4 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=openssh
 ARG VERSION=10.5p1
 
@@ -7,13 +8,13 @@ ARG ZSTD_VERSION=1.6.0
 ARG OPENSSL_VERSION=3.6.5
 ARG PAM_VERSION=1.7.2
 
-FROM oci.badsysadm.local:80/src/system/${NAME}:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/system/pam:${PAM_VERSION} AS pam_image
-FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
-FROM oci.badsysadm.local:80/bin/security/audit:${AUDIT_VERSION} AS audit_image
-FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
-FROM oci.badsysadm.local:80/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/system/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/system/pam:${PAM_VERSION} AS pam_image
+FROM ${REGISTRY}/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
+FROM ${REGISTRY}/bin/security/audit:${AUDIT_VERSION} AS audit_image
+FROM ${REGISTRY}/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
+FROM ${REGISTRY}/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

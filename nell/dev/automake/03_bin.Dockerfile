@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=automake
 ARG VERSION=1.19
 
-FROM oci.badsysadm.local:80/dep/dev/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
 ARG VERSION
 
 WORKDIR /src/automake
@@ -21,8 +22,9 @@ RUN rm -rf \
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="GNU Automake Makefile.in generator"
 COPY --from=build /src/target/ /target/

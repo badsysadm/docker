@@ -1,9 +1,10 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=perl
 ARG VERSION=5.44.0
 
-FROM 127.0.0.1:12670/bin/perl/${NAME}:${VERSION} AS bin_image
+FROM ${REGISTRY}/bin/perl/${NAME}:${VERSION} AS bin_image
 
-FROM 127.0.0.1:12670/get/dep:latest AS build
+FROM ${REGISTRY}/get/dep:latest AS build
 ARG VERSION
 ARG EMAIL="me@badsysadm.com"
 ARG DEBFULLNAME="Egor Artemov"

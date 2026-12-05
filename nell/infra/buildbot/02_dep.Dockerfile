@@ -1,10 +1,11 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=buildbot
 ARG VERSION=4.3.0
 ARG PYTHON_VERSION=3.14.7
 
-FROM oci.badsysadm.local:80/src/infra/${NAME}:${VERSION} AS src_image
-FROM 127.0.0.1:12670/pkg/dev/python3.14:${PYTHON_VERSION} AS python_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/infra/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/pkg/dev/python3.14:${PYTHON_VERSION} AS python_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

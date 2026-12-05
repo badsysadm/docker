@@ -1,3 +1,4 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=rsyslog
 ARG VERSION=8.2608.0
 ARG CURL_VERSION=8.23.0
@@ -7,14 +8,14 @@ ARG ZLIB_VERSION=1.3.1
 ARG ZSTD_VERSION=1.6.0
 ARG OPENSSL_VERSION=3.6.5
 
-FROM oci.badsysadm.local:80/src/system/${NAME}:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
-FROM oci.badsysadm.local:80/bin/net/curl:${CURL_VERSION} AS curl_image
-FROM oci.badsysadm.local:80/bin/lib/libssh2:${LIBSSH2_VERSION} AS libssh2_image
-FROM oci.badsysadm.local:80/bin/lib/nghttp2:${NGHTTP2_VERSION} AS nghttp2_image
-FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
-FROM oci.badsysadm.local:80/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/system/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/security/openssl:${OPENSSL_VERSION} AS openssl_image
+FROM ${REGISTRY}/bin/net/curl:${CURL_VERSION} AS curl_image
+FROM ${REGISTRY}/bin/lib/libssh2:${LIBSSH2_VERSION} AS libssh2_image
+FROM ${REGISTRY}/bin/lib/nghttp2:${NGHTTP2_VERSION} AS nghttp2_image
+FROM ${REGISTRY}/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
+FROM ${REGISTRY}/bin/utils/zstd:${ZSTD_VERSION} AS zstd_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

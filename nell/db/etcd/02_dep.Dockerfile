@@ -1,9 +1,10 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=etcd
 ARG VERSION=3.7.4
 ARG GO_VERSION=1.26.11
 
-FROM oci.badsysadm.local:80/src/db/${NAME}:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/db/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 ARG GO_VERSION
 

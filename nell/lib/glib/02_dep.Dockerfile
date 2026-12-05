@@ -1,12 +1,13 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=glib
 ARG VERSION=2.91.0
 ARG LIBPCRE2_VERSION=10.49
 ARG ZLIB_VERSION=1.3.1
 
-FROM oci.badsysadm.local:80/src/lib/${NAME}:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/lib/libpcre2:${LIBPCRE2_VERSION} AS libpcre2_image
-FROM oci.badsysadm.local:80/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/lib/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/lib/libpcre2:${LIBPCRE2_VERSION} AS libpcre2_image
+FROM ${REGISTRY}/bin/lib/zlib:${ZLIB_VERSION} AS zlib_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update

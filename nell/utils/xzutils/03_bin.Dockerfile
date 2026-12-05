@@ -1,7 +1,8 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=xzutils
 ARG VERSION=5.8.5
 
-FROM oci.badsysadm.local:80/dep/utils/${NAME}:${VERSION} AS dep_image
+FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
 
 FROM dep_image AS build
 ARG VERSION
@@ -25,8 +26,9 @@ RUN rm -rf /src/target/usr/share/man /src/target/usr/share/info /src/target/usr/
 FROM scratch AS bundle
 ARG NAME
 ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
-LABEL org.opencontainers.image.authors="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="XZ and LZMA binaries and libs"
 COPY --from=build /src/target/ /target/

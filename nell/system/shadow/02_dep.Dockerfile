@@ -1,3 +1,4 @@
+ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=shadow
 ARG VERSION=4.20.3
 
@@ -7,12 +8,12 @@ ARG AUDIT_VERSION=4.2.1
 ARG LIBCAP_NG_VERSION=0.8.5
 ARG PAM_VERSION=1.7.2
 
-FROM oci.badsysadm.local:80/src/system/${NAME}:${VERSION} AS src_image
-FROM oci.badsysadm.local:80/bin/system/pam:${PAM_VERSION} AS pam_image
-FROM oci.badsysadm.local:80/bin/lib/libcap-ng:${LIBCAP_NG_VERSION} AS libcap_ng_image
-FROM oci.badsysadm.local:80/bin/security/acl:${ACL_VERSION} AS acl_image
-FROM oci.badsysadm.local:80/bin/security/audit:${AUDIT_VERSION} AS audit_image
-FROM oci.badsysadm.local:80/get/dep:latest AS build
+FROM ${REGISTRY}/src/system/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/system/pam:${PAM_VERSION} AS pam_image
+FROM ${REGISTRY}/bin/lib/libcap-ng:${LIBCAP_NG_VERSION} AS libcap_ng_image
+FROM ${REGISTRY}/bin/security/acl:${ACL_VERSION} AS acl_image
+FROM ${REGISTRY}/bin/security/audit:${AUDIT_VERSION} AS audit_image
+FROM ${REGISTRY}/get/dep:latest AS build
 
 COPY debian ./debian/
 RUN apt-get -qq update
