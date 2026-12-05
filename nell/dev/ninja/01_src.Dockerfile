@@ -4,7 +4,7 @@ ARG NAME=ninja
 FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=1.13.2
 
-RUN git clone --depth 1 --branch "v${VERSION}" \
+RUN git clone -q --single-branch --branch "v${VERSION}" --depth 1 \
     https://github.com/ninja-build/ninja.git /src/ninja
 
 FROM scratch

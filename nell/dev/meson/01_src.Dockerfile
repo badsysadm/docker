@@ -4,7 +4,7 @@ ARG NAME=meson
 FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=1.12.1
 
-RUN git clone --depth 1 --branch "${VERSION}" \
+RUN git clone -q --single-branch --branch "${VERSION}" --depth 1 \
     https://github.com/mesonbuild/meson.git /src/meson
 
 FROM scratch

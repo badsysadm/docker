@@ -5,7 +5,7 @@ FROM ${REGISTRY}/get/source:latest AS build
 ARG VERSION=0.24
 
 RUN mkdir -p /src/target && \
-    git clone \
+    git clone -q \
         --single-branch \
         --branch v${VERSION} \
         --depth 1 \
