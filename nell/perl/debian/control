@@ -1,6 +1,6 @@
 Source: perl5
 Section: perl
-Maintainer: badsysadm <me@badsysadm.com>
+Maintainer: ${nell:Authors}
 Build-Depends: debhelper-compat (= 13), build-essential, perl
 
 Package: perl

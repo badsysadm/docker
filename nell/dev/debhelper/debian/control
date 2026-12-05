@@ -1,6 +1,6 @@
 Source: debhelper
 Section: devel
-Maintainer: badsysadm <me@badsysadm.com>
+Maintainer: ${nell:Authors}
 Build-Depends:
  debhelper-compat (= 13),
  dpkg-dev,

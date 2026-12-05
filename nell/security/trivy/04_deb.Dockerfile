@@ -8,6 +8,7 @@ FROM ${REGISTRY}/deb/dev/dpkg-cvecheck:${CVECHECK_VERSION} AS cve_image
 
 FROM ${REGISTRY}/get/dep:latest AS build
 ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 
 WORKDIR /src
 RUN mkdir -p /target
@@ -44,7 +45,7 @@ RUN dh_shlibdeps
 RUN dh_perl
 RUN dh_ucf
 RUN dh_md5sums
-RUN dh_gencontrol
+RUN dh_gencontrol -- "-Vnell:Authors=${AUTHORS}"
 RUN dh_builddeb --destdir=/target -- -Zxz -z9
 
 FROM scratch

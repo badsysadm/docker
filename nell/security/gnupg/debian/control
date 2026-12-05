@@ -1,6 +1,6 @@
 Source: gnupg2
 Section: security
-Maintainer: badsysadm <me@badsysadm.com>
+Maintainer: ${nell:Authors}
 Build-Depends:
  debhelper-compat (= 13),
  git,

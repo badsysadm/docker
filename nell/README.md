@@ -123,6 +123,10 @@ COPY --from=build /src/target/ /target/
 
 ## Генерация Debian-пакетов (`04_deb.Dockerfile`)
 
+Поле `Maintainer` в `debian/control` использует подстановку
+`${nell:Authors}`. Этап `04_deb` передаёт значение `AUTHORS` через
+`dh_gencontrol -- "-Vnell:Authors=${AUTHORS}"`.
+
 Для проектов с Debian-пакетами **стандартное правило** — хранить
 `debian/changelog` в репозитории с маркером `@VERSION@` вместо
 upstream-версии. Debian-ревизия (`-1`, `-2` и т. д.), описание

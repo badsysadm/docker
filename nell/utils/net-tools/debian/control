@@ -1,6 +1,6 @@
 Source: net-tools
 Section: utils
-Maintainer: badsysadm <me@badsysadm.com>
+Maintainer: ${nell:Authors}
 Build-Depends:
  build-essential
 
