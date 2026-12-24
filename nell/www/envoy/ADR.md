@@ -1,6 +1,6 @@
 # Envoy — статическая интеграция OpenSSL через bssl-compat
 
-**Status:** Proposed
+**Status:** Accepted
 **Date:** 2026-12-24
 
 ## Context
@@ -32,6 +32,11 @@ Datadog и SkyWalking, балансировщик Intel DLB и провайде�
 провайдер OpenSSL. Сохранение аппаратных провайдеров само по себе
 не обеспечивает ускорения операций ГОСТ.
 
+При переносе графа в Ninja сохранять исходный порядок аргументов линковки.
+Регистрации расширений зависят от включения объектов из статических архивов
+даже при отсутствии прямых ссылок на их символы. Поэтому границы групп
+`whole-archive` сохраняются вместе с порядком библиотек.
+
 ## Consequences
 
 - Поддержка сертификатов ГОСТ нужна на обеих сторонах соединения,
@@ -42,7 +47,10 @@ Datadog и SkyWalking, балансировщик Intel DLB и провайде�
   API BoringSSL. Отключаются три регистрации из конфигурации Istio —
   `envoy.quic.deterministic_connection_id_generator`,
   `envoy.quic.crypto_stream.server.quiche` и
-  `envoy.quic.proof_source.filter_chain`. Компоненты QUICHE для HTTP/2 и HPACK остаются нужны.
+  `envoy.quic.proof_source.filter_chain`. Вместе с ними исключаются
+  зависящие только от QUIC обработчики соединений, криптографического
+  обмена и выбора сертификата. Прокси не принимает и не устанавливает
+  соединения HTTP/3. Компоненты QUICHE для HTTP/2 и HPACK остаются нужны.
 
 ## Alternatives considered
 
