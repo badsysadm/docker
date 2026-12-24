@@ -11,7 +11,7 @@
 
 ```bash
 profile=nell/www/envoy
-docker build -f "$profile/build/manifest.Dockerfile" -t nell-envoy-manifest "$profile"
+docker build -f "$profile/manifest.Dockerfile" -t nell-envoy-manifest "$profile"
 mkdir -p "$PWD/envoy-output"
 docker run --rm --user "$(id -u):$(id -g)" \
     -v "$PWD/envoy-output:/out" nell-envoy-manifest \

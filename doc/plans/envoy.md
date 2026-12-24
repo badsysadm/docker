@@ -45,7 +45,7 @@
 
 | Файл | Назначение |
 | --- | --- |
-| `build/manifest.Dockerfile` | Отдельное окружение с Bazel для ручного запуска извлечения графа вне цепочки `make envoy` |
+| `manifest.Dockerfile` | Отдельное окружение с Bazel для ручного запуска извлечения графа вне цепочки `make envoy` |
 | `build/extract.py` | Получение и разбор машиночитаемого вывода `bazel aquery` |
 | `build/manifest.json` | Проверяемое описание входов, действий и связей между ними |
 | `build/generate.py` | Преобразование манифеста в `build.ninja` без Bazel |
@@ -88,7 +88,7 @@ Datadog и SkyWalking. Системным аллокатором TCMalloc не �
   недостающих зависимостей. Для каждой зависимости перечислить патчи
   и преобразования исходников из правил Bazel в порядке их применения.
   Отметить, какие из них уже учтены в профилях NELL.
-- [x] 3. Подготовить `build/manifest.Dockerfile` и `build/extract.py`.
+- [x] 3. Подготовить `manifest.Dockerfile` и `build/extract.py`.
   Перенести в корневой `WORKSPACE` Istio Proxy для извлечения графа регистрацию `bssl-compat`
   и применить настройки OpenSSL из выбранной ревизии. Записать в манифест
   ревизии источников и параметры выбора TLS-библиотеки.
@@ -326,7 +326,7 @@ grpc_cpp_plugin. PGV, protoc-gen-go и go-protoc-bin собираются для
 
 ### Этап 3 — извлечение графа, 2026-12-24
 
-Добавлены [отдельный образ](../../nell/www/envoy/build/manifest.Dockerfile),
+Добавлены [отдельный образ](../../nell/www/envoy/manifest.Dockerfile),
 [экстрактор](../../nell/www/envoy/build/extract.py) и
 [инструкция](../../nell/www/envoy/README.md). При анализе `//:envoy`
 использованы Istio Proxy `83e1e71eef864c54324fc507b0364bd5879f2d24`,
