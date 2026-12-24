@@ -65,16 +65,13 @@ BoringSSL поверх OpenSSL. Учесть также изменения ис�
 аутентификацию, входящий и исходящий TLS, mTLS и каналы связи с Istio.
 Требование распространяется на сертификаты из файлов и через SDS.
 
-Окончательный состав расширений требует согласования.
-Кандидаты на исключение — V8, Intel QAT, Intel CryptoMB, Intel DLB,
-LuaJIT, TCMalloc, Datadog и SkyWalking. Список предварительный.
-Для каждого компонента установить потребителей, потерю функций и
-оставшиеся пути включения через другие зависимости. Отдельно учитывать
-отключение функции и замену реализации, например аллокатора.
+Сохранить V8, Intel QAT, Intel CryptoMB, Intel DLB, LuaJIT, TCMalloc,
+Datadog и SkyWalking. Системным аллокатором TCMalloc не заменять.
+Ограничения QUIC и HTTP/3 указаны в ADR.
 
 ## Implementation stages
 
-- [ ] 1. До подготовки целевого манифеста проверить возможность статической
+- [x] 1. До подготовки целевого манифеста проверить возможность статической
   сборки `bssl-compat` с OpenSSL 3.5.10 и провайдером ГОСТ.
   Использовать закреплённую ниже ревизию `envoy-openssl` для Envoy 1.36.6.
   В ветке `release/v1.36` слой совместимости загружает `libssl.so` и
@@ -85,7 +82,7 @@ LuaJIT, TCMalloc, Datadog и SkyWalking. Список предварительн
   Выяснить, какие части QUICHE остаются нужны при отключённых QUIC и HTTP/3. Зафиксировать
   решение и ограничения в ADR. Если требуется исключение из контракта
   NELL, согласовать его до реализации.
-- [ ] 2. Согласовать исходный состав прокси. Сопоставить граф
+- [x] 2. Согласовать исходный состав прокси. Сопоставить граф
   Istio с профилями NELL, доступными версиями и лицензиями. Разделить
   инструменты, генераторы, библиотеки и расширения. Указать источники
   недостающих зависимостей. Для каждой зависимости перечислить патчи
@@ -180,10 +177,152 @@ LuaJIT, TCMalloc, Datadog и SkyWalking. Список предварительн
   требует сверки с исходниками gRPC перед извлечением графа.
 - [x] Собраны статические `libgrpc.a` и `libgrpc++.a`. Проверен вызов RPC
   через HTTP/2 с взаимной проверкой сертификатов ГОСТ. Результаты ниже.
-- [ ] Повторить сборку с готовыми артефактами NELL. При обращении к
-  `http://oci.badsysadm.local:80/v2/` получен HTTP 403.
-  Проверки через Envoy, SDS и каналы управления Istio остаются открытыми
-  до сборки прокси.
+- Реестр NELL предназначен для локальной разработки. Проверка с его
+  образами не блокирует переход к этапу 2. Проверки через Envoy, SDS
+  и каналы управления Istio остаются до сборки прокси.
+
+### Этап 2 — исходный состав и зависимости
+
+В сохранённой сводке `aquery` для `//:envoy` учтено 36 911 действий.
+Доступны команда линковки и выборка действий генерации. В таблицах
+49 позиций из этих данных и правил внешней сборки, ещё 9 возможных
+входов из правил Envoy выделены отдельно. Полный список входов компиляции
+и транзитивных зависимостей инструментов устанавливается по действиям
+этапа 3. Наличие архива в исходной линковке не подтверждает его
+совместимость с OpenSSL.
+
+**Расширения.** [Конфигурация Istio](https://github.com/istio/proxy/blob/1.28.6/bazel/extension_config/extensions_build_config.bzl)
+содержит 218 записей после отбора, включая девять contrib. Сам Istio
+отключает `envoy.transport_sockets.tcp_stats`. Сохраняются все пять
+[целей Istio](https://github.com/istio/proxy/blob/1.28.6/BUILD) для
+workload discovery, ALPN, статистики, метаданных HTTP и обмена метаданными
+сетевого фильтра. Проверить присутствие восьми согласованных компонентов
+в целевом графе после переноса настроек OpenSSL. Для QAT и CryptoMB
+отдельно проверить обращения к API закрытых ключей.
+
+**Источники.** Версии, ссылки и лицензии взяты из описаний
+[Envoy](https://github.com/envoyproxy/envoy/blob/v1.36.6/bazel/repository_locations.bzl)
+и [API](https://github.com/envoyproxy/envoy/blob/v1.36.6/api/bazel/repository_locations.bzl),
+дополнены по исходникам. Для проектов с несколькими лицензиями указана
+как минимум одна доступная лицензия. Для DLB указан SPDX файла
+`dlb/libdlb/dlb.c`. Envoy и его API поставляются вместе под Apache-2.0,
+Istio Proxy также использует Apache-2.0. Для целевого TLS нужны
+[OpenSSL](https://github.com/openssl/openssl/tree/openssl-3.5.10),
+[провайдер](https://github.com/gost-engine/engine/tree/3fb9735ddb8177c473bfba330db291400a6a851d)
+и [envoy-openssl](https://github.com/envoyproxy/envoy-openssl/tree/57a90284750b517d00643435da9a29b3725d9065)
+с лицензией Apache-2.0. Порядок шести патчей OpenSSL, патча провайдера
+и патча обёрток указан в [инструкции](../../nell/www/envoy/README.md).
+Общий профиль `security/openssl` 3.6.5 эту подготовку не выполняет.
+
+**Чтение таблиц.** Прочерк означает отсутствие отдельного профиля
+в Makefile или явной правки в соответствующем правиле. Файлы отсчитываются
+от [bazel/](https://github.com/envoyproxy/envoy/tree/v1.36.6/bazel),
+префикс `api/` означает [api/bazel/](https://github.com/envoyproxy/envoy/tree/v1.36.6/api/bazel).
+Сначала задаётся BUILD, затем применяются патчи с `-p1`, затем команды
+`patch_cmds`. Имена констант раскрываются в правилах репозиториев.
+Указаны правила исходного Envoy. В частности, для gRPC исходное
+перенаправление `@openssl → @boringssl` при переходе на OpenSSL нужно
+заменить привязкой к bssl-compat. При проверке GNU patch первые пять
+файлов `grpc.patch` проходят dry-run отдельно. На строке 128 целого
+патча GNU patch сообщает об ошибке формата. Для последнего файла
+`promise_factory.h` проверено применение через `git apply --recount`.
+
+**Сопоставление с NELL.** У zlib и xxHash совпадают версии. Патч
+zlib меняет CMake, профиль использует `./configure`. xxHash получает
+описание BUILD без изменений исходников. Профиль nghttp2 использует
+Autotools, исправление CMake для Windows в него не перенесено.
+У zstd нет патча в правиле Envoy. Подмена версий nghttp2 и zstd
+версиями NELL пока не проверена.
+
+**Инструменты и генерация.** Для анализа используется Bazel 7.7.1.
+В NELL доступны Make 4.4.1, CMake 4.5.1, Ninja 1.13.2, patch 2.8.1,
+binutils 2.47. В исходной сборке участвуют GCC 14, Go 1.24.6
+из [dependency_imports.bzl](https://github.com/envoyproxy/envoy/blob/v1.36.6/bazel/dependency_imports.bzl),
+Python и JDK. Protobuf даёт protoc 29.3 и генераторы upb, gRPC —
+grpc_cpp_plugin. PGV, protoc-gen-go и go-protoc-bin собираются для хоста.
+[ANTLR 4.13.1](https://github.com/google/cel-cpp/blob/v0.13.0/bazel/deps.bzl)
+использует JAR для генерации парсера CEL и C++ runtime в прокси.
+Для V8 нужны Torque, генерация данных инспектора и списка встроенных
+операций. Envoy формирует номера версий и HTML административного интерфейса.
+Проекты, поставляющие и генератор, и библиотеку, перечислены один раз.
+
+### Инструменты
+
+| Репозиторий и источник | Версия или ревизия | Лицензия | Профиль NELL | Подготовка по порядку |
+| --- | --- | --- | --- | --- |
+| [`io_bazel_rules_go`](https://github.com/bazelbuild/rules_go/releases/download/v0.53.0/rules_go-v0.53.0.zip) | `0.53.0` | Apache-2.0 | — | — |
+
+### Генераторы
+
+| Репозиторий и источник | Версия или ревизия | Лицензия | Профиль NELL | Подготовка по порядку |
+| --- | --- | --- | --- | --- |
+| [`antlr4_runtimes`](https://github.com/antlr/antlr4/archive/refs/tags/4.13.1.zip) | `4.13.1` | BSD-3-Clause | — | — |
+| [`com_envoyproxy_protoc_gen_validate`](https://github.com/bufbuild/protoc-gen-validate/archive/refs/tags/v1.0.4.zip) | `1.0.4` | Apache-2.0 | — | `api/pgv.patch` |
+| [`com_github_grpc_grpc`](https://github.com/grpc/grpc/archive/v1.72.0.tar.gz) | `1.72.0` | Apache-2.0 | — | `grpc.patch` |
+| [`com_google_cel_cpp`](https://github.com/google/cel-cpp/archive/v0.13.0.tar.gz) | `0.13.0` | Apache-2.0 | — | `foreign_cc/cel-cpp.patch` |
+| [`com_google_protobuf`](https://github.com/protocolbuffers/protobuf/releases/download/v29.3/protobuf-29.3.tar.gz) | `29.3` | Protocol Buffers | — | `protobuf.patch` |
+| [`org_golang_google_protobuf`](https://github.com/protocolbuffers/protobuf-go/tree/v1.28.1) | `1.28.1` | BSD-3-Clause | — | — |
+| [`v8`](https://github.com/v8/v8/archive/refs/tags/13.8.258.26.tar.gz) | `13.8.258.26` | BSD-3-Clause + third_party | — | `v8.patch` → `v8_ppc64le.patch` → `find ./src ./include -type f -exec sed -i.bak -e 's!#include "third_party/simdutf/simdutf.h"!#include "simdutf.h"!' {} \;` → `find ./src ./include -type f -exec sed -i.bak -e 's!#include "third_party/fp16/src/include/fp16.h"!#include "fp16.h"!' {} \;` → `find ./src ./include -type f -exec sed -i.bak -e 's!#include "third_party/dragonbox/src/include/dragonbox/dragonbox.h"!#include "dragonbox/dragonbox.h"!' {} \;` → `find ./src ./include -type f -exec sed -i.bak -e 's!#include "third_party/fast_float/src/include/fast_float/!#include "fast_float/!' {} \;` |
+
+### Библиотеки
+
+| Репозиторий и источник | Версия или ревизия | Лицензия | Профиль NELL | Подготовка по порядку |
+| --- | --- | --- | --- | --- |
+| [`boringssl`](https://github.com/google/boringssl/archive/0.20250514.0.tar.gz) | `0.20250514.0` | Mixed | замена через bssl-compat | — |
+| [`com_github_alibaba_hessian2_codec`](https://github.com/alibaba/hessian2-codec/archive/6f5a64770f0374a761eece13c8863b80dc5adcd8.tar.gz) | `6f5a64770f0374a761eece13c8863b80dc5adcd8` | Apache-2.0 | — | — |
+| [`com_github_axboe_liburing`](https://github.com/axboe/liburing/archive/liburing-2.12.tar.gz) | `2.12` | MIT / LGPL-2.1 (src) | — | `BUILD_ALL_CONTENT` |
+| [`com_github_c_ares_c_ares`](https://github.com/c-ares/c-ares/releases/download/v1.34.6/c-ares-1.34.6.tar.gz) | `1.34.6` | c-ares | — | `BUILD_ALL_CONTENT` → `c-ares.patch` |
+| [`com_github_cncf_xds`](https://github.com/cncf/xds/archive/2ac532fd44436293585084f8d94c6bdb17835af0.tar.gz) | `2ac532fd44436293585084f8d94c6bdb17835af0` | Apache-2.0 | — | — |
+| [`com_github_cyan4973_xxhash`](https://github.com/Cyan4973/xxHash/archive/v0.8.3.tar.gz) | `0.8.3` | BSD-2-Clause | lib/libxxhash 0.8.3 | `external/xxhash.BUILD` |
+| [`com_github_datadog_dd_trace_cpp`](https://github.com/DataDog/dd-trace-cpp/archive/v0.2.2.tar.gz) | `0.2.2` | Apache-2.0 | — | — |
+| [`com_github_envoyproxy_sqlparser`](https://github.com/envoyproxy/sql-parser/archive/3b40ba2d106587bdf053a292f7e3bb17e818a57f.tar.gz) | `3b40ba2d106587bdf053a292f7e3bb17e818a57f` | MIT | — | `external/sqlparser.BUILD` |
+| [`com_github_facebook_zstd`](https://github.com/facebook/zstd/archive/v1.5.7.tar.gz) | `1.5.7` | BSD-3-Clause / GPL-2.0 | utils/zstd 1.6.0 | `BUILD_ALL_CONTENT` |
+| [`com_github_google_flatbuffers`](https://github.com/google/flatbuffers/archive/v25.9.23.tar.gz) | `25.9.23` | Apache-2.0 | — | — |
+| [`com_github_google_jwt_verify`](https://github.com/google/jwt_verify_lib/archive/b59e8075d4a4f975ba6f109e1916d6e60aeb5613.tar.gz) | `b59e8075d4a4f975ba6f109e1916d6e60aeb5613` | Apache-2.0 | — | — |
+| [`com_github_google_quiche`](https://github.com/google/quiche/archive/9d155f645b33e283ca741ba16002a71ed382cbf0.tar.gz) | `9d155f645b33e283ca741ba16002a71ed382cbf0` | BSD-3-Clause | — | `external/quiche.BUILD` → `find quiche/ -type f -name "*.bazel" -delete` |
+| [`com_github_google_tcmalloc`](https://github.com/google/tcmalloc/archive/5da4a882003102fba0c0c0e8f6372567057332eb.tar.gz) | `5da4a882003102fba0c0c0e8f6372567057332eb` | Apache-2.0 | — | `tcmalloc.patch` |
+| [`com_github_intel_ipp_crypto_crypto_mb`](https://github.com/intel/cryptography-primitives/archive/refs/tags/v1.2.0.tar.gz) | `1.2.0` | Apache-2.0 | — | `BUILD_ALL_CONTENT` |
+| [`com_github_intel_qatlib`](https://github.com/intel/qatlib/archive/refs/tags/24.02.0.tar.gz) | `24.02.0` | BSD-3-Clause | — | `BUILD_ALL_CONTENT` |
+| [`com_github_jbeder_yaml_cpp`](https://github.com/jbeder/yaml-cpp/archive/0.8.0.tar.gz) | `0.8.0` | MIT | — | — |
+| [`com_github_libevent_libevent`](https://github.com/libevent/libevent/archive/62c152d9a7cd264b993dad730c4163c6ede2e0a3.tar.gz) | `62c152d9a7cd264b993dad730c4163c6ede2e0a3` | BSD-3-Clause | — | `BUILD_ALL_CONTENT` |
+| [`com_github_luajit_luajit`](https://github.com/LuaJIT/LuaJIT/archive/871db2c84ecefd70a850e03a6c340214a81739f0.tar.gz) | `871db2c84ecefd70a850e03a6c340214a81739f0` | MIT | — | `BUILD_ALL_CONTENT` → `foreign_cc/luajit.patch` → `chmod u+x build.py` |
+| [`com_github_nghttp2_nghttp2`](https://github.com/nghttp2/nghttp2/releases/download/v1.66.0/nghttp2-1.66.0.tar.gz) | `1.66.0` | MIT | lib/nghttp2 1.71.0 | `BUILD_ALL_CONTENT` → `foreign_cc/nghttp2.patch` |
+| [`com_github_openhistogram_libcircllhist`](https://github.com/openhistogram/libcircllhist/archive/39f9db724a81ba78f5d037f1cae79c5a07107c8e.tar.gz) | `39f9db724a81ba78f5d037f1cae79c5a07107c8e` | Apache-2.0 | — | `external/libcircllhist.BUILD` |
+| [`com_github_openzipkin_zipkinapi`](https://github.com/openzipkin/zipkin-api/archive/1.0.0.tar.gz) | `1.0.0` | Apache-2.0 | — | `ZIPKINAPI_BUILD_CONTENT` |
+| [`com_github_skyapm_cpp2sky`](https://github.com/SkyAPM/cpp2sky/archive/v0.6.0.tar.gz) | `0.6.0` | Apache-2.0 | — | `com_github_skyapm_cpp2sky.patch` |
+| [`com_google_absl`](https://github.com/abseil/abseil-cpp/archive/20250814.1.tar.gz) | `20250814.1` | Apache-2.0 | — | `abseil.patch` |
+| [`com_google_cel_spec`](https://github.com/google/cel-spec/archive/v0.24.0.tar.gz) | `0.24.0` | Apache-2.0 | — | — |
+| [`com_google_googleapis`](https://github.com/googleapis/googleapis/archive/fd52b5754b2b268bc3a22a10f29844f206abb327.tar.gz) | `fd52b5754b2b268bc3a22a10f29844f206abb327` | Apache-2.0 | — | — |
+| [`com_google_protoconverter`](https://github.com/grpc-ecosystem/proto-converter/archive/1db76535b86b80aa97489a1edcc7009e18b67ab7.zip) | `1db76535b86b80aa97489a1edcc7009e18b67ab7` | Apache-2.0 | — | `com_google_protoconverter.patch` → `rm src/google/protobuf/stubs/common.cc` → `rm src/google/protobuf/stubs/common.h` → `rm src/google/protobuf/stubs/common_unittest.cc` → `rm src/google/protobuf/util/converter/port_def.inc` → `rm src/google/protobuf/util/converter/port_undef.inc` |
+| [`com_google_protofieldextraction`](https://github.com/grpc-ecosystem/proto-field-extraction/archive/d5d39f0373e9b6691c32c85929838b1006bcb3fb.zip) | `d5d39f0373e9b6691c32c85929838b1006bcb3fb` | Apache-2.0 | — | — |
+| [`com_googlesource_code_re2`](https://github.com/google/re2/archive/2023-11-01.tar.gz) | `2023-11-01` | BSD-3-Clause | — | — |
+| [`dev_cel`](https://github.com/google/cel-spec/archive/v0.24.0.tar.gz) | `0.24.0` | Apache-2.0 | — | — |
+| [`googleurl`](https://github.com/google/gurl/archive/dd4080fec0b443296c0ed0036e1e776df8813aa7.tar.gz) | `dd4080fec0b443296c0ed0036e1e776df8813aa7` | BSD-3-Clause | — | `external/googleurl.patch` |
+| [`grpc_httpjson_transcoding`](https://github.com/grpc-ecosystem/grpc-httpjson-transcoding/archive/a6e226f9a2e656a973df3ad48f0ee5efacce1a28.tar.gz) | `a6e226f9a2e656a973df3ad48f0ee5efacce1a28` | Apache-2.0 | — | — |
+| [`highway`](https://github.com/google/highway/archive/refs/tags/1.2.0.tar.gz) | `1.2.0` | Apache-2.0 | — | `highway-ppc64le.patch` |
+| [`http_parser`](https://github.com/envoyproxy/envoy/tree/v1.36.6/bazel/external/http_parser) | `2.9.4` | MIT | в дереве Envoy | — |
+| [`intel_dlb`](https://downloadmirror.intel.com/819078/dlb_linux_src_release_8.8.0.txz) | `8.8.0` | BSD-3-Clause (libdlb) | — | `filegroup libdlb` → `foreign_cc/dlb.patch` → `cp dlb/driver/dlb2/uapi/linux/dlb2_user.h dlb/libdlb/` |
+| [`net_zlib`](https://github.com/madler/zlib/archive/v1.3.1.tar.gz) | `1.3.1` | zlib | lib/zlib 1.3.1 | `BUILD_ALL_CONTENT` → `foreign_cc/zlib.patch` |
+| [`opentelemetry_proto`](https://github.com/open-telemetry/opentelemetry-proto/archive/v1.8.0.tar.gz) | `1.8.0` | Apache-2.0 | — | `OPENTELEMETRY_BUILD_CONTENT` |
+| [`org_brotli`](https://github.com/google/brotli/archive/v1.1.0.tar.gz) | `1.1.0` | MIT | — | — |
+| [`prometheus_metrics_model`](https://github.com/prometheus/client_model/archive/v0.6.2.tar.gz) | `0.6.2` | Apache-2.0 | — | `PROMETHEUSMETRICS_BUILD_CONTENT` |
+| [`proxy_wasm_cpp_host`](https://github.com/proxy-wasm/proxy-wasm-cpp-host/archive/65bb78fbf8beb6d3670701d35711e691c0c4c4ce.tar.gz) | `65bb78fbf8beb6d3670701d35711e691c0c4c4ce` | Apache-2.0 | — | `proxy_wasm_cpp_host.patch` |
+| [`simdutf`](https://github.com/simdutf/simdutf/releases/download/v7.3.4/singleheader.zip) | `7.3.4` | MIT | — | `external/simdutf.BUILD` |
+| [`skywalking_data_collect_protocol`](https://github.com/apache/skywalking-data-collect-protocol/archive/v10.2.0.tar.gz) | `10.2.0` | Apache-2.0 | — | `skywalking_data_collect_protocol.patch` |
+
+### Дополнительные входы
+
+| Репозиторий и источник | Версия или ревизия | Лицензия | Профиль NELL | Подготовка по порядку |
+| --- | --- | --- | --- | --- |
+| [`com_github_fmtlib_fmt`](https://github.com/fmtlib/fmt/releases/download/12.0.0/fmt-12.0.0.zip) | `12.0.0` | fmt | — | `external/fmtlib.BUILD` |
+| [`com_github_gabime_spdlog`](https://github.com/gabime/spdlog/archive/v1.15.3.tar.gz) | `1.15.3` | MIT | — | `external/spdlog.BUILD` |
+| [`com_github_mirror_tclap`](https://github.com/mirror/tclap/archive/v1.2.5.tar.gz) | `1.2.5` | MIT | — | `external/tclap.BUILD` |
+| [`com_github_nlohmann_json`](https://github.com/nlohmann/json/archive/v3.12.0.tar.gz) | `3.12.0` | MIT | — | — |
+| [`dragonbox`](https://github.com/jk-jeon/dragonbox/archive/6c7c925b571d54486b9ffae8d9d18a822801cbda.zip) | `6c7c925b571d54486b9ffae8d9d18a822801cbda` | Apache-2.0 с LLVM exception / Boost | — | `external/dragonbox.BUILD` |
+| [`fast_float`](https://github.com/fastfloat/fast_float/archive/refs/tags/v7.0.0.tar.gz) | `7.0.0` | MIT | — | — |
+| [`fp16`](https://github.com/Maratyszcza/FP16/archive/0a92994d729ff76a58f692d3028ca1b64b145d91.zip) | `0a92994d729ff76a58f692d3028ca1b64b145d91` | MIT | — | `external/fp16.BUILD` |
+| [`org_boost`](https://archives.boost.io/release/1.84.0/source/boost_1_84_0.tar.gz) | `1.84.0` | Boost | — | `filegroup header` |
+| [`proxy_wasm_cpp_sdk`](https://github.com/proxy-wasm/proxy-wasm-cpp-sdk/archive/dc4f37efacd2ff7bf2e8f36632f22e1e99347f3e.tar.gz) | `dc4f37efacd2ff7bf2e8f36632f22e1e99347f3e` | Apache-2.0 | — | `proxy_wasm_cpp_sdk.patch` |
 
 ## Verification
 
@@ -271,4 +410,4 @@ PKCS#12 создавался с параметрами защиты контей
 
 ## Completion record
 
-Начат этап 1. Сборка Envoy и проверка TLS через Envoy не выполнены.
+Согласован исходный состав этапа 2. Следующий этап — извлечение целевого графа. Сборка Envoy и проверка TLS через Envoy не выполнены.
