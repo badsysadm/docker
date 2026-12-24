@@ -1,0 +1,11 @@
+--- a/cmake/provider.cmake
++++ b/cmake/provider.cmake
+@@ -41,7 +41,7 @@
+ 
+ if (NOT MSVC)
+   # The GOST provider in library form
+-  add_library(lib_gost_prov SHARED
++  add_library(lib_gost_prov STATIC
+     ${GOST_PROV_SOURCE_FILES}
+   )
+   set_target_properties(lib_gost_prov PROPERTIES
