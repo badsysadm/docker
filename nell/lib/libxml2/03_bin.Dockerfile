@@ -6,6 +6,9 @@ FROM ${REGISTRY}/dep/lib/${NAME}:${VERSION} AS build
 
 WORKDIR /src/libxml2
 
+RUN touch aclocal.m4 configure config.h.in && \
+    find . -type f -name Makefile.in -exec touch {} +
+
 RUN ./configure \
     --prefix=/usr \
     --libdir=/usr/lib \
