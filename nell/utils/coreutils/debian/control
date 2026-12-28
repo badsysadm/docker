@@ -4,17 +4,11 @@ Maintainer: ${nell:Authors}
 Build-Depends:
  debhelper-compat (= 13),
  build-essential,
- pkg-config,
- gettext,
- autoconf,
- automake,
- libtool,
- autopoint,
- bison,
- texinfo
+ libgmp-dev
 
 Package: coreutils
 Architecture: amd64
-Static-Built-Using: gcc-14 (= 14.2.0-19)
-Depends: ${shlibs:Depends}
-Description: GNU coreutils single binary
+Static-Built-Using: gcc-14 (= 14.2.0-19), gmp (= 2:6.3.0+dfsg-3),
+ openssl (= 3.6.5), zlib (= 1.3.1), zstd (= 1.6.0)
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: GNU core file, shell and text manipulation utilities
