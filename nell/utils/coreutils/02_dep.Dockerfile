@@ -1,6 +1,6 @@
 ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=coreutils
-ARG VERSION=9.5
+ARG VERSION=9.13
 
 FROM ${REGISTRY}/src/utils/${NAME}:${VERSION} AS src_image
 FROM ${REGISTRY}/get/dep:latest AS build

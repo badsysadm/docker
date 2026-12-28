@@ -2,7 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=coreutils
 
 FROM ${REGISTRY}/get/source:latest AS build
-ARG VERSION=9.5
+ARG VERSION=9.13
 
 RUN mkdir -p /src/coreutils /src/target && \
     wget --tries=3 -nv -O- "https://ftp.gnu.org/gnu/coreutils/coreutils-${VERSION}.tar.xz" 2>/tmp/coreutils-wget.err | \
