@@ -1,0 +1,5 @@
+coreutils (@VERSION@-1) unstable; urgency=medium
+
+  * Package NELL coreutils binary, utility symlinks and libstdbuf.so.
+
+ -- badsysadm <me@badsysadm.com>  Mon, 28 Dec 2026 00:00:00 +0000
