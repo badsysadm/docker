@@ -56,7 +56,7 @@ dbus: version ?= 1.16.2
 shadow: version ?= 4.20.3
 chrony: version ?= 4.9
 
-libnftnl libmnl libgpg-error libgcrypt libassuan libksba npth libnfnetlink libnetfilter-log libnetfilter-queue liblz4 libxxhash libmaxminddb libbpf libcap-ng libnet libjansson libyaml libxml2 libpcre2 libssh2 nghttp2 bzip2 libmd ncurses glib zlib libunwind: section = lib
+libnftnl libmnl libgpg-error libgcrypt libassuan libksba npth libnfnetlink libnetfilter-log libnetfilter-queue liblz4 libxxhash libmaxminddb libbpf libcap-ng libnet libjansson libyaml libxml2 libpcre2 libssh2 nghttp2 bzip2 libmd ncurses readline glib zlib libunwind: section = lib
 libnftnl: version ?= 1.3.2
 libmnl: version ?= 1.0.5
 libgpg-error: version ?= 1.61
@@ -82,6 +82,7 @@ nghttp2: version ?= 1.71.0
 bzip2: version ?= 1.0.8
 libmd: version ?= 1.3.0
 ncurses: version ?= 6.6
+readline: version ?= 8.3.6
 glib: version ?= 2.91.0
 zlib: version ?= 1.3.1
 libunwind: version ?= 1.8.3

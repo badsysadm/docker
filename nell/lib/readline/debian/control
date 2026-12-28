@@ -1,0 +1,13 @@
+Source: readline
+Section: lib
+Maintainer: ${nell:Authors}
+Build-Depends:
+ debhelper-compat (= 13),
+ build-essential,
+ patch
+
+Package: readline
+Architecture: amd64
+Static-Built-Using: ncurses (= 6.6)
+Depends: ${shlibs:Depends}
+Description: GNU Readline and History libraries

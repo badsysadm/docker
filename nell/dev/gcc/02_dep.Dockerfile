@@ -29,3 +29,4 @@ RUN cp /usr/lib/x86_64-linux-gnu/libgmp.a \
 COPY --from=src_image /src/ /src/
 RUN sed -i 's/cargo build --offline /cargo build --offline --lib /' \
     /src/gcc/libgrust/libformat_parser/Makefile.in
+RUN sed -i 's/libgcobol_la_LIBADD = -lxml2$/& -lz/' /src/gcc/libgcobol/Makefile.in

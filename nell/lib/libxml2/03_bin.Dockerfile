@@ -14,11 +14,18 @@ RUN ./configure \
     --with-pic \
     --without-docs \
     --without-python \
-    --without-zlib \
+    --with-zlib \
     --without-icu \
-    --without-readline \
+    --with-readline \
+    --with-history \
+    RDL_CFLAGS="-I/opt/xml-deps/include" \
+    RDL_LIBS="-lreadline -lncursesw" \
+    HISTORY_CFLAGS="-I/opt/xml-deps/include" \
+    HISTORY_LIBS="-lhistory" \
+    Z_CFLAGS="-I/opt/xml-deps/include" \
+    Z_LIBS="-lz" \
     CFLAGS="-O2 -fPIC -D_FORTIFY_SOURCE=3 -fstack-protector-strong -fstack-clash-protection -fcf-protection=full -ftrivial-auto-var-init=zero -ffunction-sections -fdata-sections" \
-    LDFLAGS="-static-libgcc -Wl,-z,relro,-z,now -Wl,--gc-sections"
+    LDFLAGS="-L/opt/xml-deps/lib -static-libgcc -Wl,--exclude-libs,libz.a -Wl,-z,defs -Wl,-z,relro,-z,now -Wl,--gc-sections"
 
 RUN make -j$(nproc) all-am LDADDS="-static libxml2.la"
 RUN make install-am DESTDIR=/src/target && \
