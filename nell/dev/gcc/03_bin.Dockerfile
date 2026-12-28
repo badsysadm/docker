@@ -4,19 +4,19 @@ ARG VERSION=16.2.0
 
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
 ARG SOURCE_DATE_EPOCH=0
-ENV CARGO_NET_OFFLINE=true
-ENV CARGO_INCREMENTAL=0
 
 WORKDIR /src/build
 
-RUN export LDFLAGS="-L/opt/gcc-deps/lib -static-libgcc -static-libstdc++ -Wl,--gc-sections -Wl,-z,relro,-z,now" && \
+RUN CFLAGS="-O2 -ffunction-sections -fdata-sections" \
+    CXXFLAGS="-O2 -ffunction-sections -fdata-sections" \
+    LDFLAGS="-L/opt/gcc-deps/lib -static-libgcc -static-libstdc++ -Wl,--gc-sections -Wl,-z,relro,-z,now" \
     CFLAGS_FOR_TARGET="-O2 -fPIC -ffunction-sections -fdata-sections" \
     CXXFLAGS_FOR_TARGET="-O2 -fPIC -ffunction-sections -fdata-sections" \
     LDFLAGS_FOR_TARGET="-L/opt/gcc-deps/lib -Wl,--gc-sections -Wl,-z,relro,-z,now" \
     /src/gcc/configure \
         --prefix=/usr \
-        --enable-languages=ada,algol68,c,c++,cobol,d,fortran,go,lto,m2,objc,obj-c++,rust \
-        --enable-bootstrap \
+        --enable-languages=c,c++,ada,go \
+        --disable-bootstrap \
         --enable-multiarch \
         --disable-multilib \
         --disable-nls \
@@ -24,21 +24,12 @@ RUN export LDFLAGS="-L/opt/gcc-deps/lib -static-libgcc -static-libstdc++ -Wl,--g
         --enable-shared \
         --with-pic \
         --with-system-zlib \
-        --with-target-system-zlib \
         --with-zstd=/opt/gcc-deps \
-        --with-isl \
-        --with-target-libxml2-include=/opt/libxml2/include/libxml2 \
-        --with-target-libxml2-lib=/opt/libxml2/lib \
-        --with-stage1-ldflags="${LDFLAGS}" \
-        --with-boot-ldflags="${LDFLAGS}"
+        --with-isl
 
-RUN make -j$(nproc) bootstrap-lean \
-        BOOT_CFLAGS="-O2 -ffunction-sections -fdata-sections" \
+RUN make -j$(nproc) \
         GNATLIBCFLAGS="-O2 -fPIC" \
-        GDCFLAGS_FOR_TARGET="-O2 -fPIC" \
         GOCFLAGS_FOR_TARGET="-O2 -fPIC" \
-        GM2FLAGS_FOR_TARGET="-O2 -fPIC" \
-        A68FLAGS_FOR_TARGET="-O2 -fPIC" \
         SELFTEST_TARGETS=
 RUN make install DESTDIR=/src/target SELFTEST_TARGETS=
 
