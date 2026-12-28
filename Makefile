@@ -17,7 +17,7 @@ checksec: version ?= 3.2.0
 binary-security-check: version ?= 1.3.1
 fsverity-utils: version ?= 1.7
 
-debootstrap git m4 make autoconf automake ninja bison meson flex gettext patch libtool cmake devscripts debhelper equivs quilt lintian dpkg-cvecheck: section = dev
+debootstrap git m4 make autoconf automake ninja bison meson flex gettext patch libtool cmake gcc devscripts debhelper equivs quilt lintian dpkg-cvecheck: section = dev
 debootstrap: version ?= 1.0.145
 git: version ?= 2.56.1
 m4: version ?= 1.4.21
@@ -32,6 +32,7 @@ gettext: version ?= 1.0
 patch: version ?= 2.8.1
 libtool: version ?= 2.6.2
 cmake: version ?= 4.5.1
+gcc: version ?= 16.2.0
 devscripts: version ?= 2.26.13
 debhelper: version ?= 14.5
 equivs: version ?= 2.3.3
