@@ -29,8 +29,7 @@ RUN make -j$(nproc) SUBDIRS=. \
     LIB_CAP=-l:libcap.a \
     LIBGMP=-l:libgmp.a \
     LIB_CRYPTO=/usr/local/lib64/libcrypto.a
-RUN make install SUBDIRS=. DESTDIR=/src/target
-RUN rm -rf /src/target/usr/share
+RUN make install-exec SUBDIRS=. DESTDIR=/src/target
 
 FROM scratch AS bundle
 ARG NAME
