@@ -14,12 +14,12 @@ RUN apt-get -qq update
 RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
 
 COPY --from=zlib_image /target/usr/include/ /usr/local/include/
-COPY --from=zlib_image /target/usr/lib/x86_64-linux-gnu/libz.a /usr/local/lib/libz.a
+COPY --from=zlib_image /target/usr/lib/*/libz.a /usr/local/lib/
 COPY --from=zstd_image /target/usr/include/ /usr/local/include/
 COPY --from=zstd_image /target/usr/lib/libzstd.a /usr/local/lib/libzstd.a
-RUN cp /usr/lib/x86_64-linux-gnu/libgmp.a \
-       /usr/lib/x86_64-linux-gnu/libmpfr.a \
-       /usr/lib/x86_64-linux-gnu/libmpc.a \
-       /usr/lib/x86_64-linux-gnu/libisl.a /usr/local/lib/
+RUN cp "$(gcc -print-file-name=libgmp.a)" \
+       "$(gcc -print-file-name=libmpfr.a)" \
+       "$(gcc -print-file-name=libmpc.a)" \
+       "$(gcc -print-file-name=libisl.a)" /usr/local/lib/
 
 COPY --from=src_image /src/ /src/
