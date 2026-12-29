@@ -3,7 +3,7 @@ ARG NAME=11-bs-tcc-0.9.27-musl
 ARG VERSION=0.9.27
 
 FROM ${REGISTRY}/src/bootstrap/${NAME}:${VERSION} AS src_image
-FROM ${REGISTRY}/bin/bootstrap/10-bs-musl-1.1.24:1.1.24 AS tools
+FROM ${REGISTRY}/bin/bootstrap/10-bs-musl-1.2.5-tcc:1.2.5 AS tools
 FROM scratch AS build
 COPY --from=tools /target/ /
 COPY --from=src_image /src/ /src/

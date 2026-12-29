@@ -8,39 +8,17 @@ ENV PATH=/usr/bin TMPDIR=/tmp
 
 WORKDIR /steps/make-3.82/build/make-3.82
 RUN ["/usr/bin/catm", "config.h"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "getopt.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "getopt1.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-Iglob", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "-DHAVE_STDINT_H", "ar.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "-DHAVE_FCNTL_H", "arscan.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "-DFILE_TIMESTAMP_HI_RES=0", "commands.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "-DSCCS_GET=\"/nullop\"", "default.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-Iglob", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "-DHAVE_DIRENT_H", "dir.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "expand.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "-DFILE_TIMESTAMP_HI_RES=0", "file.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "-Dvfork=fork", "function.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "implicit.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "-DHAVE_DUP2", "-DHAVE_STRCHR", "-Dvfork=fork", "job.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", \
-    "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "-DLOCALEDIR=\"/fake-locale\"", \
-    "-DPACKAGE=\"fake-make\"", "-DHAVE_MKTEMP", "-DHAVE_GETCWD", "main.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "-DHAVE_STRERROR", "-DHAVE_VPRINTF", "-DHAVE_ANSI_COMPILER", "-DHAVE_STDARG_H", "misc.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-Iglob", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "-DINCLUDEDIR=\"/usr/include\"", "read.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "-DFILE_TIMESTAMP_HI_RES=0", "-DHAVE_FCNTL_H", "-DLIBDIR=\"/usr/lib\"", "remake.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "rule.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "signame.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "strcache.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "variable.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DVERSION=\"3.82\"", "version.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "vpath.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "hash.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "remote-stub.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-DHAVE_FCNTL_H", "getloadavg.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-Iglob", "-DSTDC_HEADERS", "glob/fnmatch.c"]
-RUN ["/usr/bin/tcc", "-c", "-DNO_FLOAT", "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-Iglob", "-DHAVE_STRDUP", "-DHAVE_DIRENT_H", "glob/glob.c"]
-RUN ["/usr/bin/tcc", "-static", "-o", "/usr/bin/make", "getopt.o", "getopt1.o", "ar.o", "arscan.o", "commands.o", \
-    "default.o", "dir.o", "expand.o", "file.o", "function.o", "implicit.o", "job.o", "main.o", "misc.o", "read.o", \
-    "remake.o", "rule.o", "signame.o", "strcache.o", "variable.o", "version.o", "vpath.o", "hash.o", "remote-stub.o", \
-    "getloadavg.o", "fnmatch.o", "glob.o"]
+RUN ["/usr/bin/tcc", "-static", "-o", "/usr/bin/make", "-DNO_FLOAT", "-DHAVE_STRING_H", \
+    "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-Iglob", \
+    "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "-DHAVE_STDINT_H", "-DHAVE_FCNTL_H", \
+    "-DFILE_TIMESTAMP_HI_RES=0", "-DSCCS_GET=\"get\"", "-DHAVE_DIRENT_H", "-Dvfork=fork", \
+    "-DHAVE_DUP2", "-DHAVE_STRCHR", "-DLOCALEDIR=\"/usr/share/locale\"", "-DPACKAGE=\"make\"", \
+    "-DHAVE_MKTEMP", "-DHAVE_GETCWD", "-DHAVE_STRERROR", "-DHAVE_VPRINTF", "-DHAVE_ANSI_COMPILER", \
+    "-DHAVE_STDARG_H", "-DINCLUDEDIR=\"/usr/include\"", "-DLIBDIR=\"/usr/lib\"", "-DVERSION=\"3.82\"", \
+    "-DSTDC_HEADERS", "-DHAVE_STRDUP", "getopt.c", "getopt1.c", "ar.c", "arscan.c", "commands.c", \
+    "default.c", "dir.c", "expand.c", "file.c", "function.c", "implicit.c", "job.c", "main.c", \
+    "misc.c", "read.c", "remake.c", "rule.c", "signame.c", "strcache.c", "variable.c", "version.c", \
+    "vpath.c", "hash.c", "remote-stub.c", "getloadavg.c", "glob/fnmatch.c", "glob/glob.c"]
 
 FROM scratch AS bundle
 ARG NAME

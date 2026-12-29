@@ -166,37 +166,34 @@ ots: version ?= 1.23.1
 lldap: version ?= 0.6.3
 buildbot: version ?= 4.3.0
 
-01-bs-stage0: section = bootstrap
-02-bs-simple-patch 03-bs-mes 04-bs-nyacc: section = bootstrap
-05-bs-mescc 06-bs-tcc-0.9.26 07-bs-patch: section = bootstrap
-08-bs-tcc-0.9.27-mes 09-bs-make 10-bs-musl-1.1.24: section = bootstrap
-11-bs-tcc-0.9.27-musl 12-bs-busybox 13-bs-m4: section = bootstrap
-14-bs-binutils 15-bs-gcc-4.0.4 16-bs-musl-1.2.5: section = bootstrap
-17-bs-gmp 18-bs-mpfr 19-bs-mpc: section = bootstrap
-20-bs-gcc-4.7.4 21-bs-gcc-9.5.0 22-bs-gcc-15.2.0: section = bootstrap
+01-bs-stage0 02-bs-mes 03-bs-nyacc: section = bootstrap
+04-bs-mescc 05-bs-simple-patch 06-bs-tcc-0.9.26: section = bootstrap
+07-bs-patch 08-bs-tcc-0.9.27-mes 09-bs-make: section = bootstrap
+10-bs-musl-1.2.5-tcc 11-bs-tcc-0.9.27-musl 12-bs-busybox: section = bootstrap
+13-bs-binutils 14-bs-gmp 15-bs-mpfr: section = bootstrap
+16-bs-mpc 17-bs-gcc-4.7.4 18-bs-musl-1.2.5-gcc: section = bootstrap
+19-bs-gcc-9.5.0 20-bs-gcc-15.2.0: section = bootstrap
 
 01-bs-stage0: version ?= 45d90f5955b6907dc6cdea9ebafce558359edcd3
-02-bs-simple-patch: version ?= 1.0
-03-bs-mes: version ?= 0.28
-04-bs-nyacc: version ?= 1.00.2-lb1
-05-bs-mescc: version ?= 0.28
+02-bs-mes: version ?= 0.28
+03-bs-nyacc: version ?= 1.00.2-lb1
+04-bs-mescc: version ?= 0.28
+05-bs-simple-patch: version ?= 1.0
 06-bs-tcc-0.9.26: version ?= 0.9.26
 07-bs-patch: version ?= 2.5.9
 08-bs-tcc-0.9.27-mes: version ?= 0.9.27
 09-bs-make: version ?= 3.82
-10-bs-musl-1.1.24: version ?= 1.1.24
+10-bs-musl-1.2.5-tcc: version ?= 1.2.5
 11-bs-tcc-0.9.27-musl: version ?= 0.9.27
 12-bs-busybox: version ?= 1.36.1
-13-bs-m4: version ?= 1.4.7
-14-bs-binutils: version ?= 2.30
-15-bs-gcc-4.0.4: version ?= 4.0.4
-16-bs-musl-1.2.5: version ?= 1.2.5
-17-bs-gmp: version ?= 6.2.1
-18-bs-mpfr: version ?= 4.1.0
-19-bs-mpc: version ?= 1.2.1
-20-bs-gcc-4.7.4: version ?= 4.7.4
-21-bs-gcc-9.5.0: version ?= 9.5.0
-22-bs-gcc-15.2.0: version ?= 15.2.0
+13-bs-binutils: version ?= 2.30
+14-bs-gmp: version ?= 6.2.1
+15-bs-mpfr: version ?= 4.1.0
+16-bs-mpc: version ?= 1.2.1
+17-bs-gcc-4.7.4: version ?= 4.7.4
+18-bs-musl-1.2.5-gcc: version ?= 1.2.5
+19-bs-gcc-9.5.0: version ?= 9.5.0
+20-bs-gcc-15.2.0: version ?= 15.2.0
 
 include mk/core.mk
 include mk/bs.mk

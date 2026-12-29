@@ -2,8 +2,8 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=06-bs-tcc-0.9.26
 ARG VERSION=0.9.26
 
-FROM ${REGISTRY}/src/bootstrap/02-bs-simple-patch:1.0 AS recipes
-FROM ${REGISTRY}/src/bootstrap/03-bs-mes:0.28 AS mes
+FROM ${REGISTRY}/src/bootstrap/05-bs-simple-patch:1.0 AS recipes
+FROM ${REGISTRY}/src/bootstrap/02-bs-mes:0.28 AS mes
 FROM ${REGISTRY}/get/source:latest AS fetch
 ARG VERSION
 WORKDIR /src

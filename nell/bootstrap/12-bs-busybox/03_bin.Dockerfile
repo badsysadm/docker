@@ -27,10 +27,10 @@ RUN ["/usr/bin/tcc", "-static", "-Iinclude", "-Ilibbb", "-D_GNU_SOURCE", "-inclu
     "coreutils/basename.c", "coreutils/cat.c", "coreutils/chmod.c", \
     "coreutils/cp.c", "coreutils/dirname.c", "coreutils/echo.c", "coreutils/env.c", "coreutils/expr.c", \
     "coreutils/install.c", "coreutils/ln.c", "coreutils/ls.c", "coreutils/mkdir.c", "coreutils/mv.c", \
-    "coreutils/od.c", "coreutils/printf.c", "coreutils/rm.c", "coreutils/rmdir.c", "coreutils/sleep.c", \
+    "coreutils/od.c", "coreutils/printf.c", "coreutils/pwd.c", "coreutils/rm.c", "coreutils/rmdir.c", "coreutils/sleep.c", \
     "coreutils/sort.c", "coreutils/tail.c", "coreutils/test.c", "coreutils/test_ptr_hack.c", "coreutils/touch.c", \
-    "coreutils/tr.c", "coreutils/true.c", "coreutils/uniq.c", "coreutils/wc.c", "editors/awk.c", "editors/cmp.c", \
-    "editors/diff.c", "editors/sed.c", "findutils/grep.c", "libbb/appletlib.c", "libbb/ask_confirmation.c", \
+    "coreutils/tr.c", "coreutils/true.c", "coreutils/uniq.c", "editors/awk.c", "editors/cmp.c", \
+    "editors/diff.c", "editors/sed.c", "findutils/find.c", "findutils/grep.c", "libbb/appletlib.c", "libbb/ask_confirmation.c", \
     "libbb/auto_string.c", "libbb/bb_cat.c", "libbb/bb_getgroups.c", "libbb/bb_pwd.c", "libbb/bb_strtonum.c", \
     "libbb/common_bufsiz.c", "libbb/compare_string_array.c", "libbb/concat_path_file.c", \
     "libbb/concat_subpath_file.c", "libbb/copy_file.c", "libbb/copyfd.c", "libbb/default_error_retval.c", \
