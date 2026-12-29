@@ -5,20 +5,20 @@ ARG VERSION=2.30
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
+ENV CC=tcc AR="tcc -ar" CFLAGS=-O2 MAKEINFO=true
+ENV lt_cv_sys_max_cmd_len=32768
 WORKDIR /tmp
 WORKDIR /src/pkg
-RUN set -e; for part in libiberty opcodes bfd binutils gas ld zlib; do \
-    (cd "$part" && CC=tcc LD=true AR="tcc -ar" RANLIB=true ./configure \
-        --prefix=/usr --build=x86_64-linux-gnu --host=x86_64-linux-gnu \
-        --target=x86_64-linux-gnu --program-prefix= --enable-64-bit-bfd \
-        --disable-nls --disable-werror --enable-deterministic-archives \
-        --with-sysroot= lt_cv_sys_max_cmd_len=32768); done
-RUN make -j1 -C bfd headers MAKEINFO=true
-RUN set -e; for part in libiberty zlib bfd opcodes binutils gas ld; do \
-    make -j1 -C "$part" tooldir=/usr CPPFLAGS=-DPLUGIN_LITTLE_ENDIAN MAKEINFO=true; done
-RUN set -e; for part in binutils gas ld; do \
-    make -j1 -C "$part" tooldir=/usr MAKEINFO=true install DESTDIR=/src/target; done
-RUN rm -rf /src/target/usr/share/doc /src/target/usr/share/man /src/target/usr/share/info
+RUN ./configure --prefix=/usr --build=x86_64-linux-musl \
+    --disable-nls --disable-intl --disable-plugins \
+    --enable-deterministic-archives --with-sysroot=
+RUN make -j1 MAKEINFO=true all-gas configure-binutils configure-ld
+RUN make -j1 -C binutils ar ranlib nm-new objdump readelf
+RUN make -j1 -C ld MAKEINFO=true tooldir=/usr
+RUN install -D gas/as-new /src/target/usr/bin/as && \
+    install -D ld/ld-new /src/target/usr/bin/ld && \
+    install -D binutils/nm-new /src/target/usr/bin/nm && \
+    install binutils/ar binutils/ranlib binutils/objdump binutils/readelf /src/target/usr/bin/
 
 FROM scratch AS bundle
 ARG NAME
@@ -27,6 +27,6 @@ ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
-LABEL org.opencontainers.image.description="Build GNU as, ld and ar with TinyCC"
+LABEL org.opencontainers.image.description="Build GNU Binutils for the GCC bootstrap with TinyCC"
 
 COPY --from=build /src/target/ /target/
