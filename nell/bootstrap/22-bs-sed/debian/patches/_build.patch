@@ -1,5 +1,0 @@
---- a/steps/sed-4.0.9/build/sed-4.0.9/sed/execute.c
-+++ b/steps/sed-4.0.9/build/sed-4.0.9/sed/execute.c
-@@ -505 +505 @@
--      input->fp = stdin;
-+      input->fp = fdopen(dup(0), 0);

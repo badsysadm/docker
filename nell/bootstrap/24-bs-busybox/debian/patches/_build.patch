@@ -1,0 +1,16 @@
+--- a/scripts/kconfig/conf.c
++++ b/scripts/kconfig/conf.c
+@@ -40 +40 @@
+-static char nohelp_text[] = N_("Sorry, no help available for this option yet.\n");
++static char nohelp_text[] = "Sorry, no help available for this option yet.\n";
+@@ -114,0 +115,2 @@
++			if (!(sym->flags & SYMBOL_NEW) && sym->user.tri == yes)
++				return;
+--- a/editors/awk.c
++++ b/editors/awk.c
+@@ -3404 +3404 @@
+-				Ld = --R_d;
++				Ld = R_d -= 1;
+@@ -3407 +3407 @@
+-				R_d--;
++				R_d -= 1;

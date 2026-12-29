@@ -1,8 +1,0 @@
---- a/Makefile
-+++ b/Makefile
-@@ -14 +14 @@
--          -DHAVE_FORK=1
-+          -DHAVE_FORK=1 -Dvfork=fork -DHAVE_STRING_H=1
-@@ -21 +21 @@
--DIFF_SRC = diff alloca analyze cmpbuf dir io util context ed ifdef normal side fnmatch getopt getopt1 regex version
-+DIFF_SRC = diff analyze cmpbuf dir io util context ed ifdef normal side fnmatch getopt getopt1 regex version
