@@ -48,6 +48,7 @@ RUN CFLAGS="-O2 -ffunction-sections -fdata-sections" \
 
 RUN make -j$(nproc) \
         --eval='all-gnattools: private STAGE1_LDFLAGS += $(SYSROOT_CFLAGS_FOR_TARGET)' \
+        --eval='all-gotools: private STAGE1_LDFLAGS += -static-libgo' \
         MULTILIB_OSDIRNAMES=m64=. \
         GNATLIBCFLAGS="-O2 -fPIC" \
         GOCFLAGS_FOR_TARGET="-O2 -fPIC" \
