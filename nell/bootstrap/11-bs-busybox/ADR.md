@@ -28,7 +28,8 @@ make для вычисления objdir в GCC. Включить find для Lib
 
 Перед установкой ссылок удалить инструменты Stage0, GNU Mes, MesCC,
 ранние варианты TinyCC и файлы Mes libc. Для обеих ветвей
-после BusyBox достаточно TinyCC с musl, GNU make, GNU patch и самого BusyBox.
+после BusyBox достаточно TinyCC с musl, GNU make и самого BusyBox.
+GMP и GCC 4.7.4 получают обработчик патчей напрямую из `03-bs-scheme-tools`.
 
 ## Последствия
 

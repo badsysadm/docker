@@ -1,4 +1,0 @@
-              in on the stack and swap it back to its original position
-              if it is a register. */
-            SValue tmp; tmp = vtop[0];
-            int arg_stored = 1;

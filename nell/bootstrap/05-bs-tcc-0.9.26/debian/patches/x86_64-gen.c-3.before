@@ -1,5 +1,0 @@
-            orex(ll, r, 0, 0xc1); /* shl/shr/sar $xxx, r */
-            o(opc | REG_VALUE(r));
-            g(vtop->c.i & (ll ? 63 : 31));
-        } else {
-            /* we generate the shift in ecx */

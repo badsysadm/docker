@@ -63,5 +63,4 @@ include/autoconf.h: /tmp/conf
 	$(CC) -static -DKBUILD_NO_NLS -I$(KCONFIG) $(KCONFIG)/conf.c $(KCONFIG)/zconf.tab.c -o $@
 
 /tmp/generate: /src/generate.c
-	patch -s -F0 -Np1 -i /src/patches/_build.patch
 	$(CC) -static $< -o $@

@@ -2,7 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=16-bs-gcc-4.7.4
 ARG VERSION=4.7.4
 
-FROM ${REGISTRY}/src/bootstrap/05-bs-tcc-0.9.26:0.9.26 AS recipes
+FROM ${REGISTRY}/src/bootstrap/06-bs-tcc-0.9.26:0.9.26 AS recipes
 FROM ${REGISTRY}/src/bootstrap/12-bs-binutils:2.30 AS binutils_source
 FROM ${REGISTRY}/get/source:latest AS fetch
 ARG VERSION

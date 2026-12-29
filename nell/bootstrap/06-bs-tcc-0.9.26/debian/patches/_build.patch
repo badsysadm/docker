@@ -1,0 +1,32 @@
+--- a/tcc-0.9.26-1147-gee75a10c/x86_64-gen.c
++++ b/tcc-0.9.26-1147-gee75a10c/x86_64-gen.c
+@@ -612 +612 @@
+-            greloca(cur_text_section, vtop->sym, ind + 1, R_X86_64_PLT32, (int)(vtop->c.i-4));
++            greloca(cur_text_section, vtop->sym, ind + 1, R_X86_64_PC32, (int)(vtop->c.i-4));
+@@ -1276 +1276 @@
+-            SValue tmp = vtop[0];
++            SValue tmp; tmp = vtop[0];
+@@ -1878 +1878 @@
+-            g(vtop->c.i & (ll ? 63 : 31));
++            g(vtop->c.i);
+--- a/tcc-0.9.26-1147-gee75a10c/tcctools.c
++++ b/tcc-0.9.26-1147-gee75a10c/tcctools.c
+@@ -132,6 +131,0 @@
+-
+-    if ((fh = fopen(argv[i_lib], "wb")) == NULL)
+-    {
+-        fprintf(stderr, "tcc: ar: can't open file %s \n", argv[i_lib]);
+-        goto the_end;
+-    }
+@@ -251,0 +246,6 @@
++    if ((fh = fopen(argv[i_lib], "wb")) == NULL)
++    {
++        fprintf(stderr, "tcc: ar: can't open file %s \n", argv[i_lib]);
++        goto the_end;
++    }
++
+--- a/mes-0.28/lib/linux/x86_64-mes-gcc/_exit.c
++++ b/mes-0.28/lib/linux/x86_64-mes-gcc/_exit.c
+@@ -34 +34 @@
+-       : "rm" (code)
++       : "rm" (code) : "rax"

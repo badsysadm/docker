@@ -4,6 +4,10 @@ ARG VERSION=1.2.5
 
 FROM ${REGISTRY}/src/bootstrap/${NAME}:${VERSION} AS src_image
 FROM ${REGISTRY}/bin/bootstrap/08-bs-tcc-0.9.27-mes:0.9.27 AS tools
+FROM ${REGISTRY}/bin/bootstrap/03-bs-scheme-tools:1.0 AS scheme
 FROM scratch AS build
 COPY --from=tools /target/ /
 COPY --from=src_image /src/ /src/
+COPY --from=scheme /target/ /tools/
+ENV MES_PREFIX=/tools GUILE_LOAD_PATH=/tools/mes/module:/tools/module
+ENV MES_ARENA=16000000 MES_MAX_STRING=2097152

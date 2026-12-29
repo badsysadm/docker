@@ -7,6 +7,10 @@ ENV PATH=/usr/bin TMPDIR=/tmp
 WORKDIR /tmp
 WORKDIR /src/pkg
 COPY debian/patches /src/patches/
+RUN ["/tools/mes-m2", "/tools/patch.scm", \
+    "/src/recipe/patches/dont-skip-weak-symbols-ar.patch", \
+    "/src/recipe/patches/ignore-static-inside-array.patch", \
+    "/src/patches/_build.patch"]
 COPY build/Makefile /src/Makefile
 RUN ["/usr/bin/make", "-j1", "-f", "/src/Makefile"]
 

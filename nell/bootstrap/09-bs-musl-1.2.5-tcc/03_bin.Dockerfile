@@ -9,6 +9,7 @@ WORKDIR /src/pkg
 COPY debian/patches /src/patches/
 COPY syscall.s /src/pkg/src/internal/x86_64/syscall_amd64.s
 COPY headers.c /src/headers.c
+RUN ["/tools/mes-m2", "/tools/patch.scm", "/src/patches/_build.patch"]
 COPY build/Makefile /src/Makefile
 RUN ["/usr/bin/make", "-j1", "-f", "/src/Makefile"]
 

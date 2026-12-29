@@ -62,4 +62,3 @@ LABEL org.opencontainers.image.description="Compile the GNU Mes interpreter with
 
 COPY --from=build /usr/ /target/usr/
 COPY --from=build /steps/mes-0.28/build/ /target/steps/mes-0.28/build/
-COPY build/run.scm /target/steps/mes-0.28/build/run.scm
