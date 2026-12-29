@@ -6,20 +6,11 @@ FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 ENV PATH=/usr/bin TMPDIR=/tmp
 WORKDIR /tmp
 WORKDIR /src/pkg
-RUN ["/usr/bin/cp", "/usr/include/mes/stdarg.h", "include/stdarg.h"]
-COPY syscall.s /src/pkg/src/internal/x86_64/syscall_amd64.s
 COPY debian/patches /src/patches/
-RUN ["/usr/bin/patch", "-s", "-F0", "-Np1", "-i", "/src/patches/_build.patch"]
+COPY syscall.s /src/pkg/src/internal/x86_64/syscall_amd64.s
 COPY headers.c /src/headers.c
-WORKDIR /src/pkg/obj/include/bits
-WORKDIR /src/pkg/obj/src/internal
-WORKDIR /src/pkg
-RUN ["/usr/bin/tcc", "-static", "/src/headers.c", "-o", "/tmp/headers"]
-RUN ["/tmp/headers"]
-RUN ["/usr/bin/rm", "include/alltypes.h.in"]
-RUN ["/usr/bin/cp", "/src/version.h", "obj/src/internal/version.h"]
-RUN ["/usr/bin/make", "-j1", "ARCH=x86_64", "CC=tcc", "AR=tcc -ar", "CFLAGS_AUTO=", "lib/libc.a", "lib/crt1.o", \
-    "lib/crti.o", "lib/crtn.o"]
+COPY build/Makefile /src/Makefile
+RUN ["/usr/bin/make", "-j1", "-f", "/src/Makefile"]
 
 FROM scratch AS bundle
 ARG NAME

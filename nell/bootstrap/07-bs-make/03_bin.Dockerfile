@@ -1,15 +1,16 @@
 ARG REGISTRY=oci.badsysadm.local:80
-ARG NAME=09-bs-make
+ARG NAME=07-bs-make
 ARG VERSION=3.82
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 
 ENV PATH=/usr/bin TMPDIR=/tmp
 
-WORKDIR /steps/make-3.82/build/make-3.82
+WORKDIR /tmp
+WORKDIR /src/pkg
 RUN ["/usr/bin/catm", "config.h"]
-RUN ["/usr/bin/tcc", "-static", "-o", "/usr/bin/make", "-DNO_FLOAT", "-DHAVE_STRING_H", \
-    "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-Iglob", \
+RUN ["/usr/bin/tcc", "-static", "-o", "/usr/bin/make", "-DNO_FLOAT", "-DHAVE_WAITPID", "-DHAVE_SYS_WAIT_H", \
+    "-DHAVE_STRING_H", "-DHAVE_UNISTD_H", "-DHAVE_ALLOCA_H", "-DHAVE_STDLIB_H", "-include", "string.h", "-I.", "-Iglob", \
     "-DHAVE_INTTYPES_H", "-DHAVE_SA_RESTART", "-DHAVE_STDINT_H", "-DHAVE_FCNTL_H", \
     "-DFILE_TIMESTAMP_HI_RES=0", "-DSCCS_GET=\"get\"", "-DHAVE_DIRENT_H", "-Dvfork=fork", \
     "-DHAVE_DUP2", "-DHAVE_STRCHR", "-DLOCALEDIR=\"/usr/share/locale\"", "-DPACKAGE=\"make\"", \

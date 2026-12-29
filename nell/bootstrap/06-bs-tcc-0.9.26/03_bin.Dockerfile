@@ -35,6 +35,7 @@ RUN ["/usr/bin/catm", "../mes-0.28/include/stdarg.h", "include/stdarg.h", "/va.h
 RUN ["/usr/bin/cp", "../mes-0.28/include/stdarg.h", "/usr/include/mes/stdarg.h"]
 
 WORKDIR /steps/tcc-0.9.26/build/mes-0.28/lib
+RUN ["/usr/bin/simple-patch", "linux/x86_64-mes-gcc/_exit.c", "/src/patches/_exit.c.before", "/src/patches/_exit.c.after"]
 RUN ["/usr/bin/catm", "../unified-libc.c", "ctype/isalnum.c", "ctype/isalpha.c", "ctype/isascii.c", "ctype/iscntrl.c", \
     "ctype/isdigit.c", "ctype/isgraph.c", "ctype/islower.c", "ctype/isnumber.c", "ctype/isprint.c", "ctype/ispunct.c", \
     "ctype/isspace.c", "ctype/isupper.c", "ctype/isxdigit.c", "ctype/tolower.c", "ctype/toupper.c", "dirent/closedir.c", \
@@ -105,15 +106,12 @@ RUN ["/usr/bin/cp", "tcc", "/usr/bin/tcc"]
 RUN ["/usr/bin/chmod", "755", "/usr/bin/tcc"]
 
 WORKDIR /steps/tcc-0.9.26/build/mes-0.28
-RUN ["/usr/bin/tcc", "-c", "-D", "HAVE_CONFIG_H=1", "-I", "include", "-I", "include/linux/x86_64", "-o", "/usr/lib/mes/crt1.o", "lib/linux/x86_64-mes-gcc/crt1.c"]
 RUN ["/usr/bin/tcc", "-c", "-D", "HAVE_CONFIG_H=1", "-D", "HAVE_LONG_LONG=1", "-D", "HAVE_FLOAT=1", "-I", "include", "-I", "include/linux/x86_64", "-o", "libtcc1.o", "lib/libtcc1.c"]
-RUN ["/usr/bin/tcc", "-c", "-D", "TCC_TARGET_X86_64=1", "-o", "va.o", "../tcc-0.9.26-1147-gee75a10c/lib/va_list.c"]
 RUN ["/usr/bin/tcc", "-ar", "cr", "/usr/lib/mes/tcc/libtcc1.a", "libtcc1.o", "va.o"]
 RUN ["/usr/bin/tcc", "-c", "-D", "HAVE_CONFIG_H=1", "-I", "include", "-I", "include/linux/x86_64", "-o", "unified-libc.o", "unified-libc.c"]
 RUN ["/usr/bin/tcc", "-ar", "cr", "/usr/lib/mes/libc.a", "unified-libc.o"]
 RUN ["/usr/bin/cp", "/usr/bin/tcc", "/usr/bin/tcc-0.9.26"]
 RUN ["/usr/bin/chmod", "755", "/usr/bin/tcc-0.9.26"]
-RUN ["/usr/bin/tcc", "-c", "-D", "HAVE_CONFIG_H=1", "-I", "include", "-I", "include/linux/x86_64", "lib/posix/getopt.c"]
 RUN ["/usr/bin/tcc", "-ar", "cr", "/usr/lib/mes/libgetopt.a", "getopt.o"]
 
 FROM scratch AS bundle

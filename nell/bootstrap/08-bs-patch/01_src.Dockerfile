@@ -1,5 +1,5 @@
 ARG REGISTRY=oci.badsysadm.local:80
-ARG NAME=07-bs-patch
+ARG NAME=08-bs-patch
 ARG VERSION=2.5.9
 
 FROM ${REGISTRY}/get/source:latest AS fetch

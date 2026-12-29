@@ -1,0 +1,26 @@
+--- a/tccgen.c
++++ b/tccgen.c
+@@ -4968 +4968,10 @@
+-	if (is_float(t)) {
++        if (is_float(t)) {
++            if ((vtop->r & (VT_VALMASK | VT_LVAL | VT_SYM)) == VT_CONST) {
++                if (t == VT_FLOAT)
++                    vtop->c.f = -vtop->c.f;
++                else if (t == VT_DOUBLE)
++                    vtop->c.d = -vtop->c.d;
++                else
++                    vtop->c.ld = -vtop->c.ld;
++                break;
++            }
+--- a/x86_64-gen.c
++++ b/x86_64-gen.c
+@@ -275,3 +275,3 @@
+ #endif
+-    greloca(cur_text_section, sym, ind, R_X86_64_GOTPCREL, -4);
++    if (!nocode_wanted) cur_text_section->data[ind-2] = 0x8d; greloca(cur_text_section, sym, ind, R_X86_64_PC32, -4);
+     gen_le32(0);
+@@ -632,3 +632,3 @@
+ #else
+-            greloca(cur_text_section, vtop->sym, ind + 1, R_X86_64_PLT32, (int)(vtop->c.i-4));
++            greloca(cur_text_section, vtop->sym, ind + 1, R_X86_64_PC32, (int)(vtop->c.i-4));
+ #endif
