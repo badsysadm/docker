@@ -43,7 +43,7 @@ RUN specs="%{!fstack-check*:%{!fstack-clash-protection:%{!fno-stack-clash-protec
         --disable-libstdcxx-debug \
         --enable-languages=c,c++,ada,go \
         --disable-bootstrap \
-        --enable-multiarch \
+        --disable-multiarch \
         --disable-multilib \
         --disable-nls \
         --enable-static \
@@ -53,12 +53,16 @@ RUN specs="%{!fstack-check*:%{!fstack-clash-protection:%{!fno-stack-clash-protec
         --with-zstd=/usr/local \
         --with-isl
 
-RUN make -j$(nproc) \
-        MULTILIB_OSDIRNAMES=m64=.:x86_64-linux-gnu \
+RUN host_arch="$(gcc -print-multiarch)" && \
+    export C_INCLUDE_PATH="/usr/include/${host_arch}" \
+           CPLUS_INCLUDE_PATH="/usr/include/${host_arch}" \
+           LIBRARY_PATH="/usr/lib/${host_arch}" && \
+    make -j$(nproc) \
+        MULTILIB_OSDIRNAMES=m64=. \
         GNATLIBCFLAGS="-O2 -fPIC" \
         GOCFLAGS_FOR_TARGET="-O2 -fPIC" \
-        SELFTEST_TARGETS=
-RUN make install DESTDIR=/src/target SELFTEST_TARGETS=
+        SELFTEST_TARGETS= && \
+    make install DESTDIR=/src/target SELFTEST_TARGETS=
 
 RUN rm -rf \
     /src/target/usr/share/doc \
