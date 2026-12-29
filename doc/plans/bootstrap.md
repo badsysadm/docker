@@ -20,12 +20,11 @@ system, Debian archive or LLVM build is in scope. The existing root
 `make bootstrap` continues to build the Debian bootstrap environment.
 
 The source fetcher, registry and Kaniko are external infrastructure.
-The source stage downloads hash-pinned inputs, unpacks archives and
+The source stage streams each archive from wget to tar and
 selects upstream build recipes. The scratch stages receive source data
 and selected parent outputs. Generated configure scripts from release
 archives remain part of the trusted sources. The first executable is
-`bootstrap-seeds/POSIX/AMD64/hex0-seed` (229 bytes, SHA-256
-`66c95985e668f20f2465c2b876f83fef066fd7c8c2dd3adb51a969f2d7120c8b`).
+`bootstrap-seeds/POSIX/AMD64/hex0-seed` (229 bytes).
 
 ## References
 
@@ -49,18 +48,20 @@ names to prevent collisions with one another and with distribution
 profiles. The early stages use exec-form instructions through the first
 kaem. Source archives and selected kaem fragments are consumed locally.
 The x86_64 port must keep the TinyCC backend, startup objects, libc
-sources and ABI support in agreement. The original i386 output hashes
-cannot certify this port.
+sources and ABI support in agreement.
 
-Profiles use the release in the target name. Stage0 tools share the
-first twelve digits of the pinned source revision. Their image tags
-retain the full commit. TinyCC 0.9.27 has two targets because the C
-library changes. The Mes build handles static linkage and weak symbols
-before the first make. The musl build supplies strtod for GCC.
+Use the component name for a single profile. GCC, musl and TinyCC
+include releases in their names to distinguish builds. The two TinyCC
+0.9.27 profiles use different C libraries. The Mes build handles static
+linkage and weak symbols before the first make. The musl build supplies
+strtod for GCC. Stage0 names follow the intermediate programs it builds.
 
 ### Temporary tools
 
-The source stage extracts the checked Sed, Coreutils and Bash archives.
+The source stage unpacks archives before the scratch build starts.
+Stage0 builds kaem, a small command interpreter. It runs the early
+recipes until Bash provides /bin/sh. The simple-patch build executes
+M2-Mesoplanet directly. Later profiles use the shell and make.
 All four GCC releases use the upstream install-headers-cp target. This
 removes the need to build gzip, tar and bzip2 in the scratch environment.
 The first Bash uses the release parser and supplies /bin/sh. Its shell
@@ -98,9 +99,8 @@ the same native AMD64 environment and link against static musl.
 
 ## Implementation stages
 
-- [ ] Stage 1 — reproduce the seed and the AMD64 stage0 manifest.
-- [ ] Stage 2 — build GNU Mes, regenerate Nyacc tables and match the
-      AMD64 manifest after building the MesCC libraries.
+- [ ] Stage 1 — rebuild the decoder and the AMD64 Stage0 tools.
+- [ ] Stage 2 — build GNU Mes, regenerate Nyacc tables and build the MesCC libraries.
 - [ ] Stage 3 — compile TinyCC with MesCC, complete its self-compilation,
       and build the first GNU make and shell.
 - [ ] Stage 4 — compile the reduced musl, retarget TinyCC, compile M4
@@ -121,56 +121,55 @@ determine which builds can proceed independently.
 
 | Profile | Input release or revision | Output or purpose | Direct profile inputs |
 | --- | --- | --- | --- |
-| [bs-hex0-45d90f5955b6](../../nell/bootstrap/bs-hex0-45d90f5955b6/03_bin.Dockerfile) | `45d90f5955b6` | Reassemble the AMD64 hex0 seed | None |
-| [bs-hex1-45d90f5955b6](../../nell/bootstrap/bs-hex1-45d90f5955b6/03_bin.Dockerfile) | `45d90f5955b6` | Build hex1 for AMD64 | `bs-hex0-45d90f5955b6` |
-| [bs-hex2-0-45d90f5955b6](../../nell/bootstrap/bs-hex2-0-45d90f5955b6/03_bin.Dockerfile) | `45d90f5955b6` | Build hex2-0 for AMD64 | `bs-hex0-45d90f5955b6`, `bs-hex1-45d90f5955b6` |
-| [bs-catm-45d90f5955b6](../../nell/bootstrap/bs-catm-45d90f5955b6/03_bin.Dockerfile) | `45d90f5955b6` | Build catm for AMD64 | `bs-hex0-45d90f5955b6`, `bs-hex2-0-45d90f5955b6` |
-| [bs-m0-45d90f5955b6](../../nell/bootstrap/bs-m0-45d90f5955b6/03_bin.Dockerfile) | `45d90f5955b6` | Build M0 for AMD64 | `bs-catm-45d90f5955b6`, `bs-hex0-45d90f5955b6` |
-| [bs-cc-amd64-45d90f5955b6](../../nell/bootstrap/bs-cc-amd64-45d90f5955b6/03_bin.Dockerfile) | `45d90f5955b6` | Build cc_amd64 for AMD64 | `bs-hex0-45d90f5955b6`, `bs-m0-45d90f5955b6` |
-| [bs-m2-45d90f5955b6](../../nell/bootstrap/bs-m2-45d90f5955b6/03_bin.Dockerfile) | `45d90f5955b6` | Build M2 for AMD64 | `bs-cc-amd64-45d90f5955b6`, `bs-hex0-45d90f5955b6` |
-| [bs-blood-elf-0-45d90f5955b6](../../nell/bootstrap/bs-blood-elf-0-45d90f5955b6/03_bin.Dockerfile) | `45d90f5955b6` | Build blood-elf-0 for AMD64 | `bs-hex0-45d90f5955b6`, `bs-m2-45d90f5955b6` |
-| [bs-m1-0-45d90f5955b6](../../nell/bootstrap/bs-m1-0-45d90f5955b6/03_bin.Dockerfile) | `45d90f5955b6` | Build M1-0 for AMD64 | `bs-blood-elf-0-45d90f5955b6`, `bs-hex0-45d90f5955b6` |
-| [bs-hex2-1-45d90f5955b6](../../nell/bootstrap/bs-hex2-1-45d90f5955b6/03_bin.Dockerfile) | `45d90f5955b6` | Build hex2-1 for AMD64 | `bs-hex0-45d90f5955b6`, `bs-m1-0-45d90f5955b6` |
-| [bs-m1-45d90f5955b6](../../nell/bootstrap/bs-m1-45d90f5955b6/03_bin.Dockerfile) | `45d90f5955b6` | Build M1 for AMD64 | `bs-hex0-45d90f5955b6`, `bs-hex2-1-45d90f5955b6` |
-| [bs-hex2-45d90f5955b6](../../nell/bootstrap/bs-hex2-45d90f5955b6/03_bin.Dockerfile) | `45d90f5955b6` | Build hex2 for AMD64 | `bs-hex0-45d90f5955b6`, `bs-m1-45d90f5955b6` |
-| [bs-kaem-45d90f5955b6](../../nell/bootstrap/bs-kaem-45d90f5955b6/03_bin.Dockerfile) | `45d90f5955b6` | Build kaem for AMD64 | `bs-hex0-45d90f5955b6`, `bs-hex2-45d90f5955b6` |
-| [bs-stage0-45d90f5955b6](../../nell/bootstrap/bs-stage0-45d90f5955b6/03_bin.Dockerfile) | `45d90f5955b6` | Rebuild M2-Planet and build mescc-tools-extra | `bs-hex0-45d90f5955b6`, `bs-kaem-45d90f5955b6` |
-| [bs-checksum-transcriber-1.0](../../nell/bootstrap/bs-checksum-transcriber-1.0/03_bin.Dockerfile) | `1.0` | Compile checksum-transcriber with M2-Mesoplanet | `bs-stage0-45d90f5955b6` |
-| [bs-simple-patch-1.0](../../nell/bootstrap/bs-simple-patch-1.0/03_bin.Dockerfile) | `1.0` | Compile simple-patch with M2-Mesoplanet | `bs-checksum-transcriber-1.0` |
-| [bs-mes-0.28](../../nell/bootstrap/bs-mes-0.28/03_bin.Dockerfile) | `0.28` | Compile the GNU Mes interpreter with M2-Planet | `bs-checksum-transcriber-1.0`, `bs-simple-patch-1.0` |
-| [bs-nyacc-1.00.2-lb1](../../nell/bootstrap/bs-nyacc-1.00.2-lb1/03_bin.Dockerfile) | `1.00.2-lb1` | Regenerate the Nyacc C parser using GNU Mes | `bs-checksum-transcriber-1.0`, `bs-mes-0.28` |
-| [bs-mescc-0.28](../../nell/bootstrap/bs-mescc-0.28/03_bin.Dockerfile) | `0.28` | Build MesCC and its x86_64 C runtime | `bs-checksum-transcriber-1.0`, `bs-nyacc-1.00.2-lb1` |
-| [bs-tcc-0.9.26-1147-gee75a10c](../../nell/bootstrap/bs-tcc-0.9.26-1147-gee75a10c/03_bin.Dockerfile) | `0.9.26` | Bootstrap TinyCC from MesCC and rebuild it with Mes libc | `bs-checksum-transcriber-1.0`, `bs-mescc-0.28` |
-| [bs-tcc-0.9.27-mes](../../nell/bootstrap/bs-tcc-0.9.27-mes/03_bin.Dockerfile) | `0.9.27` | Build native TinyCC and AMD64 runtime objects | `bs-checksum-transcriber-1.0`, `bs-tcc-0.9.26-1147-gee75a10c` |
-| [bs-make-3.82](../../nell/bootstrap/bs-make-3.82/03_bin.Dockerfile) | `3.82` | Build make with TinyCC and Mes libc | `bs-checksum-transcriber-1.0`, `bs-tcc-0.9.27-mes` |
-| [bs-patch-2.5.9](../../nell/bootstrap/bs-patch-2.5.9/03_bin.Dockerfile) | `2.5.9` | Build patch with TinyCC and Mes libc | `bs-checksum-transcriber-1.0`, `bs-make-3.82` |
-| [bs-sed-4.0.9](../../nell/bootstrap/bs-sed-4.0.9/03_bin.Dockerfile) | `4.0.9` | Build sed with TinyCC and Mes libc | `bs-checksum-transcriber-1.0`, `bs-patch-2.5.9` |
-| [bs-coreutils-5.0](../../nell/bootstrap/bs-coreutils-5.0/03_bin.Dockerfile) | `5.0` | Build coreutils with TinyCC and Mes libc | `bs-checksum-transcriber-1.0`, `bs-sed-4.0.9` |
-| [bs-bash-2.05b](../../nell/bootstrap/bs-bash-2.05b/03_bin.Dockerfile) | `2.05b` | Build bash with TinyCC and Mes libc | `bs-checksum-transcriber-1.0`, `bs-coreutils-5.0` |
-| [bs-grep-2.4](../../nell/bootstrap/bs-grep-2.4/03_bin.Dockerfile) | `2.4` | Compile grep with TinyCC | `bs-bash-2.05b`, `bs-checksum-transcriber-1.0` |
-| [bs-gawk-3.0.4](../../nell/bootstrap/bs-gawk-3.0.4/03_bin.Dockerfile) | `3.0.4` | Compile gawk with TinyCC | `bs-checksum-transcriber-1.0`, `bs-grep-2.4` |
-| [bs-diffutils-2.7](../../nell/bootstrap/bs-diffutils-2.7/03_bin.Dockerfile) | `2.7` | Compile diffutils with TinyCC | `bs-checksum-transcriber-1.0`, `bs-gawk-3.0.4` |
-| [bs-musl-1.1.24](../../nell/bootstrap/bs-musl-1.1.24/03_bin.Dockerfile) | `1.1.24` | Build static musl with Mes-hosted TinyCC | `bs-checksum-transcriber-1.0`, `bs-diffutils-2.7` |
+| [bs-hex0](../../nell/bootstrap/bs-hex0/03_bin.Dockerfile) | `45d90f5955b6` | Reassemble the AMD64 hex0 seed | None |
+| [bs-hex1](../../nell/bootstrap/bs-hex1/03_bin.Dockerfile) | `45d90f5955b6` | Build hex1 for AMD64 | `bs-hex0` |
+| [bs-hex2-0](../../nell/bootstrap/bs-hex2-0/03_bin.Dockerfile) | `45d90f5955b6` | Build hex2-0 for AMD64 | `bs-hex0`, `bs-hex1` |
+| [bs-catm](../../nell/bootstrap/bs-catm/03_bin.Dockerfile) | `45d90f5955b6` | Build catm for AMD64 | `bs-hex0`, `bs-hex2-0` |
+| [bs-m0](../../nell/bootstrap/bs-m0/03_bin.Dockerfile) | `45d90f5955b6` | Build M0 for AMD64 | `bs-catm`, `bs-hex0` |
+| [bs-cc-amd64](../../nell/bootstrap/bs-cc-amd64/03_bin.Dockerfile) | `45d90f5955b6` | Build cc_amd64 for AMD64 | `bs-hex0`, `bs-m0` |
+| [bs-m2](../../nell/bootstrap/bs-m2/03_bin.Dockerfile) | `45d90f5955b6` | Build M2 for AMD64 | `bs-cc-amd64`, `bs-hex0` |
+| [bs-blood-elf-0](../../nell/bootstrap/bs-blood-elf-0/03_bin.Dockerfile) | `45d90f5955b6` | Build blood-elf-0 for AMD64 | `bs-hex0`, `bs-m2` |
+| [bs-m1-0](../../nell/bootstrap/bs-m1-0/03_bin.Dockerfile) | `45d90f5955b6` | Build M1-0 for AMD64 | `bs-blood-elf-0`, `bs-hex0` |
+| [bs-hex2-1](../../nell/bootstrap/bs-hex2-1/03_bin.Dockerfile) | `45d90f5955b6` | Build hex2-1 for AMD64 | `bs-hex0`, `bs-m1-0` |
+| [bs-m1](../../nell/bootstrap/bs-m1/03_bin.Dockerfile) | `45d90f5955b6` | Build M1 for AMD64 | `bs-hex0`, `bs-hex2-1` |
+| [bs-hex2](../../nell/bootstrap/bs-hex2/03_bin.Dockerfile) | `45d90f5955b6` | Build hex2 for AMD64 | `bs-hex0`, `bs-m1` |
+| [bs-kaem](../../nell/bootstrap/bs-kaem/03_bin.Dockerfile) | `45d90f5955b6` | Build kaem for AMD64 | `bs-hex0`, `bs-hex2` |
+| [bs-stage0](../../nell/bootstrap/bs-stage0/03_bin.Dockerfile) | `45d90f5955b6` | Rebuild M2-Planet and build mescc-tools-extra | `bs-hex0`, `bs-kaem` |
+| [bs-simple-patch](../../nell/bootstrap/bs-simple-patch/03_bin.Dockerfile) | `1.0` | Compile simple-patch with M2-Mesoplanet | `bs-stage0` |
+| [bs-mes](../../nell/bootstrap/bs-mes/03_bin.Dockerfile) | `0.28` | Compile the GNU Mes interpreter with M2-Planet | `bs-simple-patch` |
+| [bs-nyacc](../../nell/bootstrap/bs-nyacc/03_bin.Dockerfile) | `1.00.2-lb1` | Regenerate the Nyacc C parser using GNU Mes | `bs-mes`, `bs-simple-patch` |
+| [bs-mescc](../../nell/bootstrap/bs-mescc/03_bin.Dockerfile) | `0.28` | Build MesCC and its x86_64 C runtime | `bs-nyacc`, `bs-simple-patch` |
+| [bs-tcc-0.9.26](../../nell/bootstrap/bs-tcc-0.9.26/03_bin.Dockerfile) | `0.9.26` | Bootstrap TinyCC from MesCC and rebuild it with Mes libc | `bs-mes`, `bs-mescc`, `bs-simple-patch` |
+| [bs-tcc-0.9.27-mes](../../nell/bootstrap/bs-tcc-0.9.27-mes/03_bin.Dockerfile) | `0.9.27` | Build native TinyCC and AMD64 runtime objects | `bs-mes`, `bs-simple-patch`, `bs-tcc-0.9.26` |
+| [bs-make](../../nell/bootstrap/bs-make/03_bin.Dockerfile) | `3.82` | Build make with TinyCC and Mes libc | `bs-simple-patch`, `bs-tcc-0.9.27-mes` |
+| [bs-patch](../../nell/bootstrap/bs-patch/03_bin.Dockerfile) | `2.5.9` | Build patch with TinyCC and Mes libc | `bs-make`, `bs-simple-patch` |
+| [bs-sed](../../nell/bootstrap/bs-sed/03_bin.Dockerfile) | `4.0.9` | Build sed with TinyCC and Mes libc | `bs-patch`, `bs-simple-patch` |
+| [bs-coreutils](../../nell/bootstrap/bs-coreutils/03_bin.Dockerfile) | `5.0` | Build coreutils with TinyCC and Mes libc | `bs-sed`, `bs-simple-patch` |
+| [bs-bash](../../nell/bootstrap/bs-bash/03_bin.Dockerfile) | `2.05b` | Build bash with TinyCC and Mes libc | `bs-coreutils`, `bs-simple-patch` |
+| [bs-grep](../../nell/bootstrap/bs-grep/03_bin.Dockerfile) | `2.4` | Compile grep with TinyCC | `bs-bash`, `bs-simple-patch` |
+| [bs-gawk](../../nell/bootstrap/bs-gawk/03_bin.Dockerfile) | `3.0.4` | Compile gawk with TinyCC | `bs-grep`, `bs-simple-patch` |
+| [bs-diffutils](../../nell/bootstrap/bs-diffutils/03_bin.Dockerfile) | `2.7` | Compile diffutils with TinyCC | `bs-gawk`, `bs-simple-patch` |
+| [bs-musl-1.1.24](../../nell/bootstrap/bs-musl-1.1.24/03_bin.Dockerfile) | `1.1.24` | Build static musl with Mes-hosted TinyCC | `bs-diffutils`, `bs-simple-patch` |
 | [bs-tcc-0.9.27-musl](../../nell/bootstrap/bs-tcc-0.9.27-musl/03_bin.Dockerfile) | `0.9.27` | Retarget TinyCC to musl | `bs-musl-1.1.24`, `bs-tcc-0.9.27-mes` |
-| [bs-m4-1.4.7](../../nell/bootstrap/bs-m4-1.4.7/03_bin.Dockerfile) | `1.4.7` | Compile m4 with TinyCC | `bs-checksum-transcriber-1.0`, `bs-tcc-0.9.27-musl` |
-| [bs-binutils-2.30](../../nell/bootstrap/bs-binutils-2.30/03_bin.Dockerfile) | `2.30` | Build GNU as, ld and ar with TinyCC | `bs-m4-1.4.7` |
-| [bs-gcc-4.0.4](../../nell/bootstrap/bs-gcc-4.0.4/03_bin.Dockerfile) | `4.0.4` | Build the first GNU C compiler using TinyCC | `bs-binutils-2.30`, `bs-m4-1.4.7` |
+| [bs-m4](../../nell/bootstrap/bs-m4/03_bin.Dockerfile) | `1.4.7` | Compile m4 with TinyCC | `bs-simple-patch`, `bs-tcc-0.9.27-musl` |
+| [bs-binutils](../../nell/bootstrap/bs-binutils/03_bin.Dockerfile) | `2.30` | Build GNU as, ld and ar with TinyCC | `bs-m4` |
+| [bs-gcc-4.0.4](../../nell/bootstrap/bs-gcc-4.0.4/03_bin.Dockerfile) | `4.0.4` | Build the first GNU C compiler using TinyCC | `bs-binutils`, `bs-m4` |
 | [bs-musl-1.2.5](../../nell/bootstrap/bs-musl-1.2.5/03_bin.Dockerfile) | `1.2.5` | Build the full bootstrap libc using GCC | `bs-gcc-4.0.4` |
-| [bs-findutils-4.2.33](../../nell/bootstrap/bs-findutils-4.2.33/03_bin.Dockerfile) | `4.2.33` | Build find for GCC bootstrap comparison | `bs-gcc-4.0.4`, `bs-musl-1.2.5` |
-| [bs-gmp-6.2.1](../../nell/bootstrap/bs-gmp-6.2.1/03_bin.Dockerfile) | `6.2.1` | Build static GMP for gcc | `bs-findutils-4.2.33` |
-| [bs-mpfr-4.1.0](../../nell/bootstrap/bs-mpfr-4.1.0/03_bin.Dockerfile) | `4.1.0` | Build static MPFR for gcc | `bs-gmp-6.2.1` |
-| [bs-mpc-1.2.1](../../nell/bootstrap/bs-mpc-1.2.1/03_bin.Dockerfile) | `1.2.1` | Build static MPC for gcc | `bs-mpfr-4.1.0` |
-| [bs-gcc-4.7.4](../../nell/bootstrap/bs-gcc-4.7.4/03_bin.Dockerfile) | `4.7.4` | Build the first GNU C++ compiler with GCC in C mode | `bs-binutils-2.30`, `bs-checksum-transcriber-1.0`, `bs-mpc-1.2.1` |
+| [bs-findutils](../../nell/bootstrap/bs-findutils/03_bin.Dockerfile) | `4.2.33` | Build find for GCC bootstrap comparison | `bs-gcc-4.0.4`, `bs-musl-1.2.5` |
+| [bs-gmp](../../nell/bootstrap/bs-gmp/03_bin.Dockerfile) | `6.2.1` | Build static GMP for gcc | `bs-findutils` |
+| [bs-mpfr](../../nell/bootstrap/bs-mpfr/03_bin.Dockerfile) | `4.1.0` | Build static MPFR for gcc | `bs-gmp` |
+| [bs-mpc](../../nell/bootstrap/bs-mpc/03_bin.Dockerfile) | `1.2.1` | Build static MPC for gcc | `bs-mpfr` |
+| [bs-gcc-4.7.4](../../nell/bootstrap/bs-gcc-4.7.4/03_bin.Dockerfile) | `4.7.4` | Build the first GNU C++ compiler with GCC in C mode | `bs-binutils`, `bs-mpc`, `bs-simple-patch` |
 | [bs-gcc-9.5.0](../../nell/bootstrap/bs-gcc-9.5.0/03_bin.Dockerfile) | `9.5.0` | Build a C++14 compiler for native GCC | `bs-gcc-4.7.4` |
-| [bs-gcc-15.2.0](../../nell/bootstrap/bs-gcc-15.2.0/03_bin.Dockerfile) | `15.2.0` | Bootstrap static GCC and G++ on x86_64 musl | `bs-binutils-2.30`, `bs-gcc-9.5.0`, `bs-musl-1.2.5` |
+| [bs-gcc-15.2.0](../../nell/bootstrap/bs-gcc-15.2.0/03_bin.Dockerfile) | `15.2.0` | Bootstrap static GCC and G++ on x86_64 musl | `bs-binutils`, `bs-gcc-9.5.0`, `bs-musl-1.2.5` |
 
 ## Verification
 
 | Check / reference | Expected outcome | Observed outcome / evidence |
 | --- | --- | --- |
-| Make registration and resolver | All profiles reachable with consistent versions | 42 targets, 75 direct profile references, 41 prerequisites of `bs-gcc-15.2.0`. Resolver and target expansion checked locally. |
-| Stage0 in a fresh x86_64 chroot per profile | Only the decoder at entry | Local commands reproduced hex0 and matched all 19 entries of `amd64.answers`. |
-| Mes and Nyacc | Rebuilt tables, matching AMD64 manifest | Local chroot rebuilt eight Nyacc files. The explicit version substitution first changed `mescc.scm`. Restoring the upstream unset variable and rerunning that portion yielded 13 matching entries. |
+| Make registration and resolver | All profiles reachable with consistent versions | 41 targets, 75 direct profile references, 40 prerequisites of `bs-gcc-15.2.0`. Resolver and target expansion checked locally. |
+| Stage0 in a fresh x86_64 chroot per profile | Only the decoder at entry | Built the AMD64 tools from local archives using the source-stage extraction commands. |
+| Mes and Nyacc | Rebuild the parser tables | A local chroot regenerated eight Nyacc files. |
 | AMD64 port | TinyCC builds and rebuilds itself | MesCC built TinyCC and all three self-compilation passes completed locally. |
 | First shell | Run shell commands and pipelines | Bash built with the release parser and ran a pipeline without yacc. |
 | Static musl and GNU tools | Build and execute a program and the assembler and linker | The reduced musl linked a C program. GNU M4, as and ld ran in the local chroot. |

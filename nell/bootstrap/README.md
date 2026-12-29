@@ -8,7 +8,7 @@ Use `make resolve-deps package=bs-gcc-15.2.0` at the repository root.
 The resolver prints the prerequisites in build order. Build each missing
 target with the indicated version, then run `make bs-gcc-15.2.0`.
 The final image is `bin/bootstrap/bs-gcc-15.2.0` in the configured registry.
-Use `make bs-hex0-45d90f5955b6` for the first profile alone.
+Use `make bs-hex0` for the first profile alone.
 
 The existing `make bootstrap` target belongs to the Debian bootstrap.
 Changing a recipe or parent under an existing tag also requires refreshing

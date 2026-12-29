@@ -2,7 +2,7 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=bs-gcc-15.2.0
 ARG VERSION=15.2.0
 
-FROM ${REGISTRY}/bin/bootstrap/bs-binutils-2.30:2.30 AS binutils-image
+FROM ${REGISTRY}/bin/bootstrap/bs-binutils:2.30 AS binutils-image
 FROM ${REGISTRY}/bin/bootstrap/bs-musl-1.2.5:1.2.5 AS musl-1-2-5-image
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 ENV PATH=/usr/bin:/bin
