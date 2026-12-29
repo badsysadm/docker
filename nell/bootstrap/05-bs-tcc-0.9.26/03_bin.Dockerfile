@@ -26,10 +26,13 @@ RUN ["/tools/make", "-j1", "-f", "/src/runtime.mk", "CC=tcc-mes", "initial"]
 
 WORKDIR /src/tcc
 COPY build/tcc.mk /src/tcc.mk
-RUN ["/tools/make", "-j1", "-f", "/src/tcc.mk"]
+RUN ["/tools/make", "-j1", "-f", "/src/tcc.mk", "initial"]
 
 WORKDIR /src/mes
 RUN ["/tools/make", "-j1", "-f", "/src/runtime.mk", "CC=tcc", "runtime"]
+
+WORKDIR /src/tcc
+RUN ["/tools/make", "-j1", "-f", "/src/tcc.mk", "relink"]
 
 FROM scratch AS bundle
 ARG NAME
