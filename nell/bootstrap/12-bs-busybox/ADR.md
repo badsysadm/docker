@@ -25,6 +25,10 @@ make для вычисления objdir в GCC. Включить find для Lib
 в libstdc++.a остаются только объекты совместимости, хотя установка
 завершается успешно.
 
+Перед установкой ссылок удалить инструменты Stage0, GNU Mes, MesCC,
+simple-patch, ранние варианты TinyCC и файлы Mes libc. Для обеих ветвей
+после BusyBox достаточно TinyCC с musl, GNU make, GNU patch и самого BusyBox.
+
 ## Последствия
 
 Один профиль заменяет GNU sed, Coreutils, Bash, GNU grep, Gawk и Diffutils.

@@ -9,7 +9,8 @@ WORKDIR /tmp
 WORKDIR /src/pkg
 COPY debian/patches /src/patches/
 RUN patch -s -F0 -Np1 -i /src/patches/_build.patch
-ENV CC=tcc CFLAGS="-O2 -fPIC" LDFLAGS="-static" MAKEINFO=true
+ENV CC=tcc LD=tcc AR="tcc -ar" RANLIB=true
+ENV CFLAGS="-O2 -fPIC" LDFLAGS="-static" MAKEINFO=true
 RUN ./configure --build=x86_64-linux-musl --prefix=/usr --disable-shared --enable-static --disable-assembly
 RUN make -j1 MAKEINFO=true
 RUN make -j1 MAKEINFO=true install

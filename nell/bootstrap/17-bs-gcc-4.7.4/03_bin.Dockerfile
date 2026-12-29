@@ -13,6 +13,7 @@ RUN touch gcc/configure
 RUN ar rc /usr/lib/libm.a
 RUN cd /tmp && ar x /usr/lib/tcc/libtcc1.a va_list.o && ar rcs /usr/lib/libc.a va_list.o
 ENV CC=tcc CC_FOR_BUILD=tcc CFLAGS=-DHAVE_ALLOCA_H CFLAGS_FOR_BUILD=-DHAVE_ALLOCA_H
+ENV CFLAGS_FOR_TARGET="-O2 -g0"
 ENV LDFLAGS="-static" MAKEINFO=true
 WORKDIR /src/build
 RUN gcc_cv_libc_provides_ssp=yes gcc_cv_target_dl_iterate_phdr=yes ../pkg/configure --prefix=/usr --build=x86_64-linux-musl --disable-shared --with-specs='-static' --disable-build-with-cxx --disable-threads \
@@ -20,9 +21,9 @@ RUN gcc_cv_libc_provides_ssp=yes gcc_cv_target_dl_iterate_phdr=yes ../pkg/config
     --disable-nls --disable-werror --disable-libsanitizer --disable-libquadmath \
     --disable-libgomp --disable-libssp --disable-libatomic --disable-libitm \
     --disable-libvtv --disable-lto --without-isl
-RUN make -j1 MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp' \
+RUN make -j1 MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
     MAKEINFO=true all-gcc all-target-libgcc all-target-libstdc++-v3
-RUN make -j1 MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp' \
+RUN make -j1 MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
     MAKEINFO=true install-gcc install-target-libgcc install-target-libstdc++-v3
 RUN rm -rf /usr/share/info /usr/share/man /usr/share/doc
 

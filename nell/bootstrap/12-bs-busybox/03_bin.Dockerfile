@@ -47,7 +47,11 @@ RUN ["/usr/bin/tcc", "-static", "-Iinclude", "-Ilibbb", "-D_GNU_SOURCE", "-inclu
     "libbb/xfunc_die.c", "libbb/xfuncs.c", "libbb/xfuncs_printf.c", "libbb/xgetcwd.c", "libbb/xreadlink.c", \
     "libbb/xrealloc_vector.c", "libbb/xregcomp.c", "shell/ash.c", "shell/ash_ptr_hack.c", "shell/math.c", \
     "shell/shell_common.c", "coreutils/libcoreutils/cp_mv_stat.c", "-o", "/usr/bin/busybox"]
-RUN ["/usr/bin/busybox", "rm", "/usr/bin/mkdir", "/usr/bin/cp", "/usr/bin/chmod", "/usr/bin/rm"]
+RUN ["/usr/bin/busybox", "rm", "-r", "/usr/bin/mkdir", "/usr/bin/cp", "/usr/bin/chmod", "/usr/bin/rm", \
+    "/usr/bin/M1", "/usr/bin/M2-Mesoplanet", "/usr/bin/M2-Planet", "/usr/bin/blood-elf", \
+    "/usr/bin/catm", "/usr/bin/hex2", "/usr/bin/mes-m2", "/usr/bin/mescc.scm", \
+    "/usr/bin/simple-patch", "/usr/bin/tcc-0.9.26", "/usr/bin/tcc-mes", \
+    "/usr/include/mes", "/usr/lib/mes", "/usr/lib/linux/x86_64-mes", "/usr/lib/x86_64-mes"]
 RUN ["/usr/bin/busybox", "--install", "-s", "/usr/bin"]
 WORKDIR /bin
 RUN ["/usr/bin/busybox", "ln", "-s", "/usr/bin/busybox", "/bin/sh"]

@@ -7,7 +7,8 @@ ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
-ENV CC=tcc CFLAGS="-O2 -fPIC" LDFLAGS="-static" MAKEINFO=true
+ENV CC=tcc LD=tcc AR="tcc -ar" RANLIB=true
+ENV CFLAGS="-O2 -fPIC" LDFLAGS="-static" MAKEINFO=true
 RUN ./configure --build=x86_64-linux-musl --prefix=/usr --disable-shared --enable-static --with-gmp=/usr --with-mpfr=/usr
 RUN make -j1 MAKEINFO=true
 RUN make -j1 MAKEINFO=true install

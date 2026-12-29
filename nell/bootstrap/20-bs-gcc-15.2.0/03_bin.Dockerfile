@@ -9,16 +9,19 @@ ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 ENV CC=gcc CXX=g++ LDFLAGS=-static MAKEINFO=true
+ENV GMP_LIBS="-lmpc -lmpfr -lgmp /usr/lib/tcc/libtcc1.a"
 WORKDIR /src/build
-RUN ../pkg/configure --prefix=/usr --libdir=/usr/lib --build=x86_64-linux-musl \
+RUN LIBS="${GMP_LIBS}" ../pkg/configure --prefix=/usr --libdir=/usr/lib --build=x86_64-linux-musl \
     --enable-threads=posix --disable-shared --disable-bootstrap \
     --with-specs='-static' \
     --enable-languages=c,c++ --disable-libstdcxx-pch --disable-multilib --disable-nls --disable-werror \
     --disable-libsanitizer --disable-libquadmath --disable-libgomp \
     --disable-libssp --disable-libatomic --disable-libitm --disable-lto --without-isl
-RUN make -j1 MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp' \
+RUN make -j1 HOST_GMPLIBS="${GMP_LIBS}" \
+    MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp' \
     all
-RUN make -j1 MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp' \
+RUN make -j1 HOST_GMPLIBS="${GMP_LIBS}" \
+    MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp' \
     install DESTDIR=/src/target
 RUN ln -s gcc /src/target/usr/bin/cc
 RUN rm -rf /src/target/usr/share/doc /src/target/usr/share/man /src/target/usr/share/info
