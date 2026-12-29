@@ -51,5 +51,5 @@ packages. Reusing a cached environment also reuses all of its inputs.
 
 - [Build contract](../../nell/README.md)
 - [Bootstrap plan](../plans/bootstrap.md)
-- [First executable](../../nell/bootstrap/bs-hex0/03_bin.Dockerfile)
-- [Native compiler](../../nell/bootstrap/bs-toolchain/03_bin.Dockerfile)
+- [First executable](../../nell/bootstrap/bs-hex0-45d90f5955b6/03_bin.Dockerfile)
+- [Native compiler](../../nell/bootstrap/bs-gcc-15.2.0/03_bin.Dockerfile)
