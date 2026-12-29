@@ -1,0 +1,31 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=bs-native-mpfr
+ARG VERSION=4.1.0
+
+FROM ${REGISTRY}/src/bootstrap/${NAME}:${VERSION} AS src_image
+FROM ${REGISTRY}/bin/bootstrap/bs-gcc-host:9.5.0 AS gcc-host-image
+FROM ${REGISTRY}/bin/bootstrap/bs-m4:1.4.19 AS m4-image
+FROM ${REGISTRY}/bin/bootstrap/bs-grep:3.11 AS grep-image
+FROM ${REGISTRY}/bin/bootstrap/bs-sed:4.8 AS sed-image
+FROM ${REGISTRY}/bin/bootstrap/bs-gawk:5.3.0 AS gawk-image
+FROM ${REGISTRY}/bin/bootstrap/bs-coreutils:9.4 AS coreutils-image
+FROM ${REGISTRY}/bin/bootstrap/bs-bison:3.8.2 AS bison-image
+FROM ${REGISTRY}/bin/bootstrap/bs-binutils-cross:2.41 AS binutils-cross-image
+FROM ${REGISTRY}/bin/bootstrap/bs-linux-headers:6.9.1 AS linux-headers-image
+FROM ${REGISTRY}/bin/bootstrap/bs-glibc:2.43 AS glibc-image
+FROM ${REGISTRY}/bin/bootstrap/bs-gcc-runtime:15.2.0 AS gcc-runtime-image
+FROM ${REGISTRY}/bin/bootstrap/bs-native-gmp:6.2.1 AS native-gmp-image
+FROM scratch AS build
+COPY --from=gcc-host-image /target/ /
+COPY --from=m4-image /target/ /
+COPY --from=grep-image /target/ /
+COPY --from=sed-image /target/ /
+COPY --from=gawk-image /target/ /
+COPY --from=coreutils-image /target/ /
+COPY --from=bison-image /target/ /
+COPY --from=binutils-cross-image /target/ /
+COPY --from=linux-headers-image /target/ /
+COPY --from=glibc-image /target/ /
+COPY --from=gcc-runtime-image /target/ /
+COPY --from=native-gmp-image /target/ /
+COPY --from=src_image /src/ /src/

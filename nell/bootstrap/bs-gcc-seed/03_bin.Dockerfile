@@ -1,0 +1,33 @@
+ARG REGISTRY=oci.badsysadm.local:80
+ARG NAME=bs-gcc-seed
+ARG VERSION=4.0.4
+
+FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
+ENV PATH=/cross/bin:/usr/bin:/bin
+ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
+WORKDIR /tmp
+WORKDIR /src/pkg
+RUN mkdir build && cd build && ln -s . build-x86_64-linux-gnu
+RUN set -e; for part in libiberty libcpp gcc; do \
+    mkdir "build/$part" && (cd "build/$part" && CC=tcc CFLAGS=-DHAVE_ALLOCA_H \
+        "../../$part/configure" --prefix=/usr --libdir=/usr/lib \
+        --build=x86_64-linux-gnu --host=x86_64-linux-gnu --target=x86_64-linux-gnu \
+        --disable-shared --disable-multilib --disable-nls --program-transform-name=); done
+RUN mkdir -p build/gcc/include && ln -s ../../../gcc/gsyslimits.h build/gcc/include/syslimits.h
+RUN set -e; for part in libiberty libcpp gcc; do \
+    make -j1 -C "build/$part" LIBGCC2_INCLUDES=-I/usr/include STMP_FIXINC= MAKEINFO=true; done
+RUN make -j1 -C build/gcc install STMP_FIXINC= MAKEINFO=true
+RUN cp gcc/gsyslimits.h /usr/lib/gcc/x86_64-linux-gnu/4.0.4/include/syslimits.h && \
+    ln -sf gcc /usr/bin/cc && rm -rf /usr/share/info /usr/share/man
+
+FROM scratch AS bundle
+ARG NAME
+ARG VERSION
+ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
+LABEL org.opencontainers.image.title="${NAME}"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.authors="${AUTHORS}"
+LABEL org.opencontainers.image.description="Build the first GNU C compiler using TinyCC"
+
+COPY --from=build /usr/ /target/usr/
+COPY --from=build /bin/sh /target/bin/sh
