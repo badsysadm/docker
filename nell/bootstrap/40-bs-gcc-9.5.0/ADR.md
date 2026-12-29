@@ -1,25 +1,29 @@
-# 40-bs-gcc-9.5.0 — Build a C++14 compiler for native GCC
+# 40-bs-gcc-9.5.0 — Переход к C++14 для сборки GCC 15
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Первый G++ из GCC 4.7.4 не поддерживает требуемый для GCC 15 уровень C++14.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать GCC 9.5.0 с помощью первого G++ как промежуточный компилятор с поддержкой
+C++14.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+G++ 9.5.0 компилирует первый проход самосборки GCC 15.2.0. В итоговый образ он не
+входит.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Прямой переход от G++ 4.7.4 к GCC 15 оставил бы исходники без необходимой
+поддержки C++14.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

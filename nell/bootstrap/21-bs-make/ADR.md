@@ -1,25 +1,28 @@
-# 21-bs-make — Build make with TinyCC and Mes libc
+# 21-bs-make — Первый GNU make
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Сборка GNU patch и следующих утилит описана в Makefile. kaem не разбирает
+зависимости между целями.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать первый make с помощью TinyCC и сценария kaem до появления /bin/sh.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+GNU patch собирается по Makefile. Позже make запускает правила, созданные
+configure.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Развёртывание всех правил вручную в kaem дублировало бы логику сборки проектов.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

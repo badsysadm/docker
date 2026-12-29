@@ -1,25 +1,29 @@
-# 34-bs-musl-1.2.5 — Build the full bootstrap libc using GCC
+# 34-bs-musl-1.2.5 — Полная статическая musl для конечного компилятора
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Первая musl содержит упрощения для TinyCC и неполную математическую библиотеку.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+После появления GCC собрать полную статическую musl с её заголовками и стартовыми
+объектами.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+Следующие инструменты и библиотеки получают полноценную среду C. Именно эта
+установка musl входит в конечный образ.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Сохранение начальной musl оставило бы потребителей без комплексных функций и
+управления аппаратными режимами вычислений.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

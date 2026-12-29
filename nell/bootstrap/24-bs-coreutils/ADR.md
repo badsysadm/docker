@@ -1,25 +1,29 @@
-# 24-bs-coreutils — Build coreutils with TinyCC and Mes libc
+# 24-bs-coreutils — Внешние команды для make и configure
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Часть правил make запускает программы напрямую. Встроенные команды оболочки в этих
+вызовах недоступны.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать 24 программы из Coreutils. Для env использовать реализацию putenv из
+Coreutils взамен заглушки Mes.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+При сборке musl вызывается true, при установке GMP нужен echo, а libcpp через env
+передаёт переменные в depcomp. Остальные потребители перечислены в плане.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+При исключении true прерывалась сборка musl, без echo прерывалась установка GMP.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

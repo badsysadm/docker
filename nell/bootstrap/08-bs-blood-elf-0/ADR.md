@@ -1,25 +1,29 @@
-# 08-bs-blood-elf-0 — Build blood-elf-0 for AMD64
+# 08-bs-blood-elf-0 — Таблицы символов ELF
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Сборка M1-0 и следующих инструментов использует заголовок ELF с отладочными
+данными.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать blood-elf-0 с помощью M2 и генерировать по меткам M1 завершающую часть ELF
+с таблицей символов.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+При сборке M1-0 этот фрагмент объединяется с кодом перед обработкой M0.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Простой заголовок ELF без таблицы символов потребовал бы изменить принятую
+последовательность Stage0.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

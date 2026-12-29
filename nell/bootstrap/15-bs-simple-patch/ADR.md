@@ -1,25 +1,29 @@
-# 15-bs-simple-patch — Compile simple-patch with M2-Mesoplanet
+# 15-bs-simple-patch — Применение поправок до появления GNU patch
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Для сборки TinyCC через MesCC нужно изменить tcctools.c. GNU patch появится только
+после TinyCC и make.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать simple-patch имеющимся M2-Mesoplanet. Из исходного образа этого профиля
+также брать сценарии и поправки live-bootstrap.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+Профиль TinyCC 0.9.26 применяет поправки к tcctools.c до первой компиляции.
+Следующие сборки смогут перейти на GNU patch.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Применение GNU patch на этом шаге создало бы циклическую зависимость.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

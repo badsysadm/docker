@@ -1,25 +1,29 @@
-# 26-bs-grep — Compile grep with TinyCC
+# 26-bs-grep — Поиск строк в проверках configure
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Сценарии настройки musl и Binutils проверяют вывод инструментов по шаблонам и коду
+завершения grep.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Добавить GNU grep в среду, из которой запускается configure.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+Проверки могут различать совпадение, отсутствие совпадения и ошибку запуска
+команды.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Замена grep на sed потребовала бы менять проверки и воспроизводить коды завершения
+grep.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

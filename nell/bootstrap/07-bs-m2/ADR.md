@@ -1,25 +1,28 @@
-# 07-bs-m2 — Build M2 for AMD64
+# 07-bs-m2 — Компилятор M2 для инструментов Stage0
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Первый cc_amd64 используется с единым исходником. Остальные инструменты Stage0
+состоят из нескольких модулей C и M2libc.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать начальный M2-Planet и использовать его для перевода этих модулей в M1.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+M2 компилирует blood-elf-0, обе реализации M1, следующие варианты hex2 и kaem.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Сборка каждого инструмента через cc_amd64 потребовала бы адаптации исходников под
+его подмножество C.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

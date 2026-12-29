@@ -1,25 +1,29 @@
-# 13-bs-kaem — Build kaem for AMD64
+# 13-bs-kaem — Интерпретатор ранних сценариев
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+До появления оболочки нужно выполнить сценарий сборки остальных инструментов
+Stage0.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать kaem средствами M2, M1 и hex2. Он выполняет последовательности команд из
+файлов .kaem.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+kaem запускает сборку Stage0, GNU Mes и ранних утилит. Для сценариев configure
+позже понадобится /bin/sh.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Готовая оболочка добавила бы ещё один исполняемый файл извне.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

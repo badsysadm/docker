@@ -1,28 +1,31 @@
-# 30-bs-tcc-0.9.27-musl — Retarget TinyCC to musl
+# 30-bs-tcc-0.9.27-musl — Пересборка самого TinyCC с musl
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-The first TinyCC targets musl while still using the Mes implementation
-of strtod. That runtime misreads decimal constants in GCC.
+После смены целевой библиотеки TinyCC уже создаёт программы для musl, но сам ещё
+читает десятичные константы через strtod из Mes. Это искажает константы в
+исходниках GCC.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-Recompile TinyCC with its own musl target before building GNU tools.
+До сборки инструментов GNU пересобрать TinyCC им самим с musl в том же профиле и
+дереве исходников.
 
-## Consequences
+## Последствия
 
-The compiler and its outputs now use the same C runtime. This pass
-shares the source tree and image with the retargeting step.
+Компилятор и собираемые программы работают с одной библиотекой C. При компиляции
+GCC числа разбирает strtod из musl.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-Shipping the first compiler would leave the GCC real-number conversion
-code dependent on the temporary runtime.
+Один проход оставил бы преобразование констант в самом компиляторе зависимым от
+Mes.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

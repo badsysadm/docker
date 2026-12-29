@@ -1,25 +1,30 @@
-# 18-bs-mescc — Build MesCC and its x86_64 C runtime
+# 18-bs-mescc — Компилятор MesCC и среда выполнения для AMD64
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Для первой сборки TinyCC нужен компилятор C, способный разобрать его исходники и
+собрать код для AMD64.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Объединить MesCC с таблицами Nyacc и собрать стартовые объекты и библиотеки Mes
+для x86_64.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+MesCC компилирует TinyCC 0.9.26, а библиотека C из Mes позволяет запустить
+результат до появления musl.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Прямой переход от M2 к TinyCC потребовал бы адаптировать TinyCC к подмножеству C,
+которое понимает M2.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

@@ -1,29 +1,29 @@
-# 33-bs-gcc-4.0.4 — Build the first GNU C compiler using TinyCC
+# 33-bs-gcc-4.0.4 — Первый GCC на C
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-The initial compiler can compile C but has no C++ front end. The
-full C library needs GNU compiler features.
+TinyCC ещё не компилирует C++, а для полной сборки musl нужны возможности
+компилятора GNU.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-Build only the C compiler and its static runtime from release sources.
-Use the bundled parser and the unmodified target system headers.
+Собрать только компилятор C и его статическую библиотеку поддержки. Использовать
+синтаксический анализатор выпуска и оставить системные заголовки без изменений.
 
-## Consequences
+## Последствия
 
-This compiler is temporary. It supplies the C implementation for the
-full musl build and the later C++ bootstrap.
+GCC 4.0.4 собирает полную musl и даёт компилятор C для получения первого G++. Этот
+GCC остаётся промежуточным.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-Starting with a current GCC release would require an existing C++
-compiler.
+Для начала с современного GCC уже потребовался бы компилятор C++.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

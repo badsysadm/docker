@@ -1,25 +1,27 @@
-# 09-bs-m1-0 — Build M1-0 for AMD64
+# 09-bs-m1-0 — Промежуточный макроассемблер M1-0
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Первый M1 приходится собирать с помощью M0 и начального hex2-0.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать M1-0 с минимальной средой выполнения и использовать его для обработки
+нескольких файлов M1 за один вызов.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+M1-0 обрабатывает определения AMD64, код и данные ELF для hex2-1 и следующего M1.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Сразу собрать окончательный M1 по его штатной схеме нельзя, для неё нужен hex2-1.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

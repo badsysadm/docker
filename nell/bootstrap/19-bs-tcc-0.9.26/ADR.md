@@ -1,25 +1,29 @@
-# 19-bs-tcc-0.9.26 — Bootstrap TinyCC from MesCC and rebuild it with Mes libc
+# 19-bs-tcc-0.9.26 — Первый самокомпилируемый TinyCC
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Для перехода от MesCC к следующему TinyCC нужна версия, для которой есть схема
+начальной сборки через MesCC.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать TinyCC 0.9.26 через MesCC, затем пересобрать его собственным компилятором
+с библиотекой C из Mes.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+Полученный компилятор собирает TinyCC 0.9.27 до появления GNU make и musl.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Для прямой сборки 0.9.27 через MesCC пришлось бы отдельно переносить начальную
+сборку на эту версию.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

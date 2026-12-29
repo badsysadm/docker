@@ -1,25 +1,28 @@
-# 22-bs-patch — Build patch with TinyCC and Mes libc
+# 22-bs-patch — Поддержка патчей в формате unified diff
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Для Coreutils и Bash требуется применять наборы изменений к дереву исходников с
+удалением префикса пути.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать GNU patch первым make, пока доступен только интерпретатор kaem.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+Coreutils, Bash, musl и GCC получают изменения в формате, в котором их поставляют
+сценарии сборки.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Для simple-patch пришлось бы преобразовать эти патчи в его формат.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

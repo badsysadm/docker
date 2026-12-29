@@ -1,25 +1,27 @@
-# 12-bs-hex2 — Build hex2 for AMD64
+# 12-bs-hex2 — Компоновщик для программ Stage0
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+После сборки M1 доступна полная реализация компоновщика на C с M2libc.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать hex2 с помощью M1 и hex2-1 и установить рядом с M1.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+hex2 компонует kaem и затем используется инструментами Stage0 для получения
+исполняемых файлов.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Использование системного ld ввело бы готовую зависимость до сборки Binutils.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

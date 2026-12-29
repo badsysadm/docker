@@ -1,25 +1,27 @@
-# 16-bs-mes — Compile the GNU Mes interpreter with M2-Planet
+# 16-bs-mes — Интерпретатор Scheme для MesCC
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Генератор таблиц Nyacc и компилятор MesCC написаны на Scheme.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать интерпретатор GNU Mes с помощью M2-Planet и сохранить его модули Scheme.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+Nyacc запускает генератор таблиц на Mes. Тот же интерпретатор исполняет MesCC при
+сборке TinyCC.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Внешний интерпретатор Scheme расширил бы набор доверенных программ.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

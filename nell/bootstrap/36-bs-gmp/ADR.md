@@ -1,25 +1,28 @@
-# 36-bs-gmp — Build static GMP for gcc
+# 36-bs-gmp — Целочисленная арифметика для GCC и MPFR
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+GCC и MPFR выполняют вычисления с целыми числами произвольной точности.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать статическую GMP после перехода на полную musl и использовать одну
+установку в последующих профилях.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+MPFR получает целочисленные операции GMP. MPC и следующие версии GCC используют ту
+же библиотеку.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Отдельная сборка GMP внутри каждого выпуска GCC дублировала бы работу.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

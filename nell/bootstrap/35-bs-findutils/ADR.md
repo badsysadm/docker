@@ -1,25 +1,30 @@
-# 35-bs-findutils — Build find for GCC bootstrap comparison
+# 35-bs-findutils — Поиск объектных файлов при самосборке GCC
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Правила сравнения проходов GCC вызывают find для обхода дерева объектов третьего
+прохода.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать только find и две необходимые ему библиотеки из Findutils с поправкой для
+__freadahead в musl.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+При самосборке GCC команда find перечисляет файлы для последующего сравнения.
+Остальные программы Findutils для этого не требуются.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Фиксированный список файлов пришлось бы синхронизировать с составом каждой сборки
+компилятора.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

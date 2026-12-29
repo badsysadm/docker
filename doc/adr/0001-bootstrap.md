@@ -1,54 +1,55 @@
-# ADR-0001: Bootstrap the NELL userspace toolchain from scratch
+# ADR-0001. Начальная сборка инструментов NELL из scratch
 
-**Status:** Accepted
-**Date:** 2026-12-29
+**Статус** — принято.
 
-## Context
+**Дата** — 29 декабря 2026 года.
 
-The first compiler cannot depend on an installed distribution compiler,
-C runtime, package manager or command interpreter. Importing any of these
-through the ordinary dependency image would move a substantial executable
-dependency outside the source chain. Linux x86_64 and the existing OCI
-builder are available.
+## Контекст
 
-## Decision
+Если взять компилятор, библиотеку C, пакетный менеджер или оболочку
+из обычного образа зависимостей, доверять придётся и этим готовым программам.
+Для первого компилятора требуется ограничить объём исполняемого кода на входе.
+Доступны Linux x86_64 и штатный сборщик OCI.
 
-Restrict the scratch exception to [bootstrap](../../nell/bootstrap).
-Source acquisition stays outside the execution root. Start with one
-auditable AMD64 hex decoder. Derive the first shell from the same seed.
-Use GNU Mes and regenerate Nyacc tables before compiling TinyCC.
+## Решение
 
-Use the output of each predecessor as build input. The initial images
-carry intermediate compiler state, including Scheme modules and runtime
-sources, because the next compiler reads those files at fixed paths.
-A bootstrap image can carry a complete temporary tool environment.
-It has no Debian control file or dependency installation step.
+Ограничить исключение для `scratch` разделом [bootstrap](../../nell/bootstrap).
+Получать исходники за пределами среды исполнения. Начать с одного декодера
+шестнадцатеричного текста для AMD64, код которого можно проверить вручную.
+Из него последовательно собрать первый интерпретатор команд, GNU Mes
+и необходимые для MesCC таблицы Nyacc. Затем собрать TinyCC.
 
-Permit freestanding code, static temporary libc and archive-only or
-non-PIC objects where the initial compiler cannot yet build shared
-libraries. Use musl as the sole target C library for the native GNU
-toolchain. The first TinyCC still runs on the C library bundled with
-Mes. Once GCC can compile musl, replace the reduced seed library with
-the full static build. Export only GNU binutils, musl and the final
-GCC installation. Distribution libc builds belong to downstream profiles.
+Передавать следующему профилю результаты предыдущих этапов. Временные
+образы могут содержать всю рабочую среду, включая модули Scheme и исходники
+библиотек времени выполнения. Следующий компилятор читает их по фиксированным
+путям. В этих профилях нет файлов Debian control и установки зависимостей
+через пакетный менеджер.
 
-## Consequences
+Пока компилятор не умеет собирать разделяемые библиотеки, разрешить код
+без стандартной среды выполнения, временную статическую libc, поставку
+только статических архивов и объекты без PIC. Первому TinyCC нужна
+библиотека C из GNU Mes. Для целевого набора GNU использовать только musl.
+После получения GCC заменить сокращённую musl полной статической сборкой.
 
-The bootstrap does not require an existing ELF compiler inside the build
-root. Trust still extends to the decoder, source material, release scripts,
-source preparation and execution infrastructure. Intermediate images are unsuitable as distribution
-packages. Reusing a cached environment also reuses all of its inputs.
+Передавать последующим проектам только GNU Binutils, musl и конечную
+установку GCC. Библиотеку C дистрибутива собирать в отдельных профилях.
 
-## Alternatives considered
+## Последствия
 
-- A Debian compiler or a prebuilt shell would shorten the chain and enlarge
-  the initial executable inputs.
-- The alternative stack-machine compiler route would introduce an extra
-  intermediate program in place of the agreed GNU Mes path.
+В начале сборки внутри корневой файловой системы не требуется готовый
+компилятор ELF. Доверие распространяется на декодер, исходные материалы,
+сценарии выпусков, обработку исходников и инфраструктуру исполнения.
+Промежуточные образы непригодны для поставки в качестве пакетов дистрибутива.
+При повторном использовании образа из кеша сохраняются и все его зависимости.
 
-## References
+## Рассмотренные альтернативы
 
-- [Build contract](../../nell/README.md)
-- [Bootstrap plan](../plans/bootstrap.md)
-- [First executable](../../nell/bootstrap/01-bs-hex0/03_bin.Dockerfile)
-- [Native compiler](../../nell/bootstrap/41-bs-gcc-15.2.0/03_bin.Dockerfile)
+- Компилятор Debian или готовая оболочка сократили бы цепочку, но увеличили бы объём доверенного исполняемого кода.
+- Вариант с компилятором для стековой машины потребовал бы дополнительной промежуточной программы вместо согласованного пути через GNU Mes.
+
+## Ссылки
+
+- [Правила сборки NELL](../../nell/README.md)
+- [План начальной сборки](../plans/bootstrap.md)
+- [Первый исполняемый файл](../../nell/bootstrap/01-bs-hex0/03_bin.Dockerfile)
+- [Итоговый компилятор](../../nell/bootstrap/41-bs-gcc-15.2.0/03_bin.Dockerfile)

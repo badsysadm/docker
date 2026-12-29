@@ -1,29 +1,29 @@
-# 39-bs-gcc-4.7.4 — Build the first GNU C++ compiler with GCC in C mode
+# 39-bs-gcc-4.7.4 — Первый G++ с помощью компилятора C
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-The seed GCC has a C front end only. Current GCC sources require a
-C++ compiler.
+Начальный GCC поддерживает только C. Для дальнейшего перехода к современному GCC
+необходим C++.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-Use the last GCC release series that accepts a C compiler for the
-first C++ front end. Reuse the config.sub supplied by binutils to
-recognize the musl target.
+Использовать последнюю серию GCC, позволяющую получить первый G++ при сборке
+компилятором C. Для распознавания целевой системы musl взять config.sub из
+Binutils.
 
-## Consequences
+## Последствия
 
-The initial C++ runtime is static and single-threaded. It is used to
-build the next compiler.
+Статическая однопоточная среда C++ служит для сборки GCC 9.5.0.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-A prebuilt C++ compiler would add a second executable input.
+Готовый G++ стал бы дополнительным внешним исполняемым файлом.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

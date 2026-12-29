@@ -1,29 +1,30 @@
-# 25-bs-bash — Build bash with TinyCC and Mes libc
+# 25-bs-bash — Оболочка для configure и Makefile
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-The configure scripts and Makefile recipes need a POSIX shell. The
-initial command interpreter cannot execute them.
+kaem выполняет ранние сценарии, но не поддерживает синтаксис /bin/sh, который
+используют configure и правила make.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-Build a single temporary shell with TinyCC using the release parser
-and install it as /bin/sh.
+Собрать Bash с помощью TinyCC и готового синтаксического анализатора из выпуска
+Bash. Установить его как /bin/sh.
 
-## Consequences
+## Последствия
 
-No parser generator is required. The shell remains in the build
-environment and is excluded from the final toolchain.
+Сценарии musl, Binutils и GCC получают оболочку без отдельной сборки yacc. В
+конечном образе оболочки нет.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-The standard dash build runs shell scripts to generate sources before
-the first shell would be available.
+Штатная сборка dash запускает сценарии оболочки для генерации исходников ещё до
+появления первой оболочки.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

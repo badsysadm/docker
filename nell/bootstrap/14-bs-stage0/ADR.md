@@ -1,25 +1,30 @@
-# 14-bs-stage0 — Rebuild M2-Planet and build mescc-tools-extra
+# 14-bs-stage0 — Инструменты для сборки GNU Mes
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Первый M2 получен с ограниченной средой выполнения. Для сборки следующих программ
+нужны M2libc и инструменты mescc-tools-extra.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Пересобрать M2-Planet по сценарию Stage0 и передать вместе с ним M2-Mesoplanet,
+вспомогательные программы и M2libc.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+M2-Mesoplanet компилирует simple-patch, а M2-Planet нужен для интерпретатора GNU
+Mes.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Передача одного M2 оставила бы следующие профили без библиотечных исходников и
+команд сборки.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

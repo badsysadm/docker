@@ -1,32 +1,33 @@
-# 29-bs-musl-1.1.24 — Build static musl with Mes-hosted TinyCC
+# 29-bs-musl-1.1.24 — Промежуточная библиотека musl для TinyCC
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-The first compiler cannot compile complex arithmetic or assemble every
-optimized AMD64 routine in the release.
+TinyCC ещё не может собрать комплексную арифметику и все оптимизированные
+процедуры AMD64 из musl.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-Use a static seed library with the generic C implementations of math,
-floating-point environment and memset. Use the compiler-provided
-variadic interface and an external AMD64 syscall stub for four to six
-arguments.
+Собрать статическую библиотеку с обобщёнными реализациями математических функций,
+операций с окружением вычислений и memset на C. Для переменного числа аргументов
+использовать средства TinyCC, для системных вызовов с 4–6 аргументами — отдельную
+процедуру AMD64.
 
-## Consequences
+## Последствия
 
-The seed lacks complex functions and hardware floating-point environment
-control. Its headers belong to TinyCC. The full GCC-built musl replaces
-the seed before the final toolchain is assembled.
+TinyCC переходит на musl. Временные заголовки рассчитаны на TinyCC, нет
+комплексных функций и управления аппаратными режимами вычислений. После появления
+GCC библиотека заменяется полной сборкой.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-Using the seed in the exported toolchain would expose these limitations
-to downstream packages.
+Передача этой библиотеки в итоговый образ распространила бы ограничения на
+последующие пакеты.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

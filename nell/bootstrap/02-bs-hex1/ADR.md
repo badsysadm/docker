@@ -1,25 +1,27 @@
-# 02-bs-hex1 — Build hex1 for AMD64
+# 02-bs-hex1 — Поддержка меток в hex1
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Исходник первого hex2 содержит ссылки на метки. Декодер hex0 умеет только читать
+байты.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Добавить разрешение меток средствами hex1, который сам записан в формате hex0.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+Профиль hex2-0 получает адреса переходов без ручного расчёта смещений.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Ручная подстановка адресов потребовала бы пересчёта при изменении кода.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

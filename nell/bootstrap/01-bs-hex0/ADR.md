@@ -1,25 +1,27 @@
-# 01-bs-hex0 — Reassemble the AMD64 hex0 seed
+# 01-bs-hex0 — Первый исполняемый файл
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+В пустом образе ещё нечем превратить текст программы в машинный код.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Начать с декодера hex0 для AMD64 размером 229 байт и заново собрать им hex0 из
+текста.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+Собранный hex0 преобразует исходник hex1 в исполняемый файл.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Готовый ассемблер увеличил бы объём машинного кода, которому приходится доверять.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

@@ -1,25 +1,29 @@
-# 05-bs-m0 — Build M0 for AMD64
+# 05-bs-m0 — Первый макроассемблер
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Компилятор cc_amd64 записан на языке макроассемблера M1, а hex2-0 принимает другой
+формат.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Использовать написанный на hex2 макроассемблер M0 для раскрытия макросов в текст
+hex2.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+После добавления заголовка ELF компоновщик hex2-0 собирает cc_amd64. M0 также
+обслуживает первые сборки M2 и M1-0.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Полный M1 написан на C. Для него ещё нужен M2.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

@@ -1,25 +1,26 @@
-# 06-bs-cc-amd64 — Build cc_amd64 for AMD64
+# 06-bs-cc-amd64 — Первый переход к исходникам на C
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+M0 обрабатывает ассемблер, а M2-Planet написан на подмножестве C.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать cc_amd64 из M1 и поручить ему перевод объединённого исходника M2 в M1.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+M0 и hex2-0 могут собрать первый M2 из результата cc_amd64.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Готовый компилятор C пришлось бы добавить во входной образ.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

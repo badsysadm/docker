@@ -1,25 +1,28 @@
-# 23-bs-sed — Build sed with TinyCC and Mes libc
+# 23-bs-sed — Потоковая обработка текста в configure
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Сценарии настройки musl и Binutils вызывают sed для преобразования строк и
+подстановки значений.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать GNU sed до запуска configure и учесть представление стандартного ввода в
+библиотеке Mes.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+Сценарии настройки и правила make могут обрабатывать данные из каналов.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Без поправки для Mes программа принимала стандартный ввод за конец файла.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

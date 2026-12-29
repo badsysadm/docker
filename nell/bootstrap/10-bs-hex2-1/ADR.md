@@ -1,25 +1,27 @@
-# 10-bs-hex2-1 — Build hex2-1 for AMD64
+# 10-bs-hex2-1 — Промежуточный компоновщик hex2-1
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Для следующего M1 нужно связать отдельные фрагменты ELF с заданным базовым
+адресом.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать hex2-1 через M1-0 и hex2-0, пока доступна начальная среда выполнения.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+hex2-1 компонует окончательные M1 и hex2 для AMD64.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Окончательный hex2 сам собирается с помощью следующего M1.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

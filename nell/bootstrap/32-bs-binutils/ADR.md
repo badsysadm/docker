@@ -1,25 +1,30 @@
-# 32-bs-binutils — Build GNU as, ld and ar with TinyCC
+# 32-bs-binutils — Ассемблер и компоновщик GNU для GCC
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Первому GCC нужны внешние инструменты для сборки объектных файлов, библиотек и
+исполняемых программ.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Получить GNU as, ld и ar через TinyCC до сборки GCC. Сохранить их отдельно для
+конечного образа.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+GCC использует инструменты Binutils на следующих этапах. Бинарные файлы Binutils
+входят в итоговый набор инструментов.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Встроенный компоновщик TinyCC не предоставляет весь набор внешних команд GNU,
+которые вызывает GCC.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

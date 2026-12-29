@@ -1,25 +1,28 @@
-# 27-bs-gawk — Compile gawk with TinyCC
+# 27-bs-gawk — Обработка параметров GCC средствами awk
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Binutils использует awk при настройке, а GCC генерирует из описаний параметров код
+компилятора.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать GNU awk с поправкой для TinyCC. В eval.c использовать целочисленные
+операнды инкремента и декремента.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+Генератор GCC формирует определение TARGET_USE_FANCY_MATH_387.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+При исходной реализации вычислений в awk генератор GCC выдавал неверный результат.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

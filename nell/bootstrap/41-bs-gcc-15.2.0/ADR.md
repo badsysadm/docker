@@ -1,29 +1,30 @@
-# 41-bs-gcc-15.2.0 — Bootstrap static GCC and G++ on x86_64 musl
+# 41-bs-gcc-15.2.0 — Итоговый GCC и G++ для Linux x86_64 с musl
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-The compiler must be usable by downstream builds without carrying
-the bootstrap environment.
+Последующим профилям нужны компиляторы C и C++ без всей временной среды начальной
+сборки.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-Combine the staged GNU binutils and static musl installations with
-the result of native GCC bootstrap. Default to static linking.
+Выполнить штатную самосборку GCC, задать статическую линковку по умолчанию и
+объединить установленный GCC с Binutils и полной статической musl.
 
-## Consequences
+## Последствия
 
-The output targets x86_64 Linux with musl. It has no dynamic loader,
-shell or distribution package manager.
+Итоговый образ содержит инструменты для x86_64 Linux с musl. В нём нет
+динамического загрузчика, оболочки и менеджера пакетов дистрибутива.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-Building the distribution C library here would require a second ABI,
-a separate compiler target and additional host tools.
+Сборка библиотеки C дистрибутива на этом этапе потребовала бы отдельного целевого
+ABI, компилятора для него и дополнительных инструментов.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

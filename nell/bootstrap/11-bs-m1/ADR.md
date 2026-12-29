@@ -1,25 +1,26 @@
-# 11-bs-m1 — Build M1 for AMD64
+# 11-bs-m1 — Макроассемблер для полной M2libc
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+После появления hex2-1 можно собрать M1 с расширенной средой выполнения Stage0.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Пересобрать M1 через M1-0 и hex2-1 и установить его в каталог инструментов AMD64.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+Этот M1 обрабатывает код полной версии hex2 и интерпретатора kaem.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Сохранение M1-0 потребовало бы оставить начальную реализацию среды выполнения.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

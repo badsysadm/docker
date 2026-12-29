@@ -1,30 +1,31 @@
-# 20-bs-tcc-0.9.27-mes — Build native TinyCC and AMD64 runtime objects
+# 20-bs-tcc-0.9.27-mes — TinyCC с библиотекой C из Mes
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-The initial C runtime assumes a different calling convention for some
-variadic functions and signal handlers.
+Первому GNU make нужны корректная обработка сигналов и возврат после завершения
+дочернего процесса. Начальная среда расходится с соглашениями AMD64.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-Keep the temporary compiler static. Use direct AMD64 references and
-match the kernel signal frame and the C calling convention for
-nonlocal jumps.
+Собирать статически с прямой адресацией и поддержкой слабых символов. Согласовать
+передачу переменного числа аргументов, кадр сигнала ядра и нелокальные переходы с
+ABI AMD64.
 
-## Consequences
+## Последствия
 
-These runtime changes are limited to programs linked against Mes libc.
-The compiler that targets musl uses the musl startup objects.
+Этот TinyCC собирает make и ранние утилиты. Исправления относятся к программам с
+библиотекой Mes. Вариант для musl использует её стартовые объекты.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-Reusing the unmodified runtime leaves the first make unable to resume
-after a child exits.
+С исходной реализацией make не продолжал работу после завершения дочернего
+процесса.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

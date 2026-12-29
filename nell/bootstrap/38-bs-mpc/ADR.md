@@ -1,25 +1,29 @@
-# 38-bs-mpc — Build static MPC for gcc
+# 38-bs-mpc — Комплексная арифметика для GCC
 
-**Status:** Accepted
+**Статус** — принято.
 
-## Context
+## Контекст
 
-This profile participates in the native userspace bootstrap.
+Начиная с выбранной сборки GCC 4.7.4 компилятору нужна библиотека MPC для
+вычислений с комплексными константами.
 
-## Decision
+## Решение
 
-[ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Собрать статическую MPC с теми же GMP и MPFR, которые используются при сборке GCC.
 
-## Consequences
+## Последствия
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+GCC получает все три математические библиотеки до сборки первого G++. Они доступны
+и следующим проходам.
 
-## Alternatives considered
+## Рассмотренные альтернативы
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Обычная комплексная арифметика musl не предоставляет интерфейс MPC для работы с
+произвольной точностью.
 
-## References
+## Ссылки
 
-- [Build profile](03_bin.Dockerfile)
-- [Build contract](../../README.md)
+- [Сборка профиля](03_bin.Dockerfile)
+- [Правила сборки NELL](../../README.md)
+- [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
+- [План и зависимости профилей](../../../doc/plans/bootstrap.md)

@@ -1,20 +1,20 @@
-# Native x86_64 bootstrap
+# Начальная сборка GCC и G++ для x86_64
 
-- [Scope, ordered profiles and verification record](../../doc/plans/bootstrap.md)
-- [Scratch exception](../../doc/adr/0001-bootstrap.md)
-- [NELL build contract](../README.md)
+- [План, назначение профилей и результаты проверок](../../doc/plans/bootstrap.md)
+- [Обоснование сборки из scratch](../../doc/adr/0001-bootstrap.md)
+- [Правила сборки NELL](../README.md)
 
-Use `make resolve-deps package=41-bs-gcc-15.2.0` at the repository root.
-The resolver prints the prerequisites in build order. Build each missing
-target with the indicated version, then run `make 41-bs-gcc-15.2.0`.
-The final image is `bin/bootstrap/41-bs-gcc-15.2.0` in the configured registry.
-Use `make 01-bs-hex0` for the first profile alone.
+В корне репозитория выполните `make resolve-deps package=41-bs-gcc-15.2.0`.
+Команда покажет зависимости в порядке сборки. Соберите недостающие цели
+с указанными версиями, затем выполните `make 41-bs-gcc-15.2.0`.
+Итоговый образ в настроенном реестре — `bin/bootstrap/41-bs-gcc-15.2.0`.
+Для сборки только первого профиля выполните `make 01-bs-hex0`.
 
-The existing `make bootstrap` target belongs to the Debian bootstrap.
-Changing a recipe or parent under an existing tag also requires refreshing
-the affected cached source and dependency images before rebuilding.
+Цель `make bootstrap` относится к начальной сборке Debian.
+Если сценарий или родительский образ изменился без смены тега, перед
+повторной сборкой обновите затронутые образы исходников и зависимостей в кеше.
 
-The output under `/target/usr` is a native x86_64 GCC and G++ installation
-with GNU binutils and static musl. Copy `/target/` into the root of a
-downstream build. Supply the shell and other build utilities separately.
-The distribution C library and its build dependencies are out of scope.
+В `/target/usr` находятся GCC и G++ для x86_64, GNU Binutils и статическая musl.
+Для следующей сборки скопируйте содержимое `/target/` в корень её образа.
+Оболочку и прочие утилиты добавьте отдельно. Библиотека C дистрибутива
+и её сборочные зависимости в этот набор не входят.
