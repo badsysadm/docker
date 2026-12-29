@@ -7,15 +7,7 @@ ARG SOURCE_DATE_EPOCH=0
 
 WORKDIR /src/build
 
-RUN specs="%{!fstack-check*:%{!fstack-clash-protection:%{!fno-stack-clash-protection:-fstack-clash-protection}}} \
-        %{!fcf-protection*:-fcf-protection=full} \
-        %{!ftrivial-auto-var-init=*:-ftrivial-auto-var-init=zero} \
-        %{!ffunction-sections:%{!fno-function-sections:-ffunction-sections}} \
-        %{!fdata-sections:%{!fno-data-sections:-fdata-sections}} \
-        %{!fplt:%{!fno-plt:-fno-plt}} \
-        %{!r:%x{--gc-sections} %x{-zrelro} %x{-znow} %x{--as-needed} \
-        %{!static:%{!static-pie:%x{-zpack-relative-relocs}}}}" && \
-    CFLAGS="-O2 -ffunction-sections -fdata-sections" \
+RUN CFLAGS="-O2 -ffunction-sections -fdata-sections" \
     CXXFLAGS="-O2 -ffunction-sections -fdata-sections" \
     LDFLAGS="-L/usr/local/lib -static-libgcc -static-libstdc++ -Wl,--gc-sections -Wl,-z,relro,-z,now" \
     CFLAGS_FOR_TARGET="-O2 -fPIC -ffunction-sections -fdata-sections" \
@@ -32,7 +24,6 @@ RUN specs="%{!fstack-check*:%{!fstack-clash-protection:%{!fno-stack-clash-protec
         --with-pkgversion=NELL \
         --with-arch=x86-64 \
         --with-tune=generic \
-        --with-specs="${specs}" \
         --enable-default-pie \
         --enable-default-ssp \
         --enable-host-pie \
