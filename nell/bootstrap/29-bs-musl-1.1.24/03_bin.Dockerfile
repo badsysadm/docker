@@ -7,6 +7,13 @@ ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
+RUN patch -s -Np1 -i /src/recipe/patches/makefile.patch && \
+    patch -s -Np1 -i /src/recipe/patches/madvise_preserve_errno.patch
+RUN cp /usr/include/mes/stdarg.h include/stdarg.h
+COPY syscall.s /src/pkg/src/internal/x86_64/syscall_amd64.s
+RUN rm -rf src/complex src/math/x86_64 src/fenv/x86_64 && rm src/string/x86_64/memset.s
+COPY debian/patches /src/patches/
+RUN patch -s -F0 -Np1 -i /src/patches/_build.patch
 RUN CC=tcc ./configure --host=x86_64-linux-musl --prefix=/usr --disable-shared --disable-wrapper
 RUN make -j1 CROSS_COMPILE= AR="tcc -ar" RANLIB=true
 RUN make -j1 CROSS_COMPILE= AR="tcc -ar" RANLIB=true install-headers install-libs

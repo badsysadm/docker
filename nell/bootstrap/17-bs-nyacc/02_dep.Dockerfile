@@ -7,7 +7,6 @@ FROM ${REGISTRY}/bin/bootstrap/16-bs-mes:0.28 AS mes-image
 FROM scratch AS build
 COPY --from=mes-image /target/ /
 COPY --from=src_image /src/ /
-COPY env.kaem /env.kaem
 WORKDIR /tmp
 WORKDIR /usr/include/mes
 WORKDIR /usr/lib/mes

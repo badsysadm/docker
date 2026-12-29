@@ -7,6 +7,10 @@ ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
+RUN set -e; for file in /src/recipe/patches/*.patch; do patch -s -Np1 -i "$file"; done
+RUN touch config.h
+COPY debian/patches /src/patches/
+RUN patch -s -F0 -Np1 -i /src/patches/_build.patch
 RUN tcc-0.9.26 -static -o /tmp/tcc -DTCC_TARGET_X86_64=1 -DONE_SOURCE=1 -DCONFIG_TCC_STATIC=1 \
     -DTCC_VERSION=\"0.9.27\" -DCONFIG_TCCDIR=\"/usr/lib/tcc\" \
     -DCONFIG_TCC_CRTPREFIX=\"/usr/lib\" -DCONFIG_TCC_LIBPATHS=\"/usr/lib:/usr/lib/tcc\" \

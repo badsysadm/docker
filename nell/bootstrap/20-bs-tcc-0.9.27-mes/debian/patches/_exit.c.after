@@ -1,0 +1,5 @@
+       "syscall \n\t"
+       : // no outputs "=" (r)
+       : "rm" (code) : "rax"
+       );
+  // not reached

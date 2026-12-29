@@ -1,0 +1,4 @@
+# Test boot2
+tcc-boot2 -version
+
+# We have our final tcc 0.9.26!

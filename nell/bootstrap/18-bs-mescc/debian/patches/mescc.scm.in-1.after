@@ -1,0 +1,6 @@
+(define %prefix (or (getenv "MES_PREFIX")
+                      (if (string-prefix? "@prefix" "/usr")
+                          ""
+                          "/usr")))
+
+(define %includedir (or (getenv "includedir")

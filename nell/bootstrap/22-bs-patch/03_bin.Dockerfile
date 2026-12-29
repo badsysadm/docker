@@ -3,7 +3,10 @@ ARG NAME=22-bs-patch
 ARG VERSION=2.5.9
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
-RUN ["/usr/bin/catm", "/build.kaem", "/env.kaem", "/pass.kaem"]
+COPY debian/patches /src/patches/
+RUN ["/usr/bin/simple-patch", "/steps/patch-2.5.9/pass1.kaem", "/src/patches/pass1-1.before", "/src/patches/pass1-1.after"]
+RUN ["/usr/bin/simple-patch", "/steps/patch-2.5.9/pass1.kaem", "/src/patches/pass1-2.before", "/src/patches/pass1-2.after"]
+RUN ["/usr/bin/catm", "/build.kaem", "/env.kaem", "/steps/patch-2.5.9/pass1.kaem"]
 RUN ["/usr/bin/kaem", "--strict", "--file", "/build.kaem"]
 
 FROM scratch AS bundle

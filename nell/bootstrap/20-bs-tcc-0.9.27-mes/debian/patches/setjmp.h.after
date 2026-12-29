@@ -1,0 +1,5 @@
+typedef struct
+{
+  long __bp, __saved[5];
+  long __pc;
+  long __sp;

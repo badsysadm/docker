@@ -1,0 +1,5 @@
+# Extract
+unbz2 --file ${DISTFILES}/${pkg}.tar.bz2 --output ${pkg}.tar
+untar --file ${pkg}.tar
+rm ${pkg}.tar
+cd ${pkg}

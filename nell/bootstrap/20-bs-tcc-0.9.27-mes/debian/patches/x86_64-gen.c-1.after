@@ -1,0 +1,5 @@
+        );
+#endif
+    if (!nocode_wanted) cur_text_section->data[ind-2] = 0x8d; greloca(cur_text_section, sym, ind, R_X86_64_PC32, -4);
+    gen_le32(0);
+    if (c) {

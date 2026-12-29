@@ -1,0 +1,32 @@
+--- a/steps/sed-4.0.9/pass1.kaem
++++ b/steps/sed-4.0.9/pass1.kaem
+@@ -10,6 +9,0 @@
+-
+-# Check tarball checksums
+-checksum-transcriber sources
+-sha256sum -c sources.SHA256SUM
+-
+-mkdir build src
+@@ -17,6 +10,0 @@
+-
+-# Extract
+-cp ${DISTFILES}/${pkg}.tar.gz ../src/
+-gzip -d -f ../src/${pkg}.tar.gz
+-tar xf ../src/${pkg}.tar
+-rm -r ../src
+@@ -37,10 +24,0 @@
+-
+-# Checksums
+-if match x${UPDATE_CHECKSUMS} xTrue; then
+-    sha256sum -o ${pkg}.checksums \
+-        /usr/bin/sed
+-
+-    cp ${pkg}.checksums ${SRCDIR}
+-else
+-    sha256sum -c ${pkg}.checksums
+-fi
+--- a/steps/sed-4.0.9/build/sed-4.0.9/sed/execute.c
++++ b/steps/sed-4.0.9/build/sed-4.0.9/sed/execute.c
+@@ -505 +505 @@
+-      input->fp = stdin;
++      input->fp = fdopen(dup(0), 0);

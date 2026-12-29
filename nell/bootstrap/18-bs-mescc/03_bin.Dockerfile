@@ -3,7 +3,11 @@ ARG NAME=18-bs-mescc
 ARG VERSION=0.28
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
-RUN ["/usr/bin/catm", "/build.kaem", "/env.kaem", "/pass.kaem"]
+COPY debian/patches /src/patches/
+RUN ["/usr/bin/simple-patch", "/steps/mes-0.28/pass1.kaem", "/src/patches/pass1.before", "/src/patches/pass1.after"]
+RUN ["/usr/bin/simple-patch", "/steps/mes-0.28/build/mes-0.28/scripts/mescc.scm.in", "/src/patches/mescc.scm.in-1.before", "/src/patches/mescc.scm.in-1.after"]
+RUN ["/usr/bin/simple-patch", "/steps/mes-0.28/build/mes-0.28/scripts/mescc.scm.in", "/src/patches/mescc.scm.in-2.before", "/src/patches/mescc.scm.in-2.after"]
+RUN ["/usr/bin/catm", "/build.kaem", "/env.kaem", "/steps/mes-0.28/pass1.kaem"]
 RUN ["/usr/bin/kaem", "--strict", "--file", "/build.kaem"]
 
 FROM scratch AS bundle

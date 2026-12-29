@@ -1,0 +1,4 @@
+# Test boot0
+tcc-boot0 -version
+
+# boot1

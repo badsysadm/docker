@@ -7,6 +7,8 @@ ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
+COPY debian/patches /src/patches/
+RUN patch -s -F0 -Np1 -i /src/patches/_build.patch
 # The seed musl printf uses TinyCC's variadic helper until GCC rebuilds musl.
 RUN cd /tmp && ar x /usr/lib/tcc/libtcc1.a va_list.o && ar rcs /usr/lib/libc.a va_list.o
 RUN mkdir build && cd build && ln -s . build-x86_64-linux-gnu

@@ -1,0 +1,5 @@
+#if __x86_64__
+  /* Tell kernel that we use a restorer, on penalty of segfault.  */
+  extern void mes_rt_sigreturn(void); setup_action.sa_restorer = mes_rt_sigreturn; setup_action.sa_flags |= SA_RESTORER;
+#endif
+  int r = _sys_call4 (SYS_rt_sigaction, signum, (long) &setup_action, (long) &old, sizeof (sigset_t));

@@ -7,7 +7,7 @@ ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
-RUN set -e; for part in intl libiberty opcodes bfd binutils gas gprof ld zlib; do \
+RUN set -e; for part in libiberty opcodes bfd binutils gas ld zlib; do \
     (cd "$part" && CC=tcc LD=true AR="tcc -ar" RANLIB=true ./configure \
         --prefix=/usr --build=x86_64-linux-gnu --host=x86_64-linux-gnu \
         --target=x86_64-linux-gnu --program-prefix= --enable-64-bit-bfd \

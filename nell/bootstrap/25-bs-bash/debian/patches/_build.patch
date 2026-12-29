@@ -1,0 +1,48 @@
+--- a/steps/bash-2.05b/pass1.kaem
++++ b/steps/bash-2.05b/pass1.kaem
+@@ -10,6 +9,0 @@
+-
+-# Check tarball checksums
+-checksum-transcriber sources
+-sha256sum -c sources.SHA256SUM
+-
+-mkdir build src
+@@ -17,6 +10,0 @@
+-
+-# Extract
+-cp ${DISTFILES}/${pkg}.tar.gz ../src/
+-gzip -d -f ../src/${pkg}.tar.gz
+-tar xf ../src/${pkg}.tar
+-rm -r ../src/
+@@ -32 +20 @@
+-rm y.tab.c y.tab.h parser-built
++touch y.tab.c y.tab.h
+@@ -35,5 +23,5 @@
+-patch -Np1 -i ../../patches/mes-libc.patch
+-patch -Np1 -i ../../patches/tinycc.patch
+-patch -Np1 -i ../../patches/missing-defines.patch
+-patch -Np1 -i ../../patches/locale.patch
+-patch -Np1 -i ../../patches/dev-tty.patch
++patch -s -Np1 -i ../../patches/mes-libc.patch
++patch -s -Np1 -i ../../patches/tinycc.patch
++patch -s -Np1 -i ../../patches/missing-defines.patch
++patch -s -Np1 -i ../../patches/locale.patch
++patch -s -Np1 -i ../../patches/dev-tty.patch
+@@ -49 +36,0 @@
+-install bash ${PREFIX}/bin/
+@@ -53,10 +39,0 @@
+-
+-# Checksums
+-if match x${UPDATE_CHECKSUMS} xTrue; then
+-    sha256sum -o ${pkg}.checksums \
+-        /usr/bin/bash
+-
+-    install ${pkg}.checksums ${SRCDIR}
+-else
+-    sha256sum -c ${pkg}.checksums
+-fi
+--- a/steps/bash-2.05b/mk/common.mk
++++ b/steps/bash-2.05b/mk/common.mk
+@@ -34 +34 @@
+-	-DCONF_HOSTTYPE=\"i386\" \
++	-DCONF_HOSTTYPE=\"x86_64\" \

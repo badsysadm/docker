@@ -1,0 +1,5 @@
+          case 'X':
+            {
+              long d = p[-1] == 'l' ? va_arg (ap, long) : (c == 'd' || c == 'i') ? (long) va_arg (ap, int) : (long) va_arg (ap, unsigned int);
+              int base = c == 'o' ? 8 : c == 'x' || c == 'X' ? 16 : 10;
+              char *s = ntoab (d, base, c != 'u' && c != 'x' && c != 'X');

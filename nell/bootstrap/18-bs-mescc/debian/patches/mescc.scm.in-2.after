@@ -1,0 +1,12 @@
+                    (string-append %prefix "/lib")))
+
+(define %version (if (string-prefix? "@VERSION" "0.28") "git"
+                     "0.28"))
+
+(define %arch (if (string-prefix? "@mes_cpu" "x86_64") %arch
+                  "x86_64"))
+
+(define %kernel (if (string-prefix? "@mes_kernel" "linux") %kernel
+                    "linux"))
+
+(setenv "%prefix" %prefix)

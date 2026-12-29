@@ -1,0 +1,10 @@
+set -ex
+cd build
+simple-patch tcc-0.9.27/tcctools.c \
+    ../simple-patches/remove-fileopen.before ../simple-patches/remove-fileopen.after
+simple-patch tcc-0.9.27/tcctools.c \
+    ../simple-patches/addback-fileopen.before ../simple-patches/addback-fileopen.after
+cd ${pkg}
+
+cp ${INCDIR}/stdarg.h ../${MES_PKG}/include/stdarg.h
+catm config.h

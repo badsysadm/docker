@@ -10,7 +10,3 @@ COPY --from=src_image /src/ /src/
 ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
-WORKDIR /src/pkg
-RUN cp /src/recipe/mk/main.mk Makefile
-RUN touch config.h
-RUN sed -i 's/ alloca / /g;s/-DHAVE_FORK=1/-DHAVE_FORK=1 -Dvfork=fork -DHAVE_STRING_H=1/' Makefile

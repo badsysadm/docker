@@ -13,7 +13,6 @@ RUN mkdir -p /src/steps/mes-0.28/build/mes-0.28 && \
 RUN mkdir -p /src/steps/mes-0.28/build/nyacc-1.00.2 && \
     wget --tries=3 -nv -O- "https://github.com/Googulator/nyacc/releases/download/V1.00.2-lb1/nyacc-1.00.2-lb1.tar.gz" 2>/tmp/nyacc-wget.err | \
     tar -xzf - -C /src/steps/mes-0.28/build/nyacc-1.00.2 --strip-components=1 || { cat /tmp/nyacc-wget.err >&2; exit 1; }
-RUN sed -n '1,/^# Check tarball/{ /^# Check tarball/!p; }; /^cd build$/p; /^mes_run=/,/^# Rebuild pregenerated files/{ /^rm .*\.tar/d; p; }' /src/steps/mes-0.28/pass1.kaem > /src/pass.kaem
 
 FROM scratch
 COPY --from=fetch /src/ /src/

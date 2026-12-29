@@ -7,6 +7,11 @@ ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
+RUN set -e; for file in /src/recipe/patches/000[2-8]-*.patch; do patch -s -Np1 -i "$file"; done
+RUN cp /src/config.sub ./config.sub
+RUN touch gcc/configure
+COPY debian/patches /src/patches/
+RUN patch -s -F0 -Np1 -i /src/patches/_build.patch
 ENV CC="gcc" LDFLAGS="-static" MAKEINFO=true
 WORKDIR /src/build
 RUN gcc_cv_libc_provides_ssp=yes gcc_cv_target_dl_iterate_phdr=yes ../pkg/configure --prefix=/usr --build=x86_64-linux-musl --disable-shared --with-specs='-static' --disable-build-with-cxx --disable-threads \

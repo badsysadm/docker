@@ -1,0 +1,19 @@
+--- a/Makefile
++++ b/Makefile
+@@ -10 +10 @@
+-         -DC_ALLOCA=1 \
++         -DHAVE_ALLOCA_H=1 \
+@@ -31 +31 @@
+-         -DHAVE_STRNCASECMP=1 \
++         -DHAVE_STRCHR=1 \
+@@ -41 +41 @@
+-GAWK_SRC = alloca array awktab builtin dfa eval field getopt getopt1 gawkmisc io main missing msg node random re regex version
++GAWK_SRC = array awktab builtin dfa eval field getopt getopt1 gawkmisc io main missing msg node random re regex version
+--- a/eval.c
++++ b/eval.c
+@@ -1084 +1084 @@
+-			       (tree->type == Node_preincrement ? 1.0 : -1.0));
++			       (tree->type == Node_preincrement ? 1 : -1));
+@@ -1094 +1094 @@
+-			       (tree->type == Node_postincrement ? 1.0 : -1.0));
++			       (tree->type == Node_postincrement ? 1 : -1));

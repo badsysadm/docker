@@ -3,7 +3,11 @@ ARG NAME=21-bs-make
 ARG VERSION=3.82
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
-RUN ["/usr/bin/catm", "/build.kaem", "/env.kaem", "/pass.kaem"]
+COPY debian/patches /src/patches/
+RUN ["/usr/bin/simple-patch", "/steps/make-3.82/pass1.kaem", "/src/patches/pass1-1.before", "/src/patches/pass1-1.after"]
+RUN ["/usr/bin/simple-patch", "/steps/make-3.82/pass1.kaem", "/src/patches/extract.before", "/src/patches/extract.after"]
+RUN ["/usr/bin/simple-patch", "/steps/make-3.82/pass1.kaem", "/src/patches/pass1-2.before", "/src/patches/pass1-2.after"]
+RUN ["/usr/bin/catm", "/build.kaem", "/env.kaem", "/steps/make-3.82/pass1.kaem"]
 RUN ["/usr/bin/kaem", "--strict", "--file", "/build.kaem"]
 
 FROM scratch AS bundle

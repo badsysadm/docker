@@ -10,9 +10,3 @@ COPY --from=src_image /src/ /src/
 ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
-WORKDIR /src/pkg
-RUN set -e; for file in /src/recipe/patches/000[1-8]-*.patch; do patch -s -Np1 -i "$file"; done
-RUN cp /src/config.sub ./config.sub
-RUN touch gcc/configure
-
-RUN sed -i 's@\.\./lib64@../lib@' gcc/config/i386/t-linux64

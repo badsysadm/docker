@@ -7,6 +7,8 @@ ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
+COPY debian/patches /src/patches/
+RUN patch -s -F0 -Np1 -i /src/patches/_build.patch
 ENV CC="gcc" CXX="g++" LDFLAGS="-static" MAKEINFO=true
 WORKDIR /src/build
 RUN ../pkg/configure --prefix=/usr --build=x86_64-linux-musl --disable-shared --with-specs='-static' --disable-threads \

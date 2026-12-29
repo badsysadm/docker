@@ -7,6 +7,3 @@ FROM scratch
 COPY --from=source /src/AMD64/ /src/AMD64/
 COPY --from=source /src/M2libc/ /src/M2libc/
 COPY --from=source /src/M2-Planet/ /src/M2-Planet/
-COPY --from=source /src/M2-Mesoplanet/ /src/M2-Mesoplanet/
-COPY --from=source /src/mescc-tools/ /src/mescc-tools/
-COPY --from=source /src/mescc-tools-extra/ /src/mescc-tools-extra/

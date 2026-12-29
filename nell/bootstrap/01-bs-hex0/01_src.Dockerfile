@@ -26,8 +26,6 @@ RUN mkdir -p /src/mescc-tools-extra && \
 RUN mkdir -p /tmp/seeds && \
     wget --tries=3 -nv -O- "https://codeload.github.com/oriansj/bootstrap-seeds/tar.gz/cedec6b8066d1db229b6c77d42d120a23c6980ed" 2>/tmp/bootstrap-seeds-wget.err | \
     tar -xzf - -C /tmp/seeds --strip-components=1 || { cat /tmp/bootstrap-seeds-wget.err >&2; exit 1; }
-RUN sed -i '/^cd \.\.$/q' /src/AMD64/kaem.run
-RUN sed -i -E '/^CC (sha256sum|untar|ungz|unbz2|unxz)\.c /d' /src/mescc-tools-extra/mescc-tools-extra.kaem
 RUN cp /tmp/seeds/POSIX/AMD64/hex0-seed /src/hex0-seed
 
 FROM scratch

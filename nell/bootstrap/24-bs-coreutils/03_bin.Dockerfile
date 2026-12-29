@@ -3,7 +3,9 @@ ARG NAME=24-bs-coreutils
 ARG VERSION=5.0
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
-RUN ["/usr/bin/catm", "/build.kaem", "/env.kaem", "/pass.kaem"]
+COPY debian/patches /src/patches/
+RUN ["/usr/bin/patch", "-s", "-F0", "-Np1", "-i", "/src/patches/_build.patch"]
+RUN ["/usr/bin/catm", "/build.kaem", "/env.kaem", "/steps/coreutils-5.0/pass1.kaem"]
 RUN ["/usr/bin/kaem", "--strict", "--file", "/build.kaem"]
 
 FROM scratch AS bundle

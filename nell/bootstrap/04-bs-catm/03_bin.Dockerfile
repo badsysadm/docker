@@ -15,7 +15,5 @@ LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Build catm for AMD64"
 
-COPY --from=build /AMD64/artifact/hex0 /target/AMD64/artifact/hex0
-COPY --from=build /AMD64/artifact/hex1 /target/AMD64/artifact/hex1
 COPY --from=build /AMD64/artifact/hex2-0 /target/AMD64/artifact/hex2-0
 COPY --from=build /AMD64/artifact/catm /target/AMD64/artifact/catm

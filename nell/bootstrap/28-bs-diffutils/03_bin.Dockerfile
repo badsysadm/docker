@@ -7,6 +7,10 @@ ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
+RUN cp /src/recipe/mk/main.mk Makefile
+RUN touch config.h
+COPY debian/patches /src/patches/
+RUN patch -s -F0 -Np1 -i /src/patches/_build.patch
 RUN make -j1 PREFIX=/usr
 RUN make -j1 PREFIX=/usr install
 

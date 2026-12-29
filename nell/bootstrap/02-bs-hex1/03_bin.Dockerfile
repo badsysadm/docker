@@ -15,5 +15,4 @@ LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Build hex1 for AMD64"
 
-COPY --from=build /AMD64/artifact/hex0 /target/AMD64/artifact/hex0
 COPY --from=build /AMD64/artifact/hex1 /target/AMD64/artifact/hex1

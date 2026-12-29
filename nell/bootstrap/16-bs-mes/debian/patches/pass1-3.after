@@ -1,0 +1,7 @@
+cd ../${MES_PKG}
+
+fi
+
+if match ${PHASE} mescc; then
+# Create mescc.scm
+mescc_in=scripts/mescc.scm.in

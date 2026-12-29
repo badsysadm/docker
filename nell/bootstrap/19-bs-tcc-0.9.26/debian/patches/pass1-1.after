@@ -1,0 +1,9 @@
+TCC_PKG=tcc-0.9.26-1147-gee75a10c
+
+cd build
+simple-patch ${TCC_PKG}/tcctools.c \
+    ../simple-patches/remove-fileopen.before ../simple-patches/remove-fileopen.after
+simple-patch ${TCC_PKG}/tcctools.c \
+    ../simple-patches/addback-fileopen.before ../simple-patches/addback-fileopen.after
+
+# Create config.h
