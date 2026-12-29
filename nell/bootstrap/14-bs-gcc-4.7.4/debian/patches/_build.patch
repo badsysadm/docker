@@ -1,0 +1,7 @@
+--- a/ltmain.sh
++++ b/ltmain.sh
+@@ -2934,3 +2934,3 @@
+       esac
+-      my_oldobjs="$my_oldobjs "`find $my_xdir -name \*.$objext -print -o -name \*.lo -print | $NL2SP`
++      my_oldobjs="$my_oldobjs "`find $my_xdir -name \*.$objext -print -o -name \*.lo -print | sort | $NL2SP`
+     done
