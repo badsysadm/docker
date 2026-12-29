@@ -1,7 +1,0 @@
-ARG REGISTRY=oci.badsysadm.local:80
-ARG NAME=02-bs-hex1
-ARG VERSION=45d90f5955b6907dc6cdea9ebafce558359edcd3
-
-FROM ${REGISTRY}/src/bootstrap/01-bs-hex0:${VERSION} AS source
-FROM scratch
-COPY --from=source /src/AMD64/ /src/AMD64/

@@ -52,5 +52,5 @@ MesCC и TinyCC. До сборки BusyBox запускать программы
 
 - [Правила сборки NELL](../../nell/README.md)
 - [План начальной сборки](../plans/bootstrap.md)
-- [Первый исполняемый файл](../../nell/bootstrap/01-bs-hex0/03_bin.Dockerfile)
-- [Итоговый компилятор](../../nell/bootstrap/34-bs-gcc-15.2.0/03_bin.Dockerfile)
+- [Первый компоновщик hex2](../../nell/bootstrap/01-bs-hex2-0/03_bin.Dockerfile)
+- [Итоговый компилятор](../../nell/bootstrap/32-bs-gcc-15.2.0/03_bin.Dockerfile)
