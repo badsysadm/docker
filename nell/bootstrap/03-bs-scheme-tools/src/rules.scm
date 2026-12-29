@@ -186,15 +186,22 @@
                (if (file-exists? file) file (loop (cdr dirs))))))))
 
 (define (implicit goal)
-  (let loop ((lst patterns))
-    (and (pair? lst)
-         (let* ((name (caar lst)) (part (stem name goal))
-                (rule (cdar lst)))
-           (or (and part (pair? (cdr rule))
-                    (let ((deps (map (lambda (s) (replace-stem s part)) (car rule))))
-                      (and (or (null? deps) (hash-ref rules (car deps)) (search-file (car deps)))
-                           (cons part (cons deps (cdr rule))))))
-               (loop (cdr lst)))))))
+  (define (available? deps)
+    (or (null? deps)
+        (and (or (hash-ref rules (car deps)) (search-file (car deps)))
+             (available? (cdr deps)))))
+  ;; Выбираем кратчайшую подстановку. При равной длине сохраняем первое правило.
+  (let loop ((lst patterns) (best #f))
+    (if (null? lst) best
+        (let* ((name (caar lst)) (part (stem name goal))
+               (rule (cdar lst)))
+          (if (and part (pair? (cdr rule))
+                   (or (not best) (< (string-length part) (string-length (car best)))))
+              (let ((deps (map (lambda (s) (replace-stem s part)) (car rule))))
+                (loop (cdr lst) (if (available? deps)
+                                    (cons part (cons deps (cdr rule)))
+                                    best)))
+              (loop (cdr lst) best))))))
 
 ;; Только после появления оболочки доступны сравнения времени изменения.
 (define (some? pred values)
