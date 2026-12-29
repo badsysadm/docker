@@ -177,7 +177,7 @@ Makefile libgcc добавляет `-g` после пользовательск�
 
 | Профиль | Версия или ревизия | Назначение и обоснование | Прямые зависимости |
 | --- | --- | --- | --- |
-| [01-bs-stage0](../../nell/bootstrap/01-bs-stage0/03_bin.Dockerfile) | `45d90f5955b6` | [Начальные инструменты Stage0 для AMD64](../../nell/bootstrap/01-bs-stage0/ADR.md) |  |
+| [01-bs-stage0](../../nell/bootstrap/01-bs-stage0/03_bin.Dockerfile) | `1.0` | [Начальные инструменты Stage0 для AMD64](../../nell/bootstrap/01-bs-stage0/ADR.md) |  |
 | [02-bs-mes](../../nell/bootstrap/02-bs-mes/03_bin.Dockerfile) | `0.28` | [Интерпретатор Scheme для MesCC](../../nell/bootstrap/02-bs-mes/ADR.md) | `01-bs-stage0` |
 | [03-bs-scheme-tools](../../nell/bootstrap/03-bs-scheme-tools/03_bin.Dockerfile) | `1.0` | [Инструменты начальной сборки на Scheme](../../nell/bootstrap/03-bs-scheme-tools/ADR.md) | `02-bs-mes` |
 | [04-bs-mescc](../../nell/bootstrap/04-bs-mescc/03_bin.Dockerfile) | `0.28` | [Компилятор MesCC и среда выполнения для AMD64](../../nell/bootstrap/04-bs-mescc/ADR.md) | `02-bs-mes`, `03-bs-scheme-tools` |

@@ -173,7 +173,7 @@ buildbot: version ?= 4.3.0
 12-bs-mpfr 13-bs-mpc 14-bs-gcc-4.7.4: section = bootstrap
 15-bs-musl-1.2.5-gcc 16-bs-gcc-9.5.0 17-bs-gcc-15.2.0: section = bootstrap
 
-01-bs-stage0: version ?= 45d90f5955b6907dc6cdea9ebafce558359edcd3
+01-bs-stage0: version ?= 1.0
 02-bs-mes: version ?= 0.28
 03-bs-scheme-tools: version ?= 1.0
 04-bs-mescc: version ?= 0.28

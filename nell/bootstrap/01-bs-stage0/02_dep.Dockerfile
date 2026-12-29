@@ -1,6 +1,6 @@
 ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=01-bs-stage0
-ARG VERSION=45d90f5955b6907dc6cdea9ebafce558359edcd3
+ARG VERSION=1.0
 
 FROM ${REGISTRY}/src/bootstrap/${NAME}:${VERSION} AS src_image
 FROM scratch AS build
