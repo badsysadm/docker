@@ -1,5 +1,6 @@
 ;; Текстовый unified diff для существующих файлов. Пути разбираются как при -p1.
 (mes-use-module (srfi srfi-13))
+(load "/tools/run.scm")
 
 (define (fail reason value)
   (display reason (current-error-port))
@@ -9,7 +10,7 @@
 
 (define (contents name)
   (unless (file-exists? name) (fail "Нет файла " name))
-  (with-input-from-file name (lambda () (read-string))))
+  (read-contents name))
 
 (define (path line prefix)
   (unless (string-prefix? prefix line) (fail "Некорректный заголовок " line))
@@ -100,7 +101,7 @@
         (cons text rest))))
 
 (define (save result)
-  (with-output-to-file (car result) (lambda () (display (cdr result)))))
+  (write-contents (car result) (lambda () (display (cdr result)))))
 
 ;; Проверяем все файлы патча до первой записи.
 (define (patch name)

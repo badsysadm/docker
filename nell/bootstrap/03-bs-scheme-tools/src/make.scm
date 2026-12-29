@@ -53,7 +53,7 @@
             (loop (cdr rest) (cons (car rest) (cons sep out)))))))
 
 (define (contents file)
-  (with-input-from-file file (lambda () (read-string))))
+  (read-contents file))
 
 ;; Разбираем крупные Makefile блоками, ограничивая длину списка символов.
 (define (split-lines text delimiter proc)

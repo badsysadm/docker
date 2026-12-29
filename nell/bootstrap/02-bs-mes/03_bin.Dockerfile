@@ -6,7 +6,7 @@ FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 
 ENV PATH=/usr/bin TMPDIR=/tmp
 
-COPY src/read.c /src/read.c
+COPY src/ /src/
 WORKDIR /bootstrap/mes
 RUN ["/usr/bin/cp", "/config.h", "include/mes/config.h"]
 RUN ["/usr/bin/mkdir", "include/arch"]
@@ -25,7 +25,7 @@ RUN ["/usr/bin/M2-Planet", "--debug", "--architecture", "amd64", "-D", "__x86_64
     "lib/stub/__raise.c", "-f", "lib/linux/brk.c", "-f", "lib/linux/malloc.c", "-f", "lib/string/memset.c", "-f", \
     "lib/string/memcpy.c", "-f", "lib/linux/_read.c", "-f", "/src/read.c", "-f", "lib/mes/fdgetc.c", "-f", \
     "lib/stdio/getchar.c", "-f", "lib/stdio/putchar.c", "-f", "include/errno.h", "-f", "include/fcntl.h", "-f", "lib/linux/_open3.c", "-f", \
-    "lib/linux/open.c", "-f", "lib/mes/mes_open.c", "-f", "lib/string/strlen.c", "-f", "lib/mes/eputs.c", "-f", \
+    "lib/linux/close.c", "-f", "lib/linux/open.c", "-f", "lib/mes/mes_open.c", "-f", "lib/string/strlen.c", "-f", "lib/mes/eputs.c", "-f", \
     "lib/mes/fdputc.c", "-f", "lib/mes/eputc.c", "-f", "include/time.h", "-f", "include/sys/time.h", "-f", \
     "include/m2/types.h", "-f", "include/sys/types.h", "-f", "include/sys/utsname.h", "-f", "include/mes/constants.h", \
     "-f", "include/mes/mes.h", "-f", "include/mes/builtins.h", "-f", "include/mes/symbols.h", "-f", \
@@ -42,7 +42,7 @@ RUN ["/usr/bin/M2-Planet", "--debug", "--architecture", "amd64", "-D", "__x86_64
     "-f", "include/limits.h", "-f", "lib/m2/getcwd.c", "-f", "lib/linux/dup.c", "-f", "lib/linux/dup2.c", "-f", \
     "lib/string/strcmp.c", "-f", "lib/string/memcmp.c", "-f", "lib/linux/uname.c", "-f", "lib/linux/unlink.c", "-f", \
     "src/builtins.c", "-f", "src/core.c", "-f", "src/display.c", "-f", "src/eval-apply.c", "-f", "src/gc.c", "-f", \
-    "src/hash.c", "-f", "src/lib.c", "-f", "src/math.c", "-f", "src/mes.c", "-f", "src/module.c", "-f", "src/posix.c", \
+    "src/hash.c", "-f", "src/lib.c", "-f", "src/math.c", "-f", "/src/ports.c", "-f", "src/mes.c", "-f", "src/module.c", "-f", "src/posix.c", \
     "-f", "src/reader.c", "-f", "src/string.c", "-f", "src/struct.c", "-f", "src/symbol.c", "-f", "src/variable.c", \
     "-f", "src/compiler.c", "-f", "src/vector.c", "-o", "m2/mes.M1"]
 RUN ["/usr/bin/blood-elf", "--64", "--little-endian", "-f", "m2/mes.M1", "-o", "m2/mes.blood-elf-M1"]

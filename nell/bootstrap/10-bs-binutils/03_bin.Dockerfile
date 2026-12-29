@@ -10,7 +10,7 @@ ENV lt_cv_sys_max_cmd_len=32768
 WORKDIR /tmp
 WORKDIR /src/pkg
 RUN ./configure --prefix=/usr --build=x86_64-linux-musl \
-    --disable-nls --disable-intl --disable-plugins \
+    --disable-nls --disable-intl --disable-plugins --disable-dependency-tracking \
     --enable-deterministic-archives --with-sysroot=
 RUN make -j1 MAKEINFO=true all-gas configure-binutils configure-ld
 RUN make -j1 -C binutils ar ranlib nm-new objdump readelf

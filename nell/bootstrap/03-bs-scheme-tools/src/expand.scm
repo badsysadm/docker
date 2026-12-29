@@ -83,7 +83,7 @@
             ""))
        ((and (string-prefix? ">" spec) (not (string-prefix? ">>" spec)))
         (let ((s (arg 1)))
-          (with-output-to-file path
+          (write-contents path
             (lambda ()
               (when (pair? (cdr args))
                 (display s)
@@ -135,7 +135,7 @@
     (join-items (map part (words (arg 0))) " "))
    ((equal? name "sort")
     (let ((lst (words (arg 0))))
-      (with-output-to-file "/tmp/make.sort"
+      (write-contents "/tmp/make.sort"
         (lambda () (for-each (lambda (s) (display s) (newline)) lst)))
       (capture "sort -u /tmp/make.sort")))
    ((equal? name "strip") (join-items (words (arg 0)) " "))
