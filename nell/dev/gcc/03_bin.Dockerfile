@@ -20,11 +20,13 @@ RUN specs="%{!fstack-check*:%{!fstack-clash-protection:%{!fno-stack-clash-protec
     LDFLAGS="-L/usr/local/lib -static-libgcc -static-libstdc++ -Wl,--gc-sections -Wl,-z,relro,-z,now" \
     CFLAGS_FOR_TARGET="-O2 -fPIC -ffunction-sections -fdata-sections" \
     CXXFLAGS_FOR_TARGET="-O2 -fPIC -ffunction-sections -fdata-sections" \
-    LDFLAGS_FOR_TARGET="-L/usr/local/lib -Wl,--gc-sections -Wl,-z,relro,-z,now" \
+    LDFLAGS_FOR_TARGET="-Wl,--gc-sections -Wl,-z,relro,-z,now" \
     /src/gcc/configure \
         --prefix=/usr \
         --libdir=/usr/lib \
         --libexecdir=/usr/libexec \
+        --with-sysroot=/ \
+        --with-build-sysroot=/src/sysroot \
         --with-slibdir=/usr/lib \
         --with-gxx-include-dir=/usr/include/c++ \
         --with-pkgversion=NELL \
