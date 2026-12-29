@@ -59,6 +59,11 @@ also have one build each. The initial diffutils supplies cmp for GCC
 bootstrap. M4 follows the switch to musl because the Mes runtime lacks
 functions it calls. GMP consumes M4. Findutils provides find and xargs.
 
+The seed awk fails while scanning the MPFR floating-point probe. The
+MPFR dependency stage supplies the AMD64 formats through a local
+`config.site`. The probes compiled by GCC 4.0.4 confirmed little-endian
+IEEE double and extended precision in 16 bytes for long double.
+
 The first GNU C compiler builds the full musl release and the arithmetic
 libraries. The next compiler is built as C and supplies G++. Its successor
 provides C++14 for the final GCC bootstrap. Older tool names ending in
