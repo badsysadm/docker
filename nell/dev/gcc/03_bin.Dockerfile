@@ -12,7 +12,9 @@ RUN specs="%{!fstack-check*:%{!fstack-clash-protection:%{!fno-stack-clash-protec
         %{!ftrivial-auto-var-init=*:-ftrivial-auto-var-init=zero} \
         %{!ffunction-sections:%{!fno-function-sections:-ffunction-sections}} \
         %{!fdata-sections:%{!fno-data-sections:-fdata-sections}} \
-        %{!r:%x{--gc-sections} %x{-zrelro} %x{-znow}}" && \
+        %{!fplt:%{!fno-plt:-fno-plt}} \
+        %{!r:%x{--gc-sections} %x{-zrelro} %x{-znow} %x{--as-needed} \
+        %{!static:%{!static-pie:%x{-zpack-relative-relocs}}}}" && \
     CFLAGS="-O2 -ffunction-sections -fdata-sections" \
     CXXFLAGS="-O2 -ffunction-sections -fdata-sections" \
     LDFLAGS="-L/opt/gcc-deps/lib -static-libgcc -static-libstdc++ -Wl,--gc-sections -Wl,-z,relro,-z,now" \
@@ -53,6 +55,19 @@ RUN make -j$(nproc) \
         GOCFLAGS_FOR_TARGET="-O2 -fPIC" \
         SELFTEST_TARGETS=
 RUN make install DESTDIR=/src/target SELFTEST_TARGETS=
+
+RUN cxx=',c++|,c++-header|,c++-system-header|,c++-user-header|,c++-system-module' && \
+    c_family=",c|,c-header|${cxx}" && \
+    fortify='%{O*:%{!O0:%{!D_FORTIFY_SOURCE*:%{!U_FORTIFY_SOURCE:-D_FORTIFY_SOURCE=3}}}}' && \
+    assertions='%{!D_GLIBCXX_ASSERTIONS*:%{!U_GLIBCXX_ASSERTIONS:-D_GLIBCXX_ASSERTIONS}}' && \
+    format='%{!Wno-format:%{!Wformat=0:%{!Wformat=*:-Wformat} %{!Wno-format-security:-Wformat-security}}}' && \
+    printf '%s\n' \
+        '*cpp:' \
+        "+ %{${c_family}:${fortify}} %{${cxx}:${assertions}}" \
+        '' \
+        '*cc1:' \
+        "+ %{${c_family}|,cpp-output|,c++-cpp-output:${format}}" \
+        '' > "/src/target/usr/lib/gcc/$(gcc/xgcc -dumpmachine)/$(gcc/xgcc -dumpfullversion)/specs"
 
 RUN rm -rf \
     /src/target/usr/share/doc \
