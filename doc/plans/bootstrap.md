@@ -61,11 +61,11 @@ NELL определяет зависимости по ссылкам на обр
 ### Временные инструменты
 
 Архивы распаковываются до начала сборки в `scratch`. M2-Mesoplanet
-собирает simple-patch. TinyCC собирает первый GNU make, с помощью которого
-собираются GNU patch, sed, Coreutils и первая оболочка Bash.
+собирает simple-patch. TinyCC 0.9.26 собирает GNU patch напрямую. Затем
+TinyCC 0.9.27 собирает первый GNU make для sed, Coreutils и Bash.
 Патчи профиля хранятся в `debian/patches/` и применяются в `03_bin.Dockerfile`.
 До сборки GNU patch используется simple-patch с парами `.before` и `.after`.
-С профиля 22 применяется GNU patch с файлом `_build.patch`.
+С профиля 20 применяется GNU patch с файлом `_build.patch`.
 Профиль Nyacc загружает собственный архив и запускает генератор таблиц
 с помощью GNU Mes. MesCC получает таблицы из Nyacc и шаблон `mescc.scm.in`
 из исходного образа GNU Mes. Профили после Bash используют оболочку и make.
@@ -76,7 +76,7 @@ NELL определяет зависимости по ссылкам на обр
 
 | Инструменты | Где используются |
 | --- | --- |
-| make, patch | Первый make собирает patch. Сценарии Coreutils, Bash, musl и GCC применяют патчи к исходникам. |
+| make, patch | GNU patch применяет изменения начиная с TinyCC 0.9.27. Первый make собирает sed, Coreutils и Bash. |
 | sh, grep, sed | Настройка musl и Binutils, выполнение сгенерированных правил make. |
 | gawk | Настройка Binutils и генерация параметров GCC. Для TinyCC в eval.c нужны целочисленные операнды инкремента и декремента. |
 | as, ld, ar, ranlib | Сборка объектных файлов, компоновка программ и создание статических библиотек. |
@@ -109,7 +109,7 @@ NELL определяет зависимости по ссылкам на обр
 
 - [ ] 1. Пересобрать декодер и инструменты Stage0 для AMD64.
 - [ ] 2. Собрать GNU Mes, заново получить таблицы Nyacc и собрать библиотеки MesCC.
-- [ ] 3. Скомпилировать TinyCC через MesCC, завершить его самосборку и получить первые GNU make и оболочку.
+- [ ] 3. Скомпилировать TinyCC через MesCC, собрать GNU patch, затем TinyCC 0.9.27, GNU make и оболочку.
 - [ ] 4. Собрать сокращённую musl, перевести на неё TinyCC, собрать M4 и собрать семь утилит Binutils. Проверить исполняемые файлы ELF.
 - [ ] 5. Собрать GCC на C, затем полную musl. Однократно собрать GMP, MPFR и MPC для этой платформы.
 - [ ] 6. Получить G++ и затем компилятор C++14. Собрать GCC 15.2.0 с помощью GCC 9.5.0 за один проход. Собрать примеры на C и C++ итоговыми инструментами и проверить, что им не нужен динамический загрузчик.
@@ -142,17 +142,17 @@ NELL определяет зависимости по ссылкам на обр
 | [16-bs-nyacc](../../nell/bootstrap/16-bs-nyacc/03_bin.Dockerfile) | `1.00.2-lb1` | [Синтаксический анализ C в MesCC](../../nell/bootstrap/16-bs-nyacc/ADR.md) | `15-bs-mes` |
 | [17-bs-mescc](../../nell/bootstrap/17-bs-mescc/03_bin.Dockerfile) | `0.28` | [Компилятор MesCC и среда выполнения для AMD64](../../nell/bootstrap/17-bs-mescc/ADR.md) | `15-bs-mes`, `16-bs-nyacc` |
 | [18-bs-tcc-0.9.26](../../nell/bootstrap/18-bs-tcc-0.9.26/03_bin.Dockerfile) | `0.9.26` | [Первый самокомпилируемый TinyCC](../../nell/bootstrap/18-bs-tcc-0.9.26/ADR.md) | `15-bs-mes`, `17-bs-mescc`, `14-bs-simple-patch` |
-| [19-bs-tcc-0.9.27-mes](../../nell/bootstrap/19-bs-tcc-0.9.27-mes/03_bin.Dockerfile) | `0.9.27` | [TinyCC с библиотекой C из Mes](../../nell/bootstrap/19-bs-tcc-0.9.27-mes/ADR.md) | `15-bs-mes`, `14-bs-simple-patch`, `18-bs-tcc-0.9.26` |
-| [20-bs-make](../../nell/bootstrap/20-bs-make/03_bin.Dockerfile) | `3.82` | [Первый GNU make](../../nell/bootstrap/20-bs-make/ADR.md) | `19-bs-tcc-0.9.27-mes` |
-| [21-bs-patch](../../nell/bootstrap/21-bs-patch/03_bin.Dockerfile) | `2.5.9` | [Поддержка патчей в формате unified diff](../../nell/bootstrap/21-bs-patch/ADR.md) | `20-bs-make`, `14-bs-simple-patch` |
-| [22-bs-sed](../../nell/bootstrap/22-bs-sed/03_bin.Dockerfile) | `4.0.9` | [Потоковая обработка текста в configure](../../nell/bootstrap/22-bs-sed/ADR.md) | `21-bs-patch`, `14-bs-simple-patch` |
+| [19-bs-patch](../../nell/bootstrap/19-bs-patch/03_bin.Dockerfile) | `2.5.9` | [Поддержка патчей в формате unified diff](../../nell/bootstrap/19-bs-patch/ADR.md) | `18-bs-tcc-0.9.26` |
+| [20-bs-tcc-0.9.27-mes](../../nell/bootstrap/20-bs-tcc-0.9.27-mes/03_bin.Dockerfile) | `0.9.27` | [TinyCC с библиотекой C из Mes](../../nell/bootstrap/20-bs-tcc-0.9.27-mes/ADR.md) | `15-bs-mes`, `14-bs-simple-patch`, `19-bs-patch` |
+| [21-bs-make](../../nell/bootstrap/21-bs-make/03_bin.Dockerfile) | `3.82` | [Первый GNU make](../../nell/bootstrap/21-bs-make/ADR.md) | `20-bs-tcc-0.9.27-mes` |
+| [22-bs-sed](../../nell/bootstrap/22-bs-sed/03_bin.Dockerfile) | `4.0.9` | [Потоковая обработка текста в configure](../../nell/bootstrap/22-bs-sed/ADR.md) | `21-bs-make`, `14-bs-simple-patch` |
 | [23-bs-coreutils](../../nell/bootstrap/23-bs-coreutils/03_bin.Dockerfile) | `5.0` | [Внешние команды для make и configure](../../nell/bootstrap/23-bs-coreutils/ADR.md) | `22-bs-sed`, `14-bs-simple-patch` |
 | [24-bs-bash](../../nell/bootstrap/24-bs-bash/03_bin.Dockerfile) | `2.05b` | [Оболочка для configure и Makefile](../../nell/bootstrap/24-bs-bash/ADR.md) | `23-bs-coreutils`, `14-bs-simple-patch` |
 | [25-bs-grep](../../nell/bootstrap/25-bs-grep/03_bin.Dockerfile) | `2.4` | [Поиск строк в проверках configure](../../nell/bootstrap/25-bs-grep/ADR.md) | `24-bs-bash`, `14-bs-simple-patch` |
 | [26-bs-gawk](../../nell/bootstrap/26-bs-gawk/03_bin.Dockerfile) | `3.0.4` | [Обработка параметров GCC средствами awk](../../nell/bootstrap/26-bs-gawk/ADR.md) | `25-bs-grep`, `14-bs-simple-patch` |
 | [27-bs-diffutils](../../nell/bootstrap/27-bs-diffutils/03_bin.Dockerfile) | `2.7` | [Проверки при настройке GCC](../../nell/bootstrap/27-bs-diffutils/ADR.md) | `26-bs-gawk`, `14-bs-simple-patch` |
 | [28-bs-musl-1.1.24](../../nell/bootstrap/28-bs-musl-1.1.24/03_bin.Dockerfile) | `1.1.24` | [Промежуточная библиотека musl для TinyCC](../../nell/bootstrap/28-bs-musl-1.1.24/ADR.md) | `27-bs-diffutils`, `14-bs-simple-patch` |
-| [29-bs-tcc-0.9.27-musl](../../nell/bootstrap/29-bs-tcc-0.9.27-musl/03_bin.Dockerfile) | `0.9.27` | [Пересборка самого TinyCC с musl](../../nell/bootstrap/29-bs-tcc-0.9.27-musl/ADR.md) | `28-bs-musl-1.1.24`, `19-bs-tcc-0.9.27-mes` |
+| [29-bs-tcc-0.9.27-musl](../../nell/bootstrap/29-bs-tcc-0.9.27-musl/03_bin.Dockerfile) | `0.9.27` | [Пересборка самого TinyCC с musl](../../nell/bootstrap/29-bs-tcc-0.9.27-musl/ADR.md) | `28-bs-musl-1.1.24`, `20-bs-tcc-0.9.27-mes` |
 | [30-bs-m4](../../nell/bootstrap/30-bs-m4/03_bin.Dockerfile) | `1.4.7` | [Макропроцессор для GMP](../../nell/bootstrap/30-bs-m4/ADR.md) | `14-bs-simple-patch`, `29-bs-tcc-0.9.27-musl` |
 | [31-bs-binutils](../../nell/bootstrap/31-bs-binutils/03_bin.Dockerfile) | `2.30` | [Ассемблер и компоновщик GNU для GCC](../../nell/bootstrap/31-bs-binutils/ADR.md) | `30-bs-m4` |
 | [32-bs-gcc-4.0.4](../../nell/bootstrap/32-bs-gcc-4.0.4/03_bin.Dockerfile) | `4.0.4` | [Первый GCC на C](../../nell/bootstrap/32-bs-gcc-4.0.4/ADR.md) | `31-bs-binutils`, `30-bs-m4` |
@@ -170,7 +170,7 @@ NELL определяет зависимости по ссылкам на обр
 
 | Проверка | Ожидаемый результат | Фактический результат |
 | --- | --- | --- |
-| Регистрация в Makefile и разрешение зависимостей | Доступны все профили с согласованными версиями | Проверены 39 целей. В графе 70 прямых связей и 38 предшественников `39-bs-gcc-15.2.0`. После нумерации сверены списки зависимостей всех целей. |
+| Регистрация в Makefile и разрешение зависимостей | Доступны все профили с согласованными версиями | Проверены 39 целей. В графе 69 прямых связей и 38 предшественников `39-bs-gcc-15.2.0`. После нумерации сверены списки зависимостей всех целей. |
 | Stage0 в отдельном чистом chroot x86_64 для каждого профиля | На входе из исполняемых файлов только декодер | Инструменты AMD64 собраны из локальных архивов с применением команд распаковки из этапа получения исходников. |
 | Mes и Nyacc | Заново получить таблицы синтаксического анализа | В chroot созданы восемь файлов Nyacc. |
 | MesCC | Получить версию и архитектуру из GNU Mes | Без патча запуск прерывается на неопределённой %arch. С сокращённым патчем MesCC сообщил версию 0.28. Пересобранные библиотеки совпали с предыдущими. |
@@ -184,6 +184,7 @@ NELL определяет зависимости по ссылкам на обр
 | Временные утилиты | Определить потребителей и исключить лишние сборки | В chroot отслеживались обращения к файлам в каталогах инструментов. Stage0 пересобран без get_machine, wrap и replace. Binutils собран без настройки gprof и intl. Без true прерывалась сборка musl, без echo — установка GMP. GCC 4.0.4 установил заголовки через cp и собрал статическую программу на C без tar. |
 | Настройка GCC 4.7.4 | Проверить ассемблер и определение зависимостей libcpp | Без diff проверка ассемблера возвращала buggy, с diff — yes. После замены putenv в Coreutils библиотека libcpp выбрала gcc3. Исправленный awk сгенерировал TARGET_USE_FANCY_MATH_387. Полная сборка C++ не проверена. |
 | Математические библиотеки | Скомпилировать и скомпоновать временными инструментами | MPFR определила оба формата чисел с плавающей точкой AMD64 без переопределения значений кеша. Статическая программа с MPC подтвердила равенство (3 + 4i)² = −7 + 24i. При статической установке Libtool выдал предупреждения об ldconfig, установка завершилась. |
+| Перенос GNU patch | Собрать patch до make и применить изменения TinyCC 0.9.27 | В chroot TinyCC 0.9.26 собрал GNU patch 2.5.9. После применения _build.patch все девять файлов совпали с результатом прежних правок. Собраны TinyCC 0.9.27, make, sed, Coreutils и Bash. |
 | Применение патчей | Патчи применяются к выбранным исходникам | Проверено применение локальных патчей через simple-patch и GNU patch, в том числе для всех четырёх выпусков GCC. |
 | GCC 15.2.0 за один проход | Исключить повторную сборку и сравнение | Локально выполнен configure с системным компилятором и ранее собранными GMP, MPFR и MPC. В сгенерированном Makefile цель all вызывает all-host и all-target. Полная сборка не выполнялась. |
 | Сборка OCI и воспроизводимость | Все этапы прошли приёмку | Не выполнялась. Локальные проверки проходили в chroot без частного реестра и Kaniko. |

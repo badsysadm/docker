@@ -1,5 +1,0 @@
-typedef struct
-{
-  long __bp;
-  long __pc;
-  long __sp;

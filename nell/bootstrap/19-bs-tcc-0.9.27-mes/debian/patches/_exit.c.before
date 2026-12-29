@@ -1,5 +1,0 @@
-       "syscall \n\t"
-       : // no outputs "=" (r)
-       : "rm" (code)
-       );
-  // not reached

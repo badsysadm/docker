@@ -13,9 +13,7 @@ FROM scratch
 COPY --from=fetch /tmp/lb/steps/simple-patch-1.0/src/ /src/steps/simple-patch-1.0/src/
 COPY --from=fetch /tmp/lb/steps/mes-0.28/files/ /src/steps/mes-0.28/files/
 COPY --from=fetch /tmp/lb/steps/tcc-0.9.26/simple-patches/ /src/steps/tcc-0.9.26/simple-patches/
-COPY --from=fetch /tmp/lb/steps/tcc-0.9.27/simple-patches/ /src/steps/tcc-0.9.27/simple-patches/
 COPY --from=fetch /tmp/lb/steps/tcc-0.9.27/patches/ /src/steps/tcc-0.9.27/patches/
-COPY --from=fetch /tmp/lb/steps/patch-2.5.9/mk/ /src/steps/patch-2.5.9/mk/
 COPY --from=fetch /tmp/lb/steps/sed-4.0.9/mk/ /src/steps/sed-4.0.9/mk/
 COPY --from=fetch /tmp/lb/steps/coreutils-5.0/mk/ /src/steps/coreutils-5.0/mk/
 COPY --from=fetch /tmp/lb/steps/coreutils-5.0/patches/ /src/steps/coreutils-5.0/patches/

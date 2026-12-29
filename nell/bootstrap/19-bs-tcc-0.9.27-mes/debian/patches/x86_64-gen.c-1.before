@@ -1,5 +1,0 @@
-        );
-#endif
-    greloca(cur_text_section, sym, ind, R_X86_64_GOTPCREL, -4);
-    gen_le32(0);
-    if (c) {

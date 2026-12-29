@@ -1,5 +1,0 @@
-#endif
-
-#if __i386__ || __x86_64__
-struct sigaction
-{

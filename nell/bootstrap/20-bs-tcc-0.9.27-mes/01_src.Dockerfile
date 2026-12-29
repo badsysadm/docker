@@ -1,5 +1,5 @@
 ARG REGISTRY=oci.badsysadm.local:80
-ARG NAME=19-bs-tcc-0.9.27-mes
+ARG NAME=20-bs-tcc-0.9.27-mes
 ARG VERSION=0.9.27
 
 FROM ${REGISTRY}/src/bootstrap/14-bs-simple-patch:1.0 AS recipes

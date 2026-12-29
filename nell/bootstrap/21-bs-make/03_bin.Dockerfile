@@ -1,5 +1,5 @@
 ARG REGISTRY=oci.badsysadm.local:80
-ARG NAME=20-bs-make
+ARG NAME=21-bs-make
 ARG VERSION=3.82
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
