@@ -92,7 +92,6 @@ LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Build Stage0 tools for GNU Mes on AMD64"
 
 COPY --from=build /AMD64/bin/M1 /target/usr/bin/M1
-COPY --from=build /AMD64/bin/M2-Mesoplanet /target/usr/bin/M2-Mesoplanet
 COPY --from=build /AMD64/bin/M2-Planet /target/usr/bin/M2-Planet
 COPY --from=build /AMD64/bin/blood-elf /target/usr/bin/blood-elf
 COPY --from=build /AMD64/bin/catm /target/usr/bin/catm
@@ -101,4 +100,3 @@ COPY --from=build /AMD64/bin/cp /target/usr/bin/cp
 COPY --from=build /AMD64/bin/hex2 /target/usr/bin/hex2
 COPY --from=build /AMD64/bin/mkdir /target/usr/bin/mkdir
 COPY --from=build /AMD64/bin/rm /target/usr/bin/rm
-COPY --from=build /M2libc/ /target/M2libc/

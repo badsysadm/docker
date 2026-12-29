@@ -1,0 +1,6 @@
+(define (run program . args)
+  (let ((status (apply system* program args)))
+    (unless (zero? status)
+      (write (cons program args) (current-error-port))
+      (newline (current-error-port))
+      (exit 1))))

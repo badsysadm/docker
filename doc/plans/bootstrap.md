@@ -46,14 +46,18 @@ Linux предоставляет интерфейс системных вызо�
 NELL определяет зависимости по ссылкам на образы. У каждого профиля есть
 образы исходников, зависимостей и результата сборки. Разные проходы получают
 отдельные имена, чтобы избежать совпадений между собой и с профилями
-дистрибутива. В профилях 01–07 Dockerfile запускает программы через `RUN [...]`.
-В профилях 08–12 он запускает `make -j1 -f /src/Makefile`. Каждый профиль
-хранит свои правила в `build/Makefile`. До установки BusyBox команды
-выполняются без оболочки.
+дистрибутива. В профилях 01 и 02 Dockerfile запускает программы напрямую.
+В профилях 03–05 интерпретатор GNU Mes выполняет сценарии Scheme из `build/`.
+Общая процедура `run` передаёт программе список аргументов без обработки
+оболочкой и останавливает сборку при ненулевом статусе.
+В профиле 06 TinyCC собирает GNU make. Профили 07–11 запускают
+`make -j1 -f /src/Makefile` с правилами из `build/Makefile`.
+До установки BusyBox все команды выполняются без оболочки.
+
 При переносе на x86_64 генератор кода TinyCC, стартовые
 объекты и библиотека C должны соблюдать один ABI.
 
-Первые две цифры имени задают один из допустимых порядков сборки от 01 до 20. Для GCC, musl
+Первые две цифры имени задают один из допустимых порядков сборки от 01 до 19. Для GCC, musl
 и TinyCC в имени указана версия, поскольку у них несколько профилей.
 Две сборки TinyCC 0.9.27 различаются библиотекой C. Вариант с Mes обеспечивает
 компиляцию musl и индексацию слабых символов в её архиве. Вариант с musl
@@ -62,8 +66,7 @@ NELL определяет зависимости по ссылкам на обр
 Первый профиль собирает инструменты Stage0 из общего набора исходников.
 Каждая команда выполняется отдельной инструкцией RUN. Начиная с hex0,
 профиль собирает компиляторы, ассемблеры и компоновщики для AMD64.
-В результат входят M1, hex2, blood-elf, M2-Planet, M2-Mesoplanet, catm,
-mkdir, cp, chmod, rm и исходники M2libc.
+В результат входят M1, hex2, blood-elf, M2-Planet, catm, mkdir, cp, chmod и rm.
 
 ### Временные инструменты
 
@@ -72,12 +75,17 @@ mkdir, cp, chmod, rm и исходники M2libc.
 `config.h` из версии Mes. Nyacc использует только результат сборки Mes.
 MesCC запускается через штатный модуль `module/mescc.scm`. Его получает
 профиль MesCC из исходного образа GNU Mes. Вызов обёртки из шаблона не нужен.
-После MesCC компилятор M2-Mesoplanet собирает simple-patch. Его впервые
-вызывает профиль TinyCC 0.9.26 для исправления генератора кода AMD64.
-Патчи профиля хранятся в `debian/patches/` и применяются в `03_bin.Dockerfile`.
-Для simple-patch используются пары `.before` и `.after`. TinyCC 0.9.26 собирает
-GNU make, затем GNU patch. С профиля 09 используется формат unified diff.
-TinyCC 0.9.27 получает готовую Mes libc из профиля 06. Генератор заголовков
+Профиль 05 получает патчи live-bootstrap для TinyCC и GCC. Сценарий
+`build/patch.scm` применяет шесть замен к трём файлам. Пары `.before` и
+`.after` для `x86_64-gen.c` и `_exit.c` хранятся в `debian/patches/`,
+для `tcctools.c` — в исходниках live-bootstrap. Сценарий завершается
+с ошибкой, если исходный фрагмент не найден.
+
+MesCC собирает `tcc-mes`. С его помощью тот же профиль собирает первую
+библиотеку C и TinyCC 0.9.26. Полученный компилятор обновляет библиотеки
+для работы с вещественными числами. Далее TinyCC собирает GNU make и
+GNU patch. С профиля 08 применяется формат unified diff. TinyCC 0.9.27
+получает готовую Mes libc из профиля 05. Генератор заголовков
 musl собирает TinyCC 0.9.26, а саму сокращённую musl — TinyCC 0.9.27. После перехода на musl TinyCC собирает BusyBox.
 Все три выпуска GCC устанавливают заголовки через `install-headers-cp`, поэтому внутри `scratch`
 не приходится собирать gzip, tar и bzip2. Первую оболочку /bin/sh предоставляет ash из BusyBox.
@@ -85,7 +93,7 @@ musl собирает TinyCC 0.9.26, а саму сокращённую musl —
 обрабатывает шаблоны типов и системных вызовов. В BusyBox generate.c
 извлекает из исходников описания команд и параметры для штатного conf.
 Оба генератора остаются в слое сборки. Перед установкой ссылок BusyBox
-удаляются Stage0, Mes, MesCC, simple-patch, TinyCC 0.9.26 и Mes libc.
+удаляются Stage0, Mes, MesCC, TinyCC 0.9.26 и Mes libc.
 
 | Инструменты | Где используются |
 | --- | --- |
@@ -155,22 +163,21 @@ MPC, MPFR и GMP. Для временных GCC отключена генера�
 | [02-bs-mes](../../nell/bootstrap/02-bs-mes/03_bin.Dockerfile) | `0.28` | [Интерпретатор Scheme для MesCC](../../nell/bootstrap/02-bs-mes/ADR.md) | `01-bs-stage0` |
 | [03-bs-nyacc](../../nell/bootstrap/03-bs-nyacc/03_bin.Dockerfile) | `1.00.2-lb1` | [Синтаксический анализ C в MesCC](../../nell/bootstrap/03-bs-nyacc/ADR.md) | `02-bs-mes` |
 | [04-bs-mescc](../../nell/bootstrap/04-bs-mescc/03_bin.Dockerfile) | `0.28` | [Компилятор MesCC и среда выполнения для AMD64](../../nell/bootstrap/04-bs-mescc/ADR.md) | `02-bs-mes`, `03-bs-nyacc` |
-| [05-bs-simple-patch](../../nell/bootstrap/05-bs-simple-patch/03_bin.Dockerfile) | `1.0` | [Применение поправок до появления GNU patch](../../nell/bootstrap/05-bs-simple-patch/ADR.md) | `01-bs-stage0`, `04-bs-mescc` |
-| [06-bs-tcc-0.9.26](../../nell/bootstrap/06-bs-tcc-0.9.26/03_bin.Dockerfile) | `0.9.26` | [Первый самокомпилируемый TinyCC](../../nell/bootstrap/06-bs-tcc-0.9.26/ADR.md) | `02-bs-mes`, `05-bs-simple-patch` |
-| [07-bs-make](../../nell/bootstrap/07-bs-make/03_bin.Dockerfile) | `3.82` | [Первый GNU make](../../nell/bootstrap/07-bs-make/ADR.md) | `06-bs-tcc-0.9.26` |
-| [08-bs-patch](../../nell/bootstrap/08-bs-patch/03_bin.Dockerfile) | `2.5.9` | [Поддержка патчей в формате unified diff](../../nell/bootstrap/08-bs-patch/ADR.md) | `07-bs-make` |
-| [09-bs-tcc-0.9.27-mes](../../nell/bootstrap/09-bs-tcc-0.9.27-mes/03_bin.Dockerfile) | `0.9.27` | [TinyCC с библиотекой C из Mes](../../nell/bootstrap/09-bs-tcc-0.9.27-mes/ADR.md) | `05-bs-simple-patch`, `08-bs-patch` |
-| [10-bs-musl-1.2.5-tcc](../../nell/bootstrap/10-bs-musl-1.2.5-tcc/03_bin.Dockerfile) | `1.2.5` | [Промежуточная библиотека musl для TinyCC](../../nell/bootstrap/10-bs-musl-1.2.5-tcc/ADR.md) | `09-bs-tcc-0.9.27-mes` |
-| [11-bs-tcc-0.9.27-musl](../../nell/bootstrap/11-bs-tcc-0.9.27-musl/03_bin.Dockerfile) | `0.9.27` | [Пересборка самого TinyCC с musl](../../nell/bootstrap/11-bs-tcc-0.9.27-musl/ADR.md) | `09-bs-tcc-0.9.27-mes`, `10-bs-musl-1.2.5-tcc` |
-| [12-bs-busybox](../../nell/bootstrap/12-bs-busybox/03_bin.Dockerfile) | `1.36.1` | [Первая оболочка и утилиты для сборки GCC](../../nell/bootstrap/12-bs-busybox/ADR.md) | `11-bs-tcc-0.9.27-musl` |
-| [13-bs-binutils](../../nell/bootstrap/13-bs-binutils/03_bin.Dockerfile) | `2.30` | [Ассемблер и компоновщик GNU для GCC](../../nell/bootstrap/13-bs-binutils/ADR.md) | `12-bs-busybox` |
-| [14-bs-gmp](../../nell/bootstrap/14-bs-gmp/03_bin.Dockerfile) | `6.2.1` | [Целочисленная арифметика для GCC и MPFR](../../nell/bootstrap/14-bs-gmp/ADR.md) | `12-bs-busybox` |
-| [15-bs-mpfr](../../nell/bootstrap/15-bs-mpfr/03_bin.Dockerfile) | `4.1.0` | [Вещественная арифметика для GCC и MPC](../../nell/bootstrap/15-bs-mpfr/ADR.md) | `14-bs-gmp` |
-| [16-bs-mpc](../../nell/bootstrap/16-bs-mpc/03_bin.Dockerfile) | `1.2.1` | [Комплексная арифметика для GCC](../../nell/bootstrap/16-bs-mpc/ADR.md) | `15-bs-mpfr` |
-| [17-bs-gcc-4.7.4](../../nell/bootstrap/17-bs-gcc-4.7.4/03_bin.Dockerfile) | `4.7.4` | [Первый G++ с помощью компилятора C](../../nell/bootstrap/17-bs-gcc-4.7.4/ADR.md) | `05-bs-simple-patch`, `13-bs-binutils`, `16-bs-mpc` |
-| [18-bs-musl-1.2.5-gcc](../../nell/bootstrap/18-bs-musl-1.2.5-gcc/03_bin.Dockerfile) | `1.2.5` | [Полная статическая musl для конечного компилятора](../../nell/bootstrap/18-bs-musl-1.2.5-gcc/ADR.md) | `10-bs-musl-1.2.5-tcc`, `17-bs-gcc-4.7.4` |
-| [19-bs-gcc-9.5.0](../../nell/bootstrap/19-bs-gcc-9.5.0/03_bin.Dockerfile) | `9.5.0` | [Переход к C++14 для сборки GCC 15](../../nell/bootstrap/19-bs-gcc-9.5.0/ADR.md) | `17-bs-gcc-4.7.4`, `18-bs-musl-1.2.5-gcc` |
-| [20-bs-gcc-15.2.0](../../nell/bootstrap/20-bs-gcc-15.2.0/03_bin.Dockerfile) | `15.2.0` | [Итоговый GCC и G++ для Linux x86_64 с musl](../../nell/bootstrap/20-bs-gcc-15.2.0/ADR.md) | `13-bs-binutils`, `18-bs-musl-1.2.5-gcc`, `19-bs-gcc-9.5.0` |
+| [05-bs-tcc-0.9.26](../../nell/bootstrap/05-bs-tcc-0.9.26/03_bin.Dockerfile) | `0.9.26` | [Первый самокомпилируемый TinyCC](../../nell/bootstrap/05-bs-tcc-0.9.26/ADR.md) | `02-bs-mes`, `04-bs-mescc` |
+| [06-bs-make](../../nell/bootstrap/06-bs-make/03_bin.Dockerfile) | `3.82` | [Первый GNU make](../../nell/bootstrap/06-bs-make/ADR.md) | `05-bs-tcc-0.9.26` |
+| [07-bs-patch](../../nell/bootstrap/07-bs-patch/03_bin.Dockerfile) | `2.5.9` | [Поддержка патчей в формате unified diff](../../nell/bootstrap/07-bs-patch/ADR.md) | `06-bs-make` |
+| [08-bs-tcc-0.9.27-mes](../../nell/bootstrap/08-bs-tcc-0.9.27-mes/03_bin.Dockerfile) | `0.9.27` | [TinyCC с библиотекой C из Mes](../../nell/bootstrap/08-bs-tcc-0.9.27-mes/ADR.md) | `05-bs-tcc-0.9.26`, `07-bs-patch` |
+| [09-bs-musl-1.2.5-tcc](../../nell/bootstrap/09-bs-musl-1.2.5-tcc/03_bin.Dockerfile) | `1.2.5` | [Промежуточная библиотека musl для TinyCC](../../nell/bootstrap/09-bs-musl-1.2.5-tcc/ADR.md) | `08-bs-tcc-0.9.27-mes` |
+| [10-bs-tcc-0.9.27-musl](../../nell/bootstrap/10-bs-tcc-0.9.27-musl/03_bin.Dockerfile) | `0.9.27` | [Пересборка самого TinyCC с musl](../../nell/bootstrap/10-bs-tcc-0.9.27-musl/ADR.md) | `08-bs-tcc-0.9.27-mes`, `09-bs-musl-1.2.5-tcc` |
+| [11-bs-busybox](../../nell/bootstrap/11-bs-busybox/03_bin.Dockerfile) | `1.36.1` | [Первая оболочка и утилиты для сборки GCC](../../nell/bootstrap/11-bs-busybox/ADR.md) | `10-bs-tcc-0.9.27-musl` |
+| [12-bs-binutils](../../nell/bootstrap/12-bs-binutils/03_bin.Dockerfile) | `2.30` | [Ассемблер и компоновщик GNU для GCC](../../nell/bootstrap/12-bs-binutils/ADR.md) | `11-bs-busybox` |
+| [13-bs-gmp](../../nell/bootstrap/13-bs-gmp/03_bin.Dockerfile) | `6.2.1` | [Целочисленная арифметика для GCC и MPFR](../../nell/bootstrap/13-bs-gmp/ADR.md) | `11-bs-busybox` |
+| [14-bs-mpfr](../../nell/bootstrap/14-bs-mpfr/03_bin.Dockerfile) | `4.1.0` | [Вещественная арифметика для GCC и MPC](../../nell/bootstrap/14-bs-mpfr/ADR.md) | `13-bs-gmp` |
+| [15-bs-mpc](../../nell/bootstrap/15-bs-mpc/03_bin.Dockerfile) | `1.2.1` | [Комплексная арифметика для GCC](../../nell/bootstrap/15-bs-mpc/ADR.md) | `14-bs-mpfr` |
+| [16-bs-gcc-4.7.4](../../nell/bootstrap/16-bs-gcc-4.7.4/03_bin.Dockerfile) | `4.7.4` | [Первый G++ с помощью компилятора C](../../nell/bootstrap/16-bs-gcc-4.7.4/ADR.md) | `05-bs-tcc-0.9.26`, `12-bs-binutils`, `15-bs-mpc` |
+| [17-bs-musl-1.2.5-gcc](../../nell/bootstrap/17-bs-musl-1.2.5-gcc/03_bin.Dockerfile) | `1.2.5` | [Полная статическая musl для конечного компилятора](../../nell/bootstrap/17-bs-musl-1.2.5-gcc/ADR.md) | `09-bs-musl-1.2.5-tcc`, `16-bs-gcc-4.7.4` |
+| [18-bs-gcc-9.5.0](../../nell/bootstrap/18-bs-gcc-9.5.0/03_bin.Dockerfile) | `9.5.0` | [Переход к C++14 для сборки GCC 15](../../nell/bootstrap/18-bs-gcc-9.5.0/ADR.md) | `16-bs-gcc-4.7.4`, `17-bs-musl-1.2.5-gcc` |
+| [19-bs-gcc-15.2.0](../../nell/bootstrap/19-bs-gcc-15.2.0/03_bin.Dockerfile) | `15.2.0` | [Итоговый GCC и G++ для Linux x86_64 с musl](../../nell/bootstrap/19-bs-gcc-15.2.0/ADR.md) | `12-bs-binutils`, `17-bs-musl-1.2.5-gcc`, `18-bs-gcc-9.5.0` |
 
 ## Проверка
 
@@ -178,14 +185,15 @@ MPC, MPFR и GMP. Для временных GCC отключена генера�
 
 | Проверка | Ожидаемый результат | Фактический результат |
 | --- | --- | --- |
-| Регистрация в Makefile и разрешение зависимостей | Доступны все профили с согласованными версиями | Проверены 20 целей. В графе 30 прямых связей и 19 предшественников `20-bs-gcc-15.2.0`. После нумерации сверены списки зависимостей всех целей. |
-| Stage0 и simple-patch в chroot x86_64 | Собрать инструменты Stage0 из одного исходного образа и проверить их при сборке simple-patch | Все 56 команд сборки Stage0 выполнены в прежнем порядке. Десять программ, содержимое M2libc и собранный с их помощью simple-patch побайтно совпали с прежними результатами. |
+| Регистрация в Makefile и разрешение зависимостей | Доступны все профили с согласованными версиями | Проверены 19 целей. В графе 28 прямых связей и 18 предшественников `19-bs-gcc-15.2.0`. После нумерации сверены списки зависимостей всех целей. |
+| Stage0 в chroot x86_64 | Собрать инструменты Stage0 из одного исходного образа | Выполнены 56 команд сборки. В следующие профили передаются девять программ. |
+| Правки до GNU patch | Сравнить результат замен на Scheme с предыдущей сборкой | Все три файла после шести замен побайтово совпали с прежними. При двух совпадениях заменено только первое. Для пустого и отсутствующего фрагмента получен код 1. |
 | Mes и Nyacc | Заново получить таблицы синтаксического анализа | В chroot созданы восемь файлов Nyacc. |
-| MesCC | Собрать библиотеки без обёртки | Штатный модуль сообщил версию 0.0. Стартовый объект и библиотеки совпали побайтно с результатом сборки через обёртку. |
+| MesCC | Собрать библиотеки без обёртки | Штатный модуль сообщил версию 0.0. Стартовый объект и библиотеки, собранные по рецепту Scheme, побайтово совпали с прежними. |
 | TinyCC 0.9.26 | Скомпилировать TinyCC с помощью MesCC | Модуль MesCC без обёртки собрал и скомпоновал TinyCC. Полученный компилятор пересобрал TinyCC 0.9.26. |
-| Ранний GNU make | Собрать профили 08–12 без /bin/sh | После сборки make через TinyCC 0.9.26 получены GNU patch и TinyCC 0.9.27 без новой сборки Mes libc в профиле 09. Архив libc.a из musl, TinyCC с musl и BusyBox побайтово совпали с прежними результатами. |
+| Ранний GNU make | Собрать профили 07–11 без /bin/sh | После сборки make через TinyCC 0.9.26 получены GNU patch и TinyCC 0.9.27 без новой сборки Mes libc в профиле 08. Архив libc.a из musl, TinyCC с musl и BusyBox побайтово совпали с прежними результатами. |
 | GNU make и musl | Собрать первую библиотеку без оболочки | GNU make 3.82 собран одним вызовом TinyCC. Получены libc.a, crt1.o, crti.o и crtn.o из musl 1.2.5. Оба заголовка совпали с результатом штатной генерации. |
-| GNU make 4.4.1 без профиля 09 | Собрать musl компилятором TinyCC 0.9.26 | После правок make запустился. TinyCC 0.9.26 отверг параметр массива в `syscall.h`. После исправления объявления компиляция остановилась на отрицательной константе в `__cos.c`. Сохранены профиль 09 и GNU make 3.82. |
+| GNU make 4.4.1 без профиля 08 | Собрать musl компилятором TinyCC 0.9.26 | После правок make запустился. TinyCC 0.9.26 отверг параметр массива в `syscall.h`. После исправления объявления компиляция остановилась на отрицательной константе в `__cos.c`. Сохранены профиль 08 и GNU make 3.82. |
 | Первая оболочка | Собрать BusyBox | TinyCC пересобран с musl 1.2.5. Получен статический BusyBox с 33 командами. Удалена wc, которая требовалась для проверки M4. Добавлены pwd для Makefile и find для Libtool. |
 | Binutils 2.30 | Проверить сборку без M4 | После удаления ранних инструментов из образа BusyBox собраны as, ld, ar, ranlib, nm, objdump и readelf. |
 | Математические библиотеки | Собрать без Binutils, GCC и M4 | В GMP, MPFR и MPC получены 515, 241 и 82 объекта соответственно. TinyCC сокращает длинные имена членов архива. После линковки каждого архива целиком через GNU ld с `-r --whole-archive` результаты побайтово совпали с контрольными. |
