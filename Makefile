@@ -177,9 +177,9 @@ buildbot: version ?= 4.3.0
 23-bs-coreutils 24-bs-bash 25-bs-grep: section = bootstrap
 26-bs-gawk 27-bs-diffutils 28-bs-musl-1.1.24: section = bootstrap
 29-bs-tcc-0.9.27-musl 30-bs-m4 31-bs-binutils: section = bootstrap
-32-bs-gcc-4.0.4 33-bs-musl-1.2.5 34-bs-findutils: section = bootstrap
-35-bs-gmp 36-bs-mpfr 37-bs-mpc: section = bootstrap
-38-bs-gcc-4.7.4 39-bs-gcc-9.5.0 40-bs-gcc-15.2.0: section = bootstrap
+32-bs-gcc-4.0.4 33-bs-musl-1.2.5: section = bootstrap
+34-bs-gmp 35-bs-mpfr 36-bs-mpc: section = bootstrap
+37-bs-gcc-4.7.4 38-bs-gcc-9.5.0 39-bs-gcc-15.2.0: section = bootstrap
 
 01-bs-hex0: version ?= 45d90f5955b6907dc6cdea9ebafce558359edcd3
 02-bs-hex1: version ?= 45d90f5955b6907dc6cdea9ebafce558359edcd3
@@ -214,13 +214,12 @@ buildbot: version ?= 4.3.0
 31-bs-binutils: version ?= 2.30
 32-bs-gcc-4.0.4: version ?= 4.0.4
 33-bs-musl-1.2.5: version ?= 1.2.5
-34-bs-findutils: version ?= 4.2.33
-35-bs-gmp: version ?= 6.2.1
-36-bs-mpfr: version ?= 4.1.0
-37-bs-mpc: version ?= 1.2.1
-38-bs-gcc-4.7.4: version ?= 4.7.4
-39-bs-gcc-9.5.0: version ?= 9.5.0
-40-bs-gcc-15.2.0: version ?= 15.2.0
+34-bs-gmp: version ?= 6.2.1
+35-bs-mpfr: version ?= 4.1.0
+36-bs-mpc: version ?= 1.2.1
+37-bs-gcc-4.7.4: version ?= 4.7.4
+38-bs-gcc-9.5.0: version ?= 9.5.0
+39-bs-gcc-15.2.0: version ?= 15.2.0
 
 include mk/core.mk
 include mk/bs.mk

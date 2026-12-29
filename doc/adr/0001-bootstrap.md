@@ -53,4 +53,4 @@ MesCC и TinyCC. До сборки Bash запускать программы н
 - [Правила сборки NELL](../../nell/README.md)
 - [План начальной сборки](../plans/bootstrap.md)
 - [Первый исполняемый файл](../../nell/bootstrap/01-bs-hex0/03_bin.Dockerfile)
-- [Итоговый компилятор](../../nell/bootstrap/40-bs-gcc-15.2.0/03_bin.Dockerfile)
+- [Итоговый компилятор](../../nell/bootstrap/39-bs-gcc-15.2.0/03_bin.Dockerfile)

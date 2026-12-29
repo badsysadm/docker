@@ -1,6 +1,0 @@
-(define %prefix (or (getenv "MES_PREFIX")
-                      (if (string-prefix? "@prefix" "@prefix@")
-                          ""
-                          "@prefix@")))
-
-(define %includedir (or (getenv "includedir")

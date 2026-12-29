@@ -94,70 +94,25 @@ RUN ["/usr/bin/tcc-mes", "-c", "-D", "HAVE_CONFIG_H=1", "-I", "include", "-I", "
 RUN ["/usr/bin/tcc-mes", "-ar", "cr", "/usr/lib/mes/libgetopt.a", "getopt.o"]
 
 WORKDIR /steps/tcc-0.9.26/build/tcc-0.9.26-1147-gee75a10c
-RUN ["/usr/bin/tcc-mes", "-g", "-v", "-static", "-o", "tcc-boot0", "-D", "BOOTSTRAP=1", "-D", "HAVE_FLOAT=1", "-D", \
+RUN ["/usr/bin/tcc-mes", "-g", "-v", "-static", "-o", "tcc", "-D", "BOOTSTRAP=1", "-D", "HAVE_FLOAT=1", "-D", \
     "HAVE_BITFIELD=1", "-D", "HAVE_LONG_LONG=1", "-D", "HAVE_SETJMP=1", "-I", ".", "-I", "/usr/include/mes", "-D", \
     "TCC_TARGET_X86_64=1", "-D", "CONFIG_TCCDIR=\"/usr/lib/mes/tcc\"", "-D", "CONFIG_TCC_CRTPREFIX=\"/usr/lib/mes\"", \
     "-D", "CONFIG_TCC_ELFINTERP=\"/mes/loader\"", "-D", "CONFIG_TCC_LIBPATHS=\"/usr/lib/mes:/usr/lib/mes/tcc\"", "-D", \
     "CONFIG_TCC_SYSINCLUDEPATHS=\"/usr/include/mes\"", "-D", "TCC_LIBGCC=\"/usr/lib/mes/libc.a\"", "-D", \
     "TCC_LIBTCC1=\"libtcc1.a\"", "-D", "CONFIG_TCCBOOT=1", "-D", "CONFIG_TCC_STATIC=1", "-D", "CONFIG_USE_LIBGCC=1", \
     "-D", "TCC_VERSION=\"0.9.26\"", "-D", "ONE_SOURCE=1", "-L", ".", "-L", "/usr/lib/mes", "tcc.c"]
-RUN ["/usr/bin/cp", "tcc-boot0", "/usr/bin/"]
-RUN ["/usr/bin/chmod", "755", "/usr/bin/tcc-boot0"]
-
-WORKDIR /steps/tcc-0.9.26/build/mes-0.28
-RUN ["/usr/bin/tcc-boot0", "-c", "-D", "HAVE_CONFIG_H=1", "-I", "include", "-I", "include/linux/x86_64", "-o", "/usr/lib/mes/crt1.o", "lib/linux/x86_64-mes-gcc/crt1.c"]
-RUN ["/usr/bin/tcc-boot0", "-c", "-D", "HAVE_CONFIG_H=1", "-D", "HAVE_LONG_LONG=1", "-D", "HAVE_FLOAT=1", "-I", "include", "-I", "include/linux/x86_64", "-o", "libtcc1.o", "lib/libtcc1.c"]
-RUN ["/usr/bin/tcc-boot0", "-c", "-D", "TCC_TARGET_X86_64=1", "-o", "va.o", "../tcc-0.9.26-1147-gee75a10c/lib/va_list.c"]
-RUN ["/usr/bin/tcc-boot0", "-ar", "cr", "/usr/lib/mes/tcc/libtcc1.a", "libtcc1.o", "va.o"]
-RUN ["/usr/bin/tcc-boot0", "-c", "-D", "HAVE_CONFIG_H=1", "-I", "include", "-I", "include/linux/x86_64", "-o", "unified-libc.o", "unified-libc.c"]
-RUN ["/usr/bin/tcc-boot0", "-ar", "cr", "/usr/lib/mes/libc.a", "unified-libc.o"]
-
-WORKDIR /steps/tcc-0.9.26/build/tcc-0.9.26-1147-gee75a10c
-RUN ["/usr/bin/tcc-boot0", "-g", "-v", "-static", "-o", "tcc-boot1", "-D", "BOOTSTRAP=1", "-D", "HAVE_FLOAT=1", "-D", \
-    "HAVE_BITFIELD=1", "-D", "HAVE_LONG_LONG=1", "-D", "HAVE_SETJMP=1", "-I", ".", "-I", "/usr/include/mes", "-D", \
-    "TCC_TARGET_X86_64=1", "-D", "CONFIG_TCCDIR=\"/usr/lib/mes/tcc\"", "-D", "CONFIG_TCC_CRTPREFIX=\"/usr/lib/mes\"", \
-    "-D", "CONFIG_TCC_ELFINTERP=\"/mes/loader\"", "-D", "CONFIG_TCC_LIBPATHS=\"/usr/lib/mes:/usr/lib/mes/tcc\"", "-D", \
-    "CONFIG_TCC_SYSINCLUDEPATHS=\"/usr/include/mes\"", "-D", "TCC_LIBGCC=\"/usr/lib/mes/libc.a\"", "-D", \
-    "TCC_LIBTCC1=\"libtcc1.a\"", "-D", "CONFIG_TCCBOOT=1", "-D", "CONFIG_TCC_STATIC=1", "-D", "CONFIG_USE_LIBGCC=1", \
-    "-D", "TCC_VERSION=\"0.9.26\"", "-D", "ONE_SOURCE=1", "-L", ".", "tcc.c"]
-RUN ["/usr/bin/cp", "tcc-boot1", "/usr/bin"]
-RUN ["/usr/bin/chmod", "755", "/usr/bin/tcc-boot1"]
-
-WORKDIR /steps/tcc-0.9.26/build/mes-0.28
-RUN ["/usr/bin/tcc-boot1", "-c", "-D", "HAVE_CONFIG_H=1", "-I", "include", "-I", "include/linux/x86_64", "-o", "/usr/lib/mes/crt1.o", "lib/linux/x86_64-mes-gcc/crt1.c"]
-RUN ["/usr/bin/tcc-boot1", "-c", "-D", "HAVE_CONFIG_H=1", "-D", "HAVE_LONG_LONG=1", "-D", "HAVE_FLOAT=1", "-I", "include", "-I", "include/linux/x86_64", "-o", "libtcc1.o", "lib/libtcc1.c"]
-RUN ["/usr/bin/tcc-boot1", "-c", "-D", "TCC_TARGET_X86_64=1", "-o", "va.o", "../tcc-0.9.26-1147-gee75a10c/lib/va_list.c"]
-RUN ["/usr/bin/tcc-boot1", "-ar", "cr", "/usr/lib/mes/tcc/libtcc1.a", "libtcc1.o", "va.o"]
-RUN ["/usr/bin/tcc-boot1", "-c", "-D", "HAVE_CONFIG_H=1", "-I", "include", "-I", "include/linux/x86_64", "-o", "unified-libc.o", "unified-libc.c"]
-RUN ["/usr/bin/tcc-boot1", "-ar", "cr", "/usr/lib/mes/libc.a", "unified-libc.o"]
-
-WORKDIR /steps/tcc-0.9.26/build/tcc-0.9.26-1147-gee75a10c
-RUN ["/usr/bin/tcc-boot1", "-g", "-v", "-static", "-o", "tcc-boot2", "-D", "BOOTSTRAP=1", "-D", "HAVE_BITFIELD=1", "-D", \
-    "HAVE_FLOAT=1", "-D", "HAVE_LONG_LONG=1", "-D", "HAVE_SETJMP=1", "-I", ".", "-I", "/usr/include/mes", "-D", \
-    "TCC_TARGET_X86_64=1", "-D", "CONFIG_TCCDIR=\"/usr/lib/mes/tcc\"", "-D", "CONFIG_TCC_CRTPREFIX=\"/usr/lib/mes\"", \
-    "-D", "CONFIG_TCC_ELFINTERP=\"/mes/loader\"", "-D", "CONFIG_TCC_LIBPATHS=\"/usr/lib/mes:/usr/lib/mes/tcc\"", "-D", \
-    "CONFIG_TCC_SYSINCLUDEPATHS=\"/usr/include/mes\"", "-D", "TCC_LIBGCC=\"/usr/lib/mes/libc.a\"", "-D", \
-    "TCC_LIBTCC1=\"libtcc1.a\"", "-D", "CONFIG_TCCBOOT=1", "-D", "CONFIG_TCC_STATIC=1", "-D", "CONFIG_USE_LIBGCC=1", \
-    "-D", "TCC_VERSION=\"0.9.26\"", "-D", "ONE_SOURCE=1", "-L", ".", "tcc.c"]
-RUN ["/usr/bin/cp", "tcc-boot2", "/usr/bin"]
-RUN ["/usr/bin/chmod", "755", "/usr/bin/tcc-boot2"]
-
-WORKDIR /steps/tcc-0.9.26/build/mes-0.28
-RUN ["/usr/bin/tcc-boot2", "-c", "-D", "HAVE_CONFIG_H=1", "-I", "include", "-I", "include/linux/x86_64", "-o", "/usr/lib/mes/crt1.o", "lib/linux/x86_64-mes-gcc/crt1.c"]
-RUN ["/usr/bin/tcc-boot2", "-c", "-D", "HAVE_CONFIG_H=1", "-D", "HAVE_LONG_LONG=1", "-D", "HAVE_FLOAT=1", "-I", "include", "-I", "include/linux/x86_64", "-o", "libtcc1.o", "lib/libtcc1.c"]
-RUN ["/usr/bin/tcc-boot2", "-c", "-D", "TCC_TARGET_X86_64=1", "-o", "va.o", "../tcc-0.9.26-1147-gee75a10c/lib/va_list.c"]
-RUN ["/usr/bin/tcc-boot2", "-ar", "cr", "/usr/lib/mes/tcc/libtcc1.a", "libtcc1.o", "va.o"]
-RUN ["/usr/bin/tcc-boot2", "-c", "-D", "HAVE_CONFIG_H=1", "-I", "include", "-I", "include/linux/x86_64", "-o", "unified-libc.o", "unified-libc.c"]
-RUN ["/usr/bin/tcc-boot2", "-ar", "cr", "/usr/lib/mes/libc.a", "unified-libc.o"]
-
-WORKDIR /steps/tcc-0.9.26/build/tcc-0.9.26-1147-gee75a10c
-RUN ["/usr/bin/cp", "/usr/bin/tcc-boot2", "/usr/bin/tcc"]
+RUN ["/usr/bin/cp", "tcc", "/usr/bin/tcc"]
 RUN ["/usr/bin/chmod", "755", "/usr/bin/tcc"]
-RUN ["/usr/bin/rm", "/usr/bin/tcc-boot2"]
+
+WORKDIR /steps/tcc-0.9.26/build/mes-0.28
+RUN ["/usr/bin/tcc", "-c", "-D", "HAVE_CONFIG_H=1", "-I", "include", "-I", "include/linux/x86_64", "-o", "/usr/lib/mes/crt1.o", "lib/linux/x86_64-mes-gcc/crt1.c"]
+RUN ["/usr/bin/tcc", "-c", "-D", "HAVE_CONFIG_H=1", "-D", "HAVE_LONG_LONG=1", "-D", "HAVE_FLOAT=1", "-I", "include", "-I", "include/linux/x86_64", "-o", "libtcc1.o", "lib/libtcc1.c"]
+RUN ["/usr/bin/tcc", "-c", "-D", "TCC_TARGET_X86_64=1", "-o", "va.o", "../tcc-0.9.26-1147-gee75a10c/lib/va_list.c"]
+RUN ["/usr/bin/tcc", "-ar", "cr", "/usr/lib/mes/tcc/libtcc1.a", "libtcc1.o", "va.o"]
+RUN ["/usr/bin/tcc", "-c", "-D", "HAVE_CONFIG_H=1", "-I", "include", "-I", "include/linux/x86_64", "-o", "unified-libc.o", "unified-libc.c"]
+RUN ["/usr/bin/tcc", "-ar", "cr", "/usr/lib/mes/libc.a", "unified-libc.o"]
 RUN ["/usr/bin/cp", "/usr/bin/tcc", "/usr/bin/tcc-0.9.26"]
 RUN ["/usr/bin/chmod", "755", "/usr/bin/tcc-0.9.26"]
-
-WORKDIR /steps/tcc-0.9.26/build/mes-0.28
 RUN ["/usr/bin/tcc", "-c", "-D", "HAVE_CONFIG_H=1", "-I", "include", "-I", "include/linux/x86_64", "lib/posix/getopt.c"]
 RUN ["/usr/bin/tcc", "-ar", "cr", "/usr/lib/mes/libgetopt.a", "getopt.o"]
 

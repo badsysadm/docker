@@ -4,8 +4,7 @@ ARG VERSION=0.28
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 COPY debian/patches /src/patches/
-RUN ["/usr/bin/simple-patch", "/mescc.scm.in", "/src/patches/mescc.scm.in-1.before", "/src/patches/mescc.scm.in-1.after"]
-RUN ["/usr/bin/simple-patch", "/mescc.scm.in", "/src/patches/mescc.scm.in-2.before", "/src/patches/mescc.scm.in-2.after"]
+RUN ["/usr/bin/simple-patch", "/mescc.scm.in", "/src/patches/mescc.scm.in.before", "/src/patches/mescc.scm.in.after"]
 
 ENV PATH=/usr/bin TMPDIR=/tmp
 ENV MES_PREFIX=/steps/mes-0.28/build/mes-0.28
