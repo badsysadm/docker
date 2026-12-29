@@ -8,6 +8,8 @@ FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 ENV PATH=/tools:/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
+ENV CFLAGS="-O2 -g0" CXXFLAGS="-O2 -g0"
+ENV CFLAGS_FOR_TARGET="-O2 -g0" CXXFLAGS_FOR_TARGET="-O2 -g0"
 ENV CC=gcc CXX=g++ LDFLAGS=-static MAKEINFO=true
 ENV GMP_LIBS="-lmpc -lmpfr -lgmp /usr/lib/tcc/libtcc1.a"
 WORKDIR /src/build
@@ -18,10 +20,10 @@ RUN LIBS="${GMP_LIBS}" ../pkg/configure --prefix=/usr --libdir=/usr/lib --build=
     --disable-libsanitizer --disable-libquadmath --disable-libgomp \
     --disable-libssp --disable-libatomic --disable-libitm --disable-lto --without-isl
 RUN make -j1 HOST_GMPLIBS="${GMP_LIBS}" \
-    MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp' \
+    MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
     all
 RUN make -j1 HOST_GMPLIBS="${GMP_LIBS}" \
-    MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp' \
+    MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
     install DESTDIR=/src/target
 RUN ln -s gcc /src/target/usr/bin/cc
 RUN rm -rf /src/target/usr/share/doc /src/target/usr/share/man /src/target/usr/share/info

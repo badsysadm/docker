@@ -31,12 +31,11 @@ LIBBB := libbb/appletlib.c libbb/ask_confirmation.c libbb/auto_string.c libbb/bb
 ASH := shell/ash.c shell/ash_ptr_hack.c shell/math.c shell/shell_common.c
 SOURCES := $(COREUTILS) $(EDITORS) $(FINDUTILS) $(LIBBB) $(ASH) coreutils/libcoreutils/cp_mv_stat.c
 KCONFIG := scripts/kconfig
-EARLY_TOOLS := mkdir cp chmod rm M1 M2-Planet blood-elf catm hex2 \
-    mes-m2 mescc.scm tcc-bootstrap tcc-mes
+EARLY_TOOLS := mkdir cp chmod rm catm tcc-bootstrap
 
 .PHONY: install
 install: /usr/bin/busybox
-	$< rm -r $(addprefix /usr/bin/,$(EARLY_TOOLS)) /usr/include/mes /usr/lib/mes /usr/lib/linux/x86_64-mes /usr/lib/x86_64-mes
+	$< rm -r $(addprefix /usr/bin/,$(EARLY_TOOLS)) /usr/include/mes /usr/lib/mes
 	$< --install -s /usr/bin
 	$< ln -s /usr/bin/busybox /bin/sh
 

@@ -15,7 +15,7 @@ install: tcc-mes
 	cp mes/include/stdarg.h /usr/include/mes/stdarg.h
 
 tcc-mes: tcc.s
-	$(MESCC) --base-address 0x08048000 -o $@ -L /usr/lib $< -l c+tcc
+	$(MESCC) --base-address 0x08048000 -o $@ -L /usr/lib $< -nodefaultlibs -l c+tcc -l mescc
 
 tcc.s: tcc/tcc.c mes/include/mes/config.h tcc/config.h
 	$(MESCC) -S -o $@ $(CFLAGS) $<

@@ -9,14 +9,12 @@ CFLAGS := -D BOOTSTRAP=1 -D HAVE_FLOAT=1 -D HAVE_BITFIELD=1 -D HAVE_LONG_LONG=1 
 
 .PHONY: initial relink
 initial: tcc.o
-	$(CC) -g -static -o /usr/bin/tcc -L . -L /usr/lib/mes $<
+	$(CC) -static -o /usr/bin/tcc -L . -L /usr/lib/mes $<
 	chmod 755 /usr/bin/tcc
 
 tcc.o: tcc.c
-	$(CC) -g -v -c -o $@ $(CFLAGS) $<
+	$(CC) -v -c -o $@ $(CFLAGS) $<
 
 relink:
-	$(CC) -g -static -o /usr/bin/tcc-bootstrap -L . -L /usr/lib/mes tcc.o
+	$(CC) -static -o /usr/bin/tcc-bootstrap -L . -L /usr/lib/mes tcc.o
 	chmod 755 /usr/bin/tcc-bootstrap
-	cp /usr/bin/tcc-bootstrap /usr/bin/tcc
-	chmod 755 /usr/bin/tcc
