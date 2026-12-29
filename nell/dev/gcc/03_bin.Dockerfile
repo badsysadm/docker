@@ -17,12 +17,15 @@ RUN specs="%{!fstack-check*:%{!fstack-clash-protection:%{!fno-stack-clash-protec
         %{!static:%{!static-pie:%x{-zpack-relative-relocs}}}}" && \
     CFLAGS="-O2 -ffunction-sections -fdata-sections" \
     CXXFLAGS="-O2 -ffunction-sections -fdata-sections" \
-    LDFLAGS="-L/opt/gcc-deps/lib -static-libgcc -static-libstdc++ -Wl,--gc-sections -Wl,-z,relro,-z,now" \
+    LDFLAGS="-L/usr/local/lib -static-libgcc -static-libstdc++ -Wl,--gc-sections -Wl,-z,relro,-z,now" \
     CFLAGS_FOR_TARGET="-O2 -fPIC -ffunction-sections -fdata-sections" \
     CXXFLAGS_FOR_TARGET="-O2 -fPIC -ffunction-sections -fdata-sections" \
-    LDFLAGS_FOR_TARGET="-L/opt/gcc-deps/lib -Wl,--gc-sections -Wl,-z,relro,-z,now" \
+    LDFLAGS_FOR_TARGET="-L/usr/local/lib -Wl,--gc-sections -Wl,-z,relro,-z,now" \
     /src/gcc/configure \
         --prefix=/usr \
+        --libdir=/usr/lib \
+        --libexecdir=/usr/libexec \
+        --with-slibdir=/usr/lib \
         --with-gxx-include-dir=/usr/include/c++ \
         --with-pkgversion=NELL \
         --with-arch=x86-64 \
@@ -47,27 +50,15 @@ RUN specs="%{!fstack-check*:%{!fstack-clash-protection:%{!fno-stack-clash-protec
         --enable-shared \
         --with-pic \
         --with-system-zlib \
-        --with-zstd=/opt/gcc-deps \
+        --with-zstd=/usr/local \
         --with-isl
 
 RUN make -j$(nproc) \
+        MULTILIB_OSDIRNAMES=m64=.:x86_64-linux-gnu \
         GNATLIBCFLAGS="-O2 -fPIC" \
         GOCFLAGS_FOR_TARGET="-O2 -fPIC" \
         SELFTEST_TARGETS=
 RUN make install DESTDIR=/src/target SELFTEST_TARGETS=
-
-RUN cxx=',c++|,c++-header|,c++-system-header|,c++-user-header|,c++-system-module' && \
-    c_family=",c|,c-header|${cxx}" && \
-    fortify='%{O*:%{!O0:%{!D_FORTIFY_SOURCE*:%{!U_FORTIFY_SOURCE:-D_FORTIFY_SOURCE=3}}}}' && \
-    assertions='%{!D_GLIBCXX_ASSERTIONS*:%{!U_GLIBCXX_ASSERTIONS:-D_GLIBCXX_ASSERTIONS}}' && \
-    format='%{!Wno-format:%{!Wformat=0:%{!Wformat=*:-Wformat} %{!Wno-format-security:-Wformat-security}}}' && \
-    printf '%s\n' \
-        '*cpp:' \
-        "+ %{${c_family}:${fortify}} %{${cxx}:${assertions}}" \
-        '' \
-        '*cc1:' \
-        "+ %{${c_family}|,cpp-output|,c++-cpp-output:${format}}" \
-        '' > "/src/target/usr/lib/gcc/$(gcc/xgcc -dumpmachine)/$(gcc/xgcc -dumpfullversion)/specs"
 
 RUN rm -rf \
     /src/target/usr/share/doc \
