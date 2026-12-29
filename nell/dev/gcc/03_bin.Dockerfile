@@ -5,6 +5,10 @@ ARG VERSION=16.2.0
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
 ARG SOURCE_DATE_EPOCH=0
 
+WORKDIR /src/gcc
+COPY debian/patches /src/patches/
+RUN patch -p1 < /src/patches/_ada-lib-info-source-date-epoch.patch
+
 WORKDIR /src/build
 
 RUN CFLAGS="-O2 -ffunction-sections -fdata-sections" \
