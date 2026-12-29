@@ -3,13 +3,13 @@ ARG NAME=bs-gcc-host
 ARG VERSION=9.5.0
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
-ENV PATH=/cross/bin:/usr/bin:/bin
+ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
 ENV CC="gcc" CXX="g++" LDFLAGS="-static" MAKEINFO=true
 WORKDIR /src/build
-RUN ../pkg/configure --prefix=/usr --build=x86_64-linux-musl --disable-shared --disable-threads \
+RUN ../pkg/configure --prefix=/usr --build=x86_64-linux-musl --disable-shared --with-specs='-static' --disable-threads \
     --enable-languages=c,c++ --disable-bootstrap --disable-multilib \
     --disable-nls --disable-werror --disable-libsanitizer --disable-libquadmath \
     --disable-libgomp --disable-libssp --disable-libatomic --disable-libitm \
@@ -25,7 +25,7 @@ ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
-LABEL org.opencontainers.image.description="Provide a C++14 compiler for cross GCC"
+LABEL org.opencontainers.image.description="Build a C++14 compiler for native GCC"
 
 COPY --from=build /usr/ /target/usr/
 COPY --from=build /bin/sh /target/bin/sh

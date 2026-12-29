@@ -3,7 +3,7 @@ ARG NAME=bs-tcc-mes
 ARG VERSION=0.9.26
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
-RUN ["/usr/bin/catm", "/build.kaem", "/env.kaem", "/pass.kaem"]
+RUN ["/usr/bin/catm", "/build.kaem", "/env.kaem", "/vars.kaem", "/enter.kaem", "/pass.kaem"]
 RUN ["/usr/bin/kaem", "--strict", "--file", "/build.kaem"]
 
 FROM scratch AS bundle

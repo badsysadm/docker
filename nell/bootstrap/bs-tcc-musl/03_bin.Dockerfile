@@ -3,7 +3,7 @@ ARG NAME=bs-tcc-musl
 ARG VERSION=0.9.27
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
-ENV PATH=/cross/bin:/usr/bin:/bin
+ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
@@ -17,6 +17,13 @@ RUN mkdir -p /usr/lib/tcc && \
     tcc-0.9.26 -c lib/alloca86_64.S && \
     tcc-0.9.26 -c lib/va_list.c && \
     tcc-0.9.26 -ar cr /usr/lib/tcc/libtcc1.a libtcc1.o alloca86_64.o va_list.o
+
+# Rebuild the compiler with musl strtod for GCC floating-point constants.
+RUN tcc -static -o /tmp/tcc -DTCC_TARGET_X86_64=1 -DONE_SOURCE=1 -DCONFIG_TCC_STATIC=1 \
+    -DTCC_VERSION=\"0.9.27\" -DCONFIG_TCCDIR=\"/usr/lib/tcc\" \
+    -DCONFIG_TCC_CRTPREFIX=\"/usr/lib\" -DCONFIG_TCC_LIBPATHS=\"/usr/lib:/usr/lib/tcc\" \
+    -DCONFIG_TCC_SYSINCLUDEPATHS=\"/usr/lib/tcc/include:/usr/include\" tcc.c
+RUN install /tmp/tcc /usr/bin/tcc
 
 FROM scratch AS bundle
 ARG NAME

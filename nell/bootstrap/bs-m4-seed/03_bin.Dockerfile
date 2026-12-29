@@ -3,12 +3,12 @@ ARG NAME=bs-m4-seed
 ARG VERSION=1.4.7
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
-ENV PATH=/cross/bin:/usr/bin:/bin
+ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
-RUN make -j1 PREFIX=/usr
-RUN make -j1 PREFIX=/usr install
+RUN make -f Makefile -j1 PREFIX=/usr
+RUN make -f Makefile -j1 PREFIX=/usr install
 
 FROM scratch AS bundle
 ARG NAME

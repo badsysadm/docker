@@ -12,3 +12,5 @@ WORKDIR /tmp
 WORKDIR /usr/include/mes
 WORKDIR /usr/lib/mes
 WORKDIR /
+RUN ["/usr/bin/replace", "--file", "/pass.kaem", "--output", "/pass.kaem", "--match-on", "patch -Np1", "--replace-with", "patch -s -Np1"]
+RUN ["/usr/bin/replace", "--file", "/steps/gzip-1.2.4/files/stat_override.c", "--output", "/steps/gzip-1.2.4/files/stat_override.c", "--match-on", "linux/x86/", "--replace-with", "linux/x86_64/"]

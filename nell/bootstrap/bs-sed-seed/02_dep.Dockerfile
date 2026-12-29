@@ -12,3 +12,5 @@ WORKDIR /tmp
 WORKDIR /usr/include/mes
 WORKDIR /usr/lib/mes
 WORKDIR /
+# Mes encodes stdin as a null FILE pointer, which sed treats as end of input.
+RUN ["/usr/bin/replace", "--file", "/pass.kaem", "--output", "/pass.kaem", "--match-on", "catm config.h", "--replace-with", "catm config.h\nreplace --file sed/execute.c --output sed/execute.c --match-on \"input->fp = stdin;\" --replace-with \"input->fp = fdopen(dup(0), 0);\""]

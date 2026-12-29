@@ -3,7 +3,7 @@ ARG NAME=bs-gcc-cxx
 ARG VERSION=4.7.4
 
 FROM ${REGISTRY}/src/bootstrap/bs-checksum:1.0 AS recipes
-FROM ${REGISTRY}/src/bootstrap/bs-make:4.4.1 AS make_source
+FROM ${REGISTRY}/src/bootstrap/bs-binutils-seed:2.30 AS binutils_source
 FROM ${REGISTRY}/get/source:latest AS fetch
 ARG VERSION
 WORKDIR /src
@@ -11,7 +11,7 @@ RUN wget --tries=3 -nv -O /tmp/source "https://mirrors.kernel.org/gnu/gcc/gcc-${
 RUN echo "92e61c6dc3a0a449e62d72a38185fda550168a86702dea07125ebd3ec3996282  /tmp/source" | sha256sum -c -
 RUN mkdir -p /src/pkg && tar -xf /tmp/source --strip-components=1 -C /src/pkg
 COPY --from=recipes /src/steps/gcc-4.7.4/patches/ /src/recipe/patches/
-COPY --from=make_source /src/pkg/build-aux/config.sub /src/config.sub
+COPY --from=binutils_source /src/pkg/config.sub /src/config.sub
 
 FROM scratch
 COPY --from=fetch /src/ /src/

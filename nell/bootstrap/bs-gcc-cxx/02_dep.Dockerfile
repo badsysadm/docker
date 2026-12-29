@@ -7,10 +7,12 @@ FROM ${REGISTRY}/bin/bootstrap/bs-mpc:1.2.1 AS mpc-image
 FROM scratch AS build
 COPY --from=mpc-image /target/ /
 COPY --from=src_image /src/ /src/
-ENV PATH=/cross/bin:/usr/bin:/bin
+ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
-RUN set -e; for file in /src/recipe/patches/000[1-8]-*.patch; do patch -Np1 -i "$file"; done
+RUN set -e; for file in /src/recipe/patches/000[1-8]-*.patch; do patch -s -Np1 -i "$file"; done
 RUN cp /src/config.sub ./config.sub
 RUN touch gcc/configure
+
+RUN sed -i 's@\.\./lib64@../lib@' gcc/config/i386/t-linux64

@@ -3,7 +3,7 @@ ARG NAME=bs-findutils
 ARG VERSION=4.2.33
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
-ENV PATH=/cross/bin:/usr/bin:/bin
+ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg

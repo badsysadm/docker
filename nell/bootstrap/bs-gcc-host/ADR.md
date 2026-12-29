@@ -1,4 +1,4 @@
-# bs-gcc-host — Provide a C++14 compiler for cross GCC
+# bs-gcc-host — Build a C++14 compiler for native GCC
 
 **Status:** Accepted
 

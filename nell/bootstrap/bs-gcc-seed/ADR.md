@@ -4,20 +4,24 @@
 
 ## Context
 
-This profile participates in the native userspace bootstrap.
+The initial compiler can compile C but has no C++ front end. The
+full C library needs GNU compiler features.
 
 ## Decision
 
 [ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Build only the C compiler and its static runtime from release sources.
+Use the bundled parser and the unmodified target system headers.
 
 ## Consequences
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+This compiler is temporary. It supplies the C implementation for the
+full musl build and the later C++ bootstrap.
 
 ## Alternatives considered
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Starting with a current GCC release would require an existing C++
+compiler.
 
 ## References
 

@@ -4,20 +4,25 @@
 
 ## Context
 
-This profile participates in the native userspace bootstrap.
+The initial C runtime assumes a different calling convention for some
+variadic functions and signal handlers.
 
 ## Decision
 
 [ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Keep the temporary compiler static. Use direct AMD64 references and
+match the kernel signal frame and the C calling convention for
+nonlocal jumps.
 
 ## Consequences
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+These runtime changes are limited to programs linked against Mes libc.
+The compiler that targets musl uses the musl startup objects.
 
 ## Alternatives considered
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Reusing the unmodified runtime leaves the first make unable to resume
+after a child exits.
 
 ## References
 

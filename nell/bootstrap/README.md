@@ -13,3 +13,8 @@ Use `make bs-hex0` for the first profile alone.
 The existing `make bootstrap` target belongs to the Debian bootstrap.
 Changing a recipe or parent under an existing tag also requires refreshing
 the affected cached source and dependency images before rebuilding.
+
+The output under `/target/usr` is a native x86_64 GCC and G++ installation
+with GNU binutils and static musl. Copy `/target/` into the root of a
+downstream build. Supply the shell and other build utilities separately.
+The distribution C library and its build dependencies are out of scope.

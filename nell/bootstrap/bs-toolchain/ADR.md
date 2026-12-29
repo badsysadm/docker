@@ -1,23 +1,27 @@
-# bs-toolchain — Self-hosted GNU C and C++ toolchain for Linux x86_64
+# bs-toolchain — Bootstrap static GCC and G++ on x86_64 musl
 
 **Status:** Accepted
 
 ## Context
 
-This profile participates in the native userspace bootstrap.
+The compiler must be usable by downstream builds without carrying
+the bootstrap environment.
 
 ## Decision
 
 [ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Combine the staged GNU binutils and static musl installations with
+the result of native GCC bootstrap. Default to static linking.
 
 ## Consequences
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+The output targets x86_64 Linux with musl. It has no dynamic loader,
+shell or distribution package manager.
 
 ## Alternatives considered
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Building the distribution C library here would require a second ABI,
+a separate compiler target and additional host tools.
 
 ## References
 

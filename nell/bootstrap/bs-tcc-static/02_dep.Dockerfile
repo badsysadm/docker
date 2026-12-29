@@ -7,9 +7,13 @@ FROM ${REGISTRY}/bin/bootstrap/bs-bash-seed:2.05b AS bash-seed-image
 FROM scratch AS build
 COPY --from=bash-seed-image /target/ /
 COPY --from=src_image /src/ /src/
-ENV PATH=/cross/bin:/usr/bin:/bin
+ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
-RUN set -e; for file in /src/recipe/patches/*.patch; do patch -Np1 -i "$file"; done
+RUN set -e; for file in /src/recipe/patches/*.patch; do patch -s -Np1 -i "$file"; done
 RUN touch config.h
+RUN sed -i 's/R_X86_64_PLT32,/R_X86_64_PC32,/' x86_64-gen.c
+RUN sed -i 's|greloca(cur_text_section, sym, ind, R_X86_64_GOTPCREL, -4);|if (!nocode_wanted) cur_text_section->data[ind-2] = 0x8d; greloca(cur_text_section, sym, ind, R_X86_64_PC32, -4);|' x86_64-gen.c
+# Avoid lowering unary minus on constants to a subtraction from negative zero.
+RUN sed -i '/In IEEE negate/i\            if ((vtop->r \& (VT_VALMASK | VT_LVAL | VT_SYM)) == VT_CONST) { if (t == VT_FLOAT) vtop->c.f = -vtop->c.f; else if (t == VT_DOUBLE) vtop->c.d = -vtop->c.d; else vtop->c.ld = -vtop->c.ld; break; }' tccgen.c

@@ -4,20 +4,24 @@
 
 ## Context
 
-This profile participates in the native userspace bootstrap.
+The seed GCC has a C front end only. Current GCC sources require a
+C++ compiler.
 
 ## Decision
 
 [ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Use the last GCC release series that accepts a C compiler for the
+first C++ front end. Reuse the config.sub supplied by binutils to
+recognize the musl target.
 
 ## Consequences
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+The initial C++ runtime is static and single-threaded. It is used to
+build the next compiler.
 
 ## Alternatives considered
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+A prebuilt C++ compiler would add a second executable input.
 
 ## References
 

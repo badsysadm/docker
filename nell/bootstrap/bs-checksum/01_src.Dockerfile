@@ -21,7 +21,6 @@ RUN mkdir /src/steps && cp -r \
     /tmp/lb/steps/sed-4.0.9 \
     /tmp/lb/steps/bzip2-1.0.8 \
     /tmp/lb/steps/coreutils-5.0 \
-    /tmp/lb/steps/oyacc-6.6 \
     /tmp/lb/steps/bash-2.05b \
     /tmp/lb/steps/grep-2.4 \
     /tmp/lb/steps/gawk-3.0.4 \

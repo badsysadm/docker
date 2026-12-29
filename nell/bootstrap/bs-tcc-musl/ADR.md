@@ -4,20 +4,23 @@
 
 ## Context
 
-This profile participates in the native userspace bootstrap.
+The first TinyCC targets musl while still using the Mes implementation
+of strtod. That runtime misreads decimal constants in GCC.
 
 ## Decision
 
 [ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Recompile TinyCC with its own musl target before building GNU tools.
 
 ## Consequences
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+The compiler and its outputs now use the same C runtime. This pass
+shares the source tree and image with the retargeting step.
 
 ## Alternatives considered
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+Shipping the first compiler would leave the GCC real-number conversion
+code dependent on the temporary runtime.
 
 ## References
 

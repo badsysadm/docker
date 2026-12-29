@@ -26,9 +26,11 @@ It has no Debian control file or dependency installation step.
 
 Permit freestanding code, static temporary libc and archive-only or
 non-PIC objects where the initial compiler cannot yet build shared
-libraries. Keep the temporary musl environment separate from the glibc
-sysroot. Export the native toolchain and its target runtimes separately
-from the host used to construct them.
+libraries. Use musl as the sole target C library for the native GNU
+toolchain. The first TinyCC still runs on the C library bundled with
+Mes. Once GCC can compile musl, replace the reduced seed library with
+the full static build. Export only GNU binutils, musl and the final
+GCC installation. Distribution libc builds belong to downstream profiles.
 
 ## Consequences
 

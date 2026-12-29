@@ -4,20 +4,24 @@
 
 ## Context
 
-This profile participates in the native userspace bootstrap.
+The configure scripts and Makefile recipes need a POSIX shell. The
+initial command interpreter cannot execute them.
 
 ## Decision
 
 [ADR-0001](../../../doc/adr/0001-bootstrap.md) governs this profile.
-No additional local exception is recorded.
+Build a single temporary shell with TinyCC using the release parser
+and install it as /bin/sh.
 
 ## Consequences
 
-The output is scoped to the [bootstrap graph](../../../doc/plans/bootstrap.md).
+No parser generator is required. The shell remains in the build
+environment and is excluded from the final toolchain.
 
 ## Alternatives considered
 
-See [ADR-0001](../../../doc/adr/0001-bootstrap.md#alternatives-considered).
+The standard dash build runs shell scripts to generate sources before
+the first shell would be available.
 
 ## References
 

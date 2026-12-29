@@ -3,13 +3,13 @@ ARG NAME=bs-gcc-cxx
 ARG VERSION=4.7.4
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
-ENV PATH=/cross/bin:/usr/bin:/bin
+ENV PATH=/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
 ENV CC="gcc" LDFLAGS="-static" MAKEINFO=true
 WORKDIR /src/build
-RUN gcc_cv_libc_provides_ssp=yes gcc_cv_target_dl_iterate_phdr=yes ../pkg/configure --prefix=/usr --build=x86_64-linux-musl --disable-shared --disable-build-with-cxx --disable-threads \
+RUN gcc_cv_libc_provides_ssp=yes gcc_cv_target_dl_iterate_phdr=yes ../pkg/configure --prefix=/usr --build=x86_64-linux-musl --disable-shared --with-specs='-static' --disable-build-with-cxx --disable-threads \
     --enable-languages=c,c++ --disable-bootstrap --disable-multilib \
     --disable-nls --disable-werror --disable-libsanitizer --disable-libquadmath \
     --disable-libgomp --disable-libssp --disable-libatomic --disable-libitm \

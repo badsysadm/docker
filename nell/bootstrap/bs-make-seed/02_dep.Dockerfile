@@ -12,3 +12,4 @@ WORKDIR /tmp
 WORKDIR /usr/include/mes
 WORKDIR /usr/lib/mes
 WORKDIR /
+RUN ["/usr/bin/replace", "--file", "/pass.kaem", "--output", "/pass.kaem", "--match-on", "tcc -c ", "--replace-with", "tcc -c -DNO_FLOAT -DHAVE_STRING_H -DHAVE_UNISTD_H -DHAVE_ALLOCA_H -DHAVE_STDLIB_H -include string.h "]

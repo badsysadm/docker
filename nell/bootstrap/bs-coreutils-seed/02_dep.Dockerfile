@@ -12,3 +12,4 @@ WORKDIR /tmp
 WORKDIR /usr/include/mes
 WORKDIR /usr/lib/mes
 WORKDIR /
+RUN ["/usr/bin/replace", "--file", "/pass.kaem", "--output", "/pass.kaem", "--match-on", "patch -Np1", "--replace-with", "patch -s -Np1"]

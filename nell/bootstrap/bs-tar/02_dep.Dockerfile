@@ -12,3 +12,4 @@ WORKDIR /tmp
 WORKDIR /usr/include/mes
 WORKDIR /usr/lib/mes
 WORKDIR /
+RUN ["/usr/bin/replace", "--file", "/steps/tar-1.12/files/stat_override.c", "--output", "/steps/tar-1.12/files/stat_override.c", "--match-on", "linux/x86/", "--replace-with", "linux/x86_64/"]
