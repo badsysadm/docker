@@ -17,34 +17,37 @@ RUN ["/usr/bin/rm", "mes/module/mes/psyntax.pp", "mes/module/mes/psyntax.pp.head
 RUN ["/usr/bin/cp", "mes/module/srfi/srfi-9-struct.mes", "mes/module/srfi/srfi-9.mes"]
 RUN ["/usr/bin/cp", "mes/module/srfi/srfi-9/gnu-struct.mes", "mes/module/srfi/srfi-9/gnu.mes"]
 RUN ["/usr/bin/mkdir", "-p", "m2"]
-RUN ["/usr/bin/M2-Planet", "--debug", "--architecture", "amd64", "-D", "__x86_64__=1", "-D", "__linux__=1", "-f", \
-    "include/mes/config.h", "-f", "include/mes/lib-mini.h", "-f", "include/mes/lib.h", "-f", \
-    "lib/linux/x86_64-mes-m2/crt1.c", "-f", "lib/mes/__init_io.c", "-f", "lib/linux/x86_64-mes-m2/_exit.c", "-f", \
-    "lib/linux/x86_64-mes-m2/_write.c", "-f", "lib/mes/globals.c", "-f", "lib/m2/cast.c", "-f", "lib/stdlib/exit.c", \
-    "-f", "lib/mes/write.c", "-f", "include/linux/x86_64/syscall.h", "-f", "lib/linux/x86_64-mes-m2/syscall.c", "-f", \
-    "lib/stub/__raise.c", "-f", "lib/linux/brk.c", "-f", "lib/linux/malloc.c", "-f", "lib/string/memset.c", "-f", \
-    "lib/string/memcpy.c", "-f", "lib/linux/_read.c", "-f", "/src/read.c", "-f", "lib/mes/fdgetc.c", "-f", \
-    "lib/stdio/getchar.c", "-f", "lib/stdio/putchar.c", "-f", "include/errno.h", "-f", "include/fcntl.h", "-f", "lib/linux/_open3.c", "-f", \
-    "lib/linux/close.c", "-f", "lib/linux/open.c", "-f", "lib/mes/mes_open.c", "-f", "lib/string/strlen.c", "-f", "lib/mes/eputs.c", "-f", \
-    "lib/mes/fdputc.c", "-f", "lib/mes/eputc.c", "-f", "include/time.h", "-f", "include/sys/time.h", "-f", \
-    "include/m2/types.h", "-f", "include/sys/types.h", "-f", "include/sys/utsname.h", "-f", "include/mes/constants.h", \
-    "-f", "include/mes/mes.h", "-f", "include/mes/builtins.h", "-f", "include/mes/symbols.h", "-f", \
-    "lib/mes/__assert_fail.c", "-f", "lib/mes/assert_msg.c", "-f", "lib/mes/fdputc.c", "-f", "lib/string/strncmp.c", \
-    "-f", "lib/posix/getenv.c", "-f", "lib/mes/fdputs.c", "-f", "lib/mes/ntoab.c", "-f", "lib/ctype/isdigit.c", "-f", \
-    "lib/ctype/isxdigit.c", "-f", "lib/ctype/isspace.c", "-f", "lib/ctype/isnumber.c", "-f", "lib/mes/abtol.c", "-f", \
-    "lib/stdlib/atoi.c", "-f", "lib/stdlib/free.c", "-f", "lib/stdlib/realloc.c", "-f", \
-    "lib/string/strcpy.c", "-f", "lib/mes/itoa.c", "-f", "lib/mes/ltoa.c", "-f", "lib/mes/fdungetc.c", "-f", \
-    "lib/posix/setenv.c", "-f", "lib/linux/access.c", "-f", "include/linux/m2/kernel-stat.h", "-f", \
-    "include/sys/stat.h", "-f", "lib/linux/chmod.c", "-f", "lib/linux/ioctl3.c", "-f", "include/sys/ioctl.h", "-f", \
-    "lib/m2/isatty.c", "-f", "include/signal.h", "-f", "lib/linux/fork.c", "-f", "lib/m2/execve.c", "-f", \
-    "lib/m2/execv.c", "-f", "include/sys/resource.h", "-f", "lib/linux/wait4.c", "-f", "lib/linux/waitpid.c", "-f", \
-    "lib/linux/gettimeofday.c", "-f", "lib/linux/clock_gettime.c", "-f", "lib/m2/time.c", "-f", "lib/linux/_getcwd.c", \
-    "-f", "include/limits.h", "-f", "lib/m2/getcwd.c", "-f", "lib/linux/dup.c", "-f", "lib/linux/dup2.c", "-f", \
-    "lib/string/strcmp.c", "-f", "lib/string/memcmp.c", "-f", "lib/linux/uname.c", "-f", "lib/linux/unlink.c", "-f", \
-    "src/builtins.c", "-f", "src/core.c", "-f", "src/display.c", "-f", "src/eval-apply.c", "-f", "src/gc.c", "-f", \
-    "src/hash.c", "-f", "src/lib.c", "-f", "src/math.c", "-f", "/src/ports.c", "-f", "src/mes.c", "-f", "src/module.c", "-f", "src/posix.c", \
-    "-f", "src/reader.c", "-f", "src/string.c", "-f", "src/struct.c", "-f", "src/symbol.c", "-f", "src/variable.c", \
-    "-f", "src/compiler.c", "-f", "src/vector.c", "-o", "m2/mes.M1"]
+RUN ["/usr/bin/catm", "m2/libc.c", \
+    "include/mes/config.h", "include/mes/lib-mini.h", "include/mes/lib.h", "lib/linux/x86_64-mes-m2/crt1.c", \
+    "lib/mes/__init_io.c", "lib/linux/x86_64-mes-m2/_exit.c", "lib/linux/x86_64-mes-m2/_write.c", "lib/mes/globals.c", \
+    "lib/m2/cast.c", "lib/stdlib/exit.c", "lib/mes/write.c", "include/linux/x86_64/syscall.h", \
+    "lib/linux/x86_64-mes-m2/syscall.c", "lib/stub/__raise.c", "lib/linux/brk.c", "lib/linux/malloc.c", \
+    "lib/string/memset.c", "lib/string/memcpy.c", "lib/linux/_read.c", "/src/read.c", \
+    "lib/mes/fdgetc.c", "lib/stdio/getchar.c", "lib/stdio/putchar.c", "include/errno.h", \
+    "include/fcntl.h", "lib/linux/_open3.c", "lib/linux/close.c", "lib/linux/open.c", \
+    "lib/mes/mes_open.c", "lib/string/strlen.c", "lib/mes/eputs.c", "lib/mes/fdputc.c", \
+    "lib/mes/eputc.c", "include/time.h", "include/sys/time.h", "include/m2/types.h", \
+    "include/sys/types.h", "include/sys/utsname.h", "include/mes/constants.h", "include/mes/mes.h", \
+    "include/mes/builtins.h", "include/mes/symbols.h", "lib/mes/__assert_fail.c", "lib/mes/assert_msg.c", \
+    "lib/mes/fdputc.c", "lib/string/strncmp.c", "lib/posix/getenv.c", "lib/mes/fdputs.c", \
+    "lib/mes/ntoab.c", "lib/ctype/isdigit.c", "lib/ctype/isxdigit.c", "lib/ctype/isspace.c", \
+    "lib/ctype/isnumber.c", "lib/mes/abtol.c", "lib/stdlib/atoi.c", "lib/stdlib/free.c", \
+    "lib/stdlib/realloc.c", "lib/string/strcpy.c", "lib/mes/itoa.c", "lib/mes/ltoa.c", \
+    "lib/mes/fdungetc.c"]
+RUN ["/usr/bin/catm", "m2/mes.c", \
+    "lib/linux/access.c", "include/linux/m2/kernel-stat.h", "include/sys/stat.h", "lib/linux/chmod.c", \
+    "lib/linux/ioctl3.c", "include/sys/ioctl.h", "lib/m2/isatty.c", "include/signal.h", \
+    "lib/linux/fork.c", "lib/m2/execve.c", "lib/m2/execv.c", "include/sys/resource.h", \
+    "lib/linux/wait4.c", "lib/linux/waitpid.c", "lib/linux/gettimeofday.c", "lib/linux/clock_gettime.c", \
+    "lib/m2/time.c", "lib/linux/_getcwd.c", "include/limits.h", "lib/m2/getcwd.c", \
+    "lib/linux/dup.c", "lib/linux/dup2.c", "lib/string/strcmp.c", "lib/string/memcmp.c", \
+    "lib/linux/uname.c", "lib/linux/unlink.c", "src/builtins.c", "src/core.c", \
+    "src/display.c", "src/eval-apply.c", "src/gc.c", "src/hash.c", \
+    "src/lib.c", "src/math.c", "/src/ports.c", "src/mes.c", \
+    "src/module.c", "src/posix.c", "src/reader.c", "src/string.c", \
+    "src/struct.c", "src/symbol.c", "src/variable.c", "src/compiler.c", \
+    "src/vector.c"]
+RUN ["/usr/bin/M2-Planet", "--debug", "--architecture", "amd64", "-D", "__x86_64__=1", "-D", "__linux__=1", "-f", "m2/libc.c", "-f", "lib/posix/setenv.c", "-f", "m2/mes.c", "-o", "m2/mes.M1"]
 RUN ["/usr/bin/blood-elf", "--64", "--little-endian", "-f", "m2/mes.M1", "-o", "m2/mes.blood-elf-M1"]
 RUN ["/usr/bin/M1", "--architecture", "amd64", "--little-endian", "-f", "lib/m2/x86_64/x86_64_defs.M1", "-f", "lib/x86_64-mes/x86_64.M1", "-f", "lib/linux/x86_64-mes-m2/crt1.M1", "-f", "m2/mes.M1", "-f", "m2/mes.blood-elf-M1", "-o", "m2/mes.hex2"]
 RUN ["/usr/bin/mkdir", "-p", "bin"]

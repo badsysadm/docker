@@ -1,0 +1,8 @@
+--- a/lib/posix/setenv.c
++++ b/lib/posix/setenv.c
+@@ -46,5 +46,4 @@
+   strcpy (entry + length, "=");
+   strcpy (entry + length + 1, v);
+-  entry[length + strlen (v) + 2] = 0;
+   if (end_p != 0)
+     p[1] = 0;

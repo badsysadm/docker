@@ -14,3 +14,6 @@ WORKDIR /usr/include/mes
 WORKDIR /usr/lib/mes
 WORKDIR /
 COPY --from=scheme /target/ /tools/
+COPY --from=scheme /target/mes-m2 /usr/bin/mes-m2
+COPY --from=scheme /target/mes-m2 /bootstrap/mes/bin/mes-m2
+COPY --from=scheme /target/setenv.c /bootstrap/mes/lib/posix/setenv.c
