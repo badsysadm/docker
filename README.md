@@ -2,6 +2,17 @@
 
 Сборка модулей из исходников выполняется через Kaniko. Основные модули находятся в `nell/`.
 
+## Образ Kaniko
+
+Для сборки нужен Kaniko Slim без встроенной оболочки. Перед первым запуском
+скопируйте образ Kaniko Build для Linux x86_64 в локальный реестр.
+
+```bash
+skopeo --override-os linux --override-arch amd64 copy --dest-tls-verify=false \
+  docker://ghcr.io/kaniko-build/dist/chainguard-forks-kaniko/executor:v1.25.16-slim \
+  docker://oci.badsysadm.local:80/system/kaniko:v1.25.16-slim
+```
+
 ## Структура модуля
 
 ```text

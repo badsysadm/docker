@@ -1,8 +1,6 @@
 REGISTRY ?= oci.badsysadm.local:80
 AUTHORS ?= Egor Artemov <me@badsysadm.com>
-KANIKO_IMAGE_GOOGLE := gcr.io/kaniko-project/executor:latest oci:.build/oci-bundle:latest
-KANIKO_IMAGE_GITLAB := registry.gitlab.com/gitlab-ci-utils/container-images/kaniko:v1.25.16-debug
-KANIKO_IMAGE ?= $(REGISTRY)/system/kaniko:v1.25.16
+KANIKO_IMAGE ?= $(REGISTRY)/system/kaniko:v1.25.16-slim
 SKOPEO_CMD := skopeo copy --dest-tls-verify=false oci:.build/rootfs/kaniko/oci
 
 FORCE:

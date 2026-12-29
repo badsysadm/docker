@@ -37,7 +37,7 @@ EARLY_TOOLS := mkdir cp chmod rm catm tcc-bootstrap
 install: /usr/bin/busybox
 	$< rm -r $(addprefix /usr/bin/,$(EARLY_TOOLS)) /usr/include/mes /usr/lib/mes
 	$< --install -s /usr/bin
-	$< ln -s /usr/bin/busybox /bin/sh
+	$< ln -s /usr/bin/busybox /src/target/bin/sh
 
 /usr/bin/busybox: include/applet_tables.h include/usage_compressed.h $(SOURCES)
 	$(CC) $(CFLAGS) $(SOURCES) -o $@

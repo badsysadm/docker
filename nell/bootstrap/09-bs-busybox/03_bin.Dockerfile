@@ -5,7 +5,7 @@ ARG VERSION=1.36.1
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 ENV PATH=/usr/bin TMPDIR=/tmp LC_ALL=C KCONFIG_NOTIMESTAMP=1
 WORKDIR /tmp
-WORKDIR /bin
+WORKDIR /src/target/bin
 WORKDIR /src/pkg
 COPY debian/patches /src/patches/
 COPY generate.c /src/generate.c
@@ -25,4 +25,4 @@ LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Build BusyBox with TinyCC and musl"
 
 COPY --from=build /usr/ /target/usr/
-COPY --from=build /bin/ /target/bin/
+COPY --from=build /src/target/bin/ /target/bin/

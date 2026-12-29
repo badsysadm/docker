@@ -15,7 +15,7 @@
 (define overrides '())
 (define dry-run #f)
 (define silent #f)
-(define shell? (file-exists? "/bin/sh"))
+(define shell? (equal? (getenv "CONFIG_SHELL") "/bin/sh"))
 
 (define (fail message value)
   (display message (current-error-port))

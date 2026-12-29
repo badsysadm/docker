@@ -6,6 +6,7 @@ FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 
 ENV PATH=/usr/bin TMPDIR=/tmp
 
+COPY src/read.c /src/read.c
 WORKDIR /bootstrap/mes
 RUN ["/usr/bin/cp", "/config.h", "include/mes/config.h"]
 RUN ["/usr/bin/mkdir", "include/arch"]
@@ -22,8 +23,8 @@ RUN ["/usr/bin/M2-Planet", "--debug", "--architecture", "amd64", "-D", "__x86_64
     "lib/linux/x86_64-mes-m2/_write.c", "-f", "lib/mes/globals.c", "-f", "lib/m2/cast.c", "-f", "lib/stdlib/exit.c", \
     "-f", "lib/mes/write.c", "-f", "include/linux/x86_64/syscall.h", "-f", "lib/linux/x86_64-mes-m2/syscall.c", "-f", \
     "lib/stub/__raise.c", "-f", "lib/linux/brk.c", "-f", "lib/linux/malloc.c", "-f", "lib/string/memset.c", "-f", \
-    "lib/linux/read.c", "-f", "lib/mes/fdgetc.c", "-f", "lib/stdio/getchar.c", "-f", "lib/stdio/putchar.c", "-f", \
-    "lib/stub/__buffered_read.c", "-f", "include/errno.h", "-f", "include/fcntl.h", "-f", "lib/linux/_open3.c", "-f", \
+    "lib/string/memcpy.c", "-f", "lib/linux/_read.c", "-f", "/src/read.c", "-f", "lib/mes/fdgetc.c", "-f", \
+    "lib/stdio/getchar.c", "-f", "lib/stdio/putchar.c", "-f", "include/errno.h", "-f", "include/fcntl.h", "-f", "lib/linux/_open3.c", "-f", \
     "lib/linux/open.c", "-f", "lib/mes/mes_open.c", "-f", "lib/string/strlen.c", "-f", "lib/mes/eputs.c", "-f", \
     "lib/mes/fdputc.c", "-f", "lib/mes/eputc.c", "-f", "include/time.h", "-f", "include/sys/time.h", "-f", \
     "include/m2/types.h", "-f", "include/sys/types.h", "-f", "include/sys/utsname.h", "-f", "include/mes/constants.h", \
@@ -31,7 +32,7 @@ RUN ["/usr/bin/M2-Planet", "--debug", "--architecture", "amd64", "-D", "__x86_64
     "lib/mes/__assert_fail.c", "-f", "lib/mes/assert_msg.c", "-f", "lib/mes/fdputc.c", "-f", "lib/string/strncmp.c", \
     "-f", "lib/posix/getenv.c", "-f", "lib/mes/fdputs.c", "-f", "lib/mes/ntoab.c", "-f", "lib/ctype/isdigit.c", "-f", \
     "lib/ctype/isxdigit.c", "-f", "lib/ctype/isspace.c", "-f", "lib/ctype/isnumber.c", "-f", "lib/mes/abtol.c", "-f", \
-    "lib/stdlib/atoi.c", "-f", "lib/string/memcpy.c", "-f", "lib/stdlib/free.c", "-f", "lib/stdlib/realloc.c", "-f", \
+    "lib/stdlib/atoi.c", "-f", "lib/stdlib/free.c", "-f", "lib/stdlib/realloc.c", "-f", \
     "lib/string/strcpy.c", "-f", "lib/mes/itoa.c", "-f", "lib/mes/ltoa.c", "-f", "lib/mes/fdungetc.c", "-f", \
     "lib/posix/setenv.c", "-f", "lib/linux/access.c", "-f", "include/linux/m2/kernel-stat.h", "-f", \
     "include/sys/stat.h", "-f", "lib/linux/chmod.c", "-f", "lib/linux/ioctl3.c", "-f", "include/sys/ioctl.h", "-f", \
