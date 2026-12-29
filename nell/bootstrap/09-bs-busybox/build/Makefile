@@ -32,7 +32,7 @@ ASH := shell/ash.c shell/ash_ptr_hack.c shell/math.c shell/shell_common.c
 SOURCES := $(COREUTILS) $(EDITORS) $(FINDUTILS) $(LIBBB) $(ASH) coreutils/libcoreutils/cp_mv_stat.c
 KCONFIG := scripts/kconfig
 EARLY_TOOLS := mkdir cp chmod rm M1 M2-Planet blood-elf catm hex2 \
-    mes-m2 mescc.scm tcc-0.9.26 tcc-mes
+    mes-m2 mescc.scm tcc-bootstrap tcc-mes
 
 .PHONY: install
 install: /usr/bin/busybox

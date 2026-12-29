@@ -5,30 +5,31 @@ ARG VERSION=0.9.26
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 COPY debian/patches /src/patches/
 ENV PATH=/usr/bin TMPDIR=/tmp
-ENV MES_PREFIX=/steps/mes-0.28/build/mes-0.28
-ENV GUILE_LOAD_PATH=/steps/mes-0.28/build/mes-0.28/mes/module:/steps/mes-0.28/build/mes-0.28/module:/steps/mes-0.28/build/nyacc-1.00.2/module
+ENV MES_PREFIX=/bootstrap/mes
+ENV GUILE_LOAD_PATH=/bootstrap/mes/mes/module:/bootstrap/mes/module:/bootstrap/nyacc/module
 ENV MES_ARENA=30000000 MES_MAX_ARENA=30000000
-ENV MES_LIB=/steps/mes-0.28/build/mes-0.28/lib MES_SOURCE=/steps/mes-0.28/build/mes-0.28
+ENV MES_LIB=/bootstrap/mes/lib MES_SOURCE=/bootstrap/mes
 
-WORKDIR /steps/tcc-0.9.26/build
-RUN ["/usr/bin/mes-m2", "/src/patch.scm", "/src/patches/_build.patch"]
-COPY build/mescc.scm /src/mescc.scm
-RUN ["/usr/bin/mes-m2", "/src/mescc.scm"]
+ARG VERSION
+WORKDIR /src
+RUN ["/tools/mes-m2", "/tools/patch.scm", "/src/patches/_build.patch"]
+COPY build/Makefile /src/Makefile
+RUN ["/tools/make", "-j1"]
 
-WORKDIR /steps/tcc-0.9.26/build/mes-0.28/lib
-COPY build/libc.scm /src/libc.scm
-RUN ["/usr/bin/mes-m2", "/src/libc.scm"]
+WORKDIR /src/mes/lib
+COPY build/libc.mk /src/libc.mk
+RUN ["/tools/make", "-j1", "-f", "/src/libc.mk"]
 
-WORKDIR /steps/tcc-0.9.26/build/mes-0.28
-COPY build/runtime.scm /src/runtime.scm
-RUN ["/usr/bin/mes-m2", "/src/runtime.scm"]
+WORKDIR /src/mes
+COPY build/runtime.mk /src/runtime.mk
+RUN ["/tools/make", "-j1", "-f", "/src/runtime.mk", "CC=tcc-mes", "initial"]
 
-WORKDIR /steps/tcc-0.9.26/build/tcc-0.9.26-1147-gee75a10c
-COPY build/tcc.scm /src/tcc.scm
-RUN ["/usr/bin/mes-m2", "/src/tcc.scm"]
+WORKDIR /src/tcc
+COPY build/tcc.mk /src/tcc.mk
+RUN ["/tools/make", "-j1", "-f", "/src/tcc.mk"]
 
-WORKDIR /steps/tcc-0.9.26/build/mes-0.28
-RUN ["/usr/bin/mes-m2", "/src/runtime.scm"]
+WORKDIR /src/mes
+RUN ["/tools/make", "-j1", "-f", "/src/runtime.mk", "CC=tcc", "runtime"]
 
 FROM scratch AS bundle
 ARG NAME

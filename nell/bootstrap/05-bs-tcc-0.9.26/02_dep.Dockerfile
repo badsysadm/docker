@@ -7,10 +7,10 @@ FROM ${REGISTRY}/bin/bootstrap/04-bs-mescc:0.28 AS mescc-image
 FROM ${REGISTRY}/bin/bootstrap/03-bs-scheme-tools:1.0 AS scheme
 FROM scratch AS build
 COPY --from=mescc-image /target/ /
-COPY --from=src_image /src/steps/ /steps/
+COPY --from=src_image /src/ /src/
 WORKDIR /tmp
 WORKDIR /usr/include/mes
 WORKDIR /usr/lib/mes
 WORKDIR /
 COPY va.h /va.h
-COPY --from=scheme /target/patch.scm /src/patch.scm
+COPY --from=scheme /target/ /tools/

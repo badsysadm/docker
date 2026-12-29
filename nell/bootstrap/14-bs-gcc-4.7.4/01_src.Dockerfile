@@ -10,7 +10,7 @@ WORKDIR /src
 RUN mkdir -p /src/pkg && \
     wget --tries=3 -nv -O- "https://mirrors.kernel.org/gnu/gcc/gcc-${VERSION}/gcc-${VERSION}.tar.bz2" 2>/tmp/gcc-wget.err | \
     tar -xjf - -C /src/pkg --strip-components=1 || { cat /tmp/gcc-wget.err >&2; exit 1; }
-COPY --from=recipes /src/recipe/gcc-4.7.4/ /src/recipe/patches/
+COPY --from=recipes /src/recipe/gcc/ /src/recipe/patches/
 COPY --from=binutils_source /src/pkg/config.sub /src/config.sub
 
 FROM scratch

@@ -10,7 +10,8 @@
       (set! name (string-append "%." (cdr pair)))
       (set! deps (cons (string-append "%." (car pair)) deps))))
   (let ((rule (and (not (pos name #\%)) (hash-ref rules name))))
-    (unless (or default-goal (string-prefix? "." name) (pos name #\%))
+    (unless (or default-goal (and (string-prefix? "." name) (not (pos name #\/)))
+                (pos name #\%))
       (set! default-goal name))
     (if rule (set-car! rule (append (car rule) deps))
         (begin
@@ -224,6 +225,8 @@
          (set! saved (acons name (hash-ref variables name) saved))
          (definition body (not (equal? body line)))))
      (reverse (hash-ref target-vars goal '())))
+    (unless shell?
+      (for-each (lambda (key) (setenv key (lookup key '()))) exports))
     (action)
     (for-each (lambda (pair) (hash-set! variables (car pair) (cdr pair))) saved)))
 

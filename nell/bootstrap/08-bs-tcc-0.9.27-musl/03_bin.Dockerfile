@@ -3,6 +3,7 @@ ARG NAME=08-bs-tcc-0.9.27-musl
 ARG VERSION=0.9.27
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
+ARG VERSION
 ENV PATH=/usr/bin TMPDIR=/tmp
 WORKDIR /tmp
 WORKDIR /src/pkg

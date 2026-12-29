@@ -6,7 +6,7 @@ FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 
 ENV PATH=/usr/bin TMPDIR=/tmp
 
-WORKDIR /steps/mes-0.28/build/mes-0.28
+WORKDIR /bootstrap/mes
 RUN ["/usr/bin/cp", "/config.h", "include/mes/config.h"]
 RUN ["/usr/bin/mkdir", "include/arch"]
 RUN ["/usr/bin/cp", "include/linux/x86_64/kernel-stat.h", "include/arch/kernel-stat.h"]
@@ -61,4 +61,4 @@ LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Compile the GNU Mes interpreter with M2-Planet"
 
 COPY --from=build /usr/ /target/usr/
-COPY --from=build /steps/mes-0.28/build/ /target/steps/mes-0.28/build/
+COPY --from=build /bootstrap/ /target/bootstrap/

@@ -10,7 +10,6 @@ COPY debian/patches /src/patches/
 COPY syscall.s /src/pkg/src/internal/x86_64/syscall_amd64.s
 COPY headers.c /src/headers.c
 RUN ["/tools/mes-m2", "/tools/patch.scm", "/src/patches/_build.patch"]
-COPY build/libc.scm /src/libc.scm
 COPY build/Makefile /src/Makefile
 RUN ["/tools/make", "-j1", "-f", "/src/Makefile"]
 
