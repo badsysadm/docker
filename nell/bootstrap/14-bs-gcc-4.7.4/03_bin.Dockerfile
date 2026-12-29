@@ -7,8 +7,9 @@ ENV PATH=/tools:/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
-COPY debian/patches/_build.patch /src/patches/_build.patch
-RUN /tools/mes-m2 /tools/patch.scm /src/recipe/patches/000[2-8]-*.patch /src/patches/_build.patch
+COPY debian/patches/ /src/patches/
+RUN /tools/mes-m2 /tools/patch.scm /src/recipe/patches/000[2-8]-*.patch \
+    /src/patches/_build.patch /src/patches/_stamp-bits.patch
 RUN cp /src/config.sub ./config.sub
 RUN touch gcc/configure
 RUN ar rc /usr/lib/libm.a
