@@ -47,6 +47,7 @@ RUN CFLAGS="-O2 -ffunction-sections -fdata-sections" \
         --with-isl
 
 RUN make -j$(nproc) \
+        --eval='all-gnattools: private STAGE1_LDFLAGS += $(SYSROOT_CFLAGS_FOR_TARGET)' \
         MULTILIB_OSDIRNAMES=m64=. \
         GNATLIBCFLAGS="-O2 -fPIC" \
         GOCFLAGS_FOR_TARGET="-O2 -fPIC" \
