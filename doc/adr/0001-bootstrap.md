@@ -59,4 +59,4 @@ Scheme из GNU Mes. Вынести запуск программ и приме�
 - [Правила сборки NELL](../../nell/README.md)
 - [План начальной сборки](../plans/bootstrap.md)
 - [Начальные инструменты Stage0 для AMD64](../../nell/bootstrap/01-bs-stage0/03_bin.Dockerfile)
-- [Итоговый компилятор](../../nell/bootstrap/18-bs-gcc-15.2.0/03_bin.Dockerfile)
+- [Итоговый компилятор](../../nell/bootstrap/17-bs-gcc-15.2.0/03_bin.Dockerfile)

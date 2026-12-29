@@ -167,30 +167,29 @@ lldap: version ?= 0.6.3
 buildbot: version ?= 4.3.0
 
 01-bs-stage0 02-bs-mes 03-bs-scheme-tools: section = bootstrap
-04-bs-nyacc 05-bs-mescc 06-bs-tcc-0.9.26: section = bootstrap
-07-bs-tcc-0.9.27-mes 08-bs-musl-1.2.5-tcc 09-bs-tcc-0.9.27-musl: section = bootstrap
-10-bs-busybox 11-bs-binutils 12-bs-gmp: section = bootstrap
-13-bs-mpfr 14-bs-mpc 15-bs-gcc-4.7.4: section = bootstrap
-16-bs-musl-1.2.5-gcc 17-bs-gcc-9.5.0 18-bs-gcc-15.2.0: section = bootstrap
+04-bs-mescc 05-bs-tcc-0.9.26: section = bootstrap
+06-bs-tcc-0.9.27-mes 07-bs-musl-1.2.5-tcc 08-bs-tcc-0.9.27-musl: section = bootstrap
+09-bs-busybox 10-bs-binutils 11-bs-gmp: section = bootstrap
+12-bs-mpfr 13-bs-mpc 14-bs-gcc-4.7.4: section = bootstrap
+15-bs-musl-1.2.5-gcc 16-bs-gcc-9.5.0 17-bs-gcc-15.2.0: section = bootstrap
 
 01-bs-stage0: version ?= 45d90f5955b6907dc6cdea9ebafce558359edcd3
 02-bs-mes: version ?= 0.28
 03-bs-scheme-tools: version ?= 1.0
-04-bs-nyacc: version ?= 1.00.2-lb1
-05-bs-mescc: version ?= 0.28
-06-bs-tcc-0.9.26: version ?= 0.9.26
-07-bs-tcc-0.9.27-mes: version ?= 0.9.27
-08-bs-musl-1.2.5-tcc: version ?= 1.2.5
-09-bs-tcc-0.9.27-musl: version ?= 0.9.27
-10-bs-busybox: version ?= 1.36.1
-11-bs-binutils: version ?= 2.30
-12-bs-gmp: version ?= 6.2.1
-13-bs-mpfr: version ?= 4.1.0
-14-bs-mpc: version ?= 1.2.1
-15-bs-gcc-4.7.4: version ?= 4.7.4
-16-bs-musl-1.2.5-gcc: version ?= 1.2.5
-17-bs-gcc-9.5.0: version ?= 9.5.0
-18-bs-gcc-15.2.0: version ?= 15.2.0
+04-bs-mescc: version ?= 0.28
+05-bs-tcc-0.9.26: version ?= 0.9.26
+06-bs-tcc-0.9.27-mes: version ?= 0.9.27
+07-bs-musl-1.2.5-tcc: version ?= 1.2.5
+08-bs-tcc-0.9.27-musl: version ?= 0.9.27
+09-bs-busybox: version ?= 1.36.1
+10-bs-binutils: version ?= 2.30
+11-bs-gmp: version ?= 6.2.1
+12-bs-mpfr: version ?= 4.1.0
+13-bs-mpc: version ?= 1.2.1
+14-bs-gcc-4.7.4: version ?= 4.7.4
+15-bs-musl-1.2.5-gcc: version ?= 1.2.5
+16-bs-gcc-9.5.0: version ?= 9.5.0
+17-bs-gcc-15.2.0: version ?= 15.2.0
 
 include mk/core.mk
 include mk/bs.mk
