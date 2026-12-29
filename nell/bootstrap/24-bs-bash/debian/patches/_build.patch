@@ -1,0 +1,5 @@
+--- a/steps/bash-2.05b/mk/common.mk
++++ b/steps/bash-2.05b/mk/common.mk
+@@ -34 +34 @@
+-	-DCONF_HOSTTYPE=\"i386\" \
++	-DCONF_HOSTTYPE=\"x86_64\" \

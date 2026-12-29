@@ -1,8 +1,0 @@
-if match ${ARCH} riscv64; then
-    tcc-boot2 -c -D HAVE_CONFIG_H=1 -I include -I include/linux/${MES_ARCH} -o lib-arm64.o ../${TCC_PKG}/lib/lib-arm64.c
-    tcc-boot2 -c -D TCC_TARGET_X86_64=1 -o va.o ../${TCC_PKG}/lib/va_list.c
-tcc-boot2 -ar cr ${LIBDIR}/tcc/libtcc1.a libtcc1.o va.o lib-arm64.o
-else
-    tcc-boot2 -c -D TCC_TARGET_X86_64=1 -o va.o ../${TCC_PKG}/lib/va_list.c
-tcc-boot2 -ar cr ${LIBDIR}/tcc/libtcc1.a libtcc1.o va.o
-fi

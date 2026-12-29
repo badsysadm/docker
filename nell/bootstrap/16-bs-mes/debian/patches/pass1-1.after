@@ -1,5 +1,0 @@
-fi
-
-if match ${PHASE} mes; then
-cd build
-cp ../files/config.h ${MES_PREFIX}/include/mes

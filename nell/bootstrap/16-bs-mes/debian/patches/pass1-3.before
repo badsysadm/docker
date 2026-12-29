@@ -1,4 +1,0 @@
-cd ../${MES_PKG}
-
-# Create mescc.scm
-mescc_in=scripts/mescc.scm.in

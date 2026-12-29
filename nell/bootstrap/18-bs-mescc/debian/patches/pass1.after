@@ -1,4 +1,0 @@
-# Create mescc.scm
-mescc_in=scripts/mescc.scm.in
-
-mescc_scm=${BINDIR}/mescc.scm

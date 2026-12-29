@@ -1,4 +1,0 @@
-set -ex
-cd build
-cd ${pkg}
-cp ../../mk/main.mk Makefile

@@ -1,5 +1,0 @@
-# test tcc-mes
-
-catm ../${MES_PKG}/include/stdarg.h include/stdarg.h /va.h
-cp ../${MES_PKG}/include/stdarg.h ${INCDIR}/stdarg.h
-cd ../${MES_PKG}

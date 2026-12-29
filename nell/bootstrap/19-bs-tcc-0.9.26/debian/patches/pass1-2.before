@@ -1,5 +1,0 @@
-# test tcc-mes
-tcc-mes -version
-
-# Recompile the mes C library
-cd ../${MES_PKG}

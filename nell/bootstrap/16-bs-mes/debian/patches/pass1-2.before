@@ -1,4 +1,0 @@
-chmod 755 ${BINDIR}/mes-m2
-
-# Rebuild pregenerated files in nyacc
-cd ../${NYACC_PKG}

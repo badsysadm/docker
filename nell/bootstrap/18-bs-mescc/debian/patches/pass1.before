@@ -1,8 +1,0 @@
-# Create mescc.scm
-mescc_in=scripts/mescc.scm.in
-replace --file ${mescc_in} --output ${mescc_in} --match-on @prefix@ --replace-with ${PREFIX}
-replace --file ${mescc_in} --output ${mescc_in} --match-on @VERSION@ --replace-with ${MES_VERSION}
-replace --file ${mescc_in} --output ${mescc_in} --match-on @mes_cpu@ --replace-with ${MES_ARCH}
-replace --file ${mescc_in} --output ${mescc_in} --match-on @mes_kernel@ --replace-with linux
-
-mescc_scm=${BINDIR}/mescc.scm

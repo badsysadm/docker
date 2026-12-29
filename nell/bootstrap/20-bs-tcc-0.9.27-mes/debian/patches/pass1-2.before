@@ -1,5 +1,0 @@
-    -static \
-    -o ${BINDIR}/tcc \
-    -D TCC_TARGET_I386=1 \
-    -D CONFIG_TCCDIR=\"${LIBDIR}/tcc\" \
-    -D CONFIG_TCC_CRTPREFIX=\"${LIBDIR}\" \
