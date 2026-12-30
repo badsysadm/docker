@@ -22,7 +22,7 @@ RUN LIBS="${GMP_LIBS}" ../pkg/configure --prefix=/usr --libdir=/usr/lib --build=
     --enable-languages=c,c++ --disable-libstdcxx-pch --disable-multilib --disable-nls --disable-werror \
     --disable-libsanitizer --disable-libquadmath --disable-libgomp \
     --disable-libssp --disable-libatomic --disable-libitm --disable-lto --without-isl
-RUN make -j4 HOST_GMPLIBS="${GMP_LIBS}" \
+RUN make -j8 HOST_GMPLIBS="${GMP_LIBS}" \
     MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
     all
 RUN make -j1 HOST_GMPLIBS="${GMP_LIBS}" \

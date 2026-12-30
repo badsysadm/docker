@@ -23,7 +23,7 @@ RUN gcc_cv_libc_provides_ssp=yes gcc_cv_target_dl_iterate_phdr=yes ../pkg/config
     --disable-nls --disable-werror --disable-libsanitizer --disable-libquadmath \
     --disable-libgomp --disable-libssp --disable-libatomic --disable-libitm \
     --disable-libvtv --disable-lto --without-isl
-RUN make -j1 MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
+RUN make -j4 MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
     MAKEINFO=true all-gcc all-target-libgcc all-target-libstdc++-v3
 RUN make -j1 MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
     MAKEINFO=true install-gcc install-target-libgcc install-target-libstdc++-v3

@@ -19,7 +19,7 @@ RUN LIBS="${GMP_LIBS}" ../pkg/configure --prefix=/usr --build=x86_64-linux-musl 
     --disable-nls --disable-werror --disable-libsanitizer --disable-libquadmath \
     --disable-libgomp --disable-libssp --disable-libatomic --disable-libitm \
     --disable-libvtv --disable-lto --without-isl
-RUN make -j4 HOST_GMPLIBS="${GMP_LIBS}" \
+RUN make -j8 HOST_GMPLIBS="${GMP_LIBS}" \
     MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
     MAKEINFO=true all-gcc all-target-libgcc all-target-libstdc++-v3
 RUN make -j1 HOST_GMPLIBS="${GMP_LIBS}" \

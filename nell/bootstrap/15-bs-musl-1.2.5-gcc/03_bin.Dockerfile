@@ -8,7 +8,7 @@ ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
 RUN CC="gcc -static" ./configure --host=x86_64-linux-musl --prefix=/usr --disable-shared --disable-wrapper
-RUN make -j1 CROSS_COMPILE=
+RUN make -j4 CROSS_COMPILE=
 RUN make -j1 CROSS_COMPILE= DESTDIR=/src/target install-libs install-headers
 
 FROM scratch AS bundle

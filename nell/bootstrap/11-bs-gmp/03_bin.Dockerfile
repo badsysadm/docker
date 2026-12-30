@@ -12,7 +12,7 @@ RUN ["/tools/mes-m2", "/tools/patch.scm", "/src/patches/_build.patch"]
 ENV CC=tcc LD=tcc AR="tcc -ar" RANLIB=true
 ENV CFLAGS="-O2 -fPIC" LDFLAGS="-static" MAKEINFO=true
 RUN ./configure --build=x86_64-linux-musl --prefix=/usr --disable-shared --enable-static --disable-assembly
-RUN make -j1 MAKEINFO=true
+RUN make -j4 MAKEINFO=true
 RUN make -j1 MAKEINFO=true install
 RUN rm -rf /usr/share/doc /usr/share/man /usr/share/info
 
