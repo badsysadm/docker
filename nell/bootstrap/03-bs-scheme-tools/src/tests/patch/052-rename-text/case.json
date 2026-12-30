@@ -1,0 +1,39 @@
+{
+  "files": {
+    "f": [
+      "0644",
+      "a\nb\n"
+    ]
+  },
+  "patches": [
+    "diff --git a/f b/g\nsimilarity index 50%\nrename from f\nrename to g\n--- a/f\n+++ b/g\n@@ -1 +1 @@\n-a\n+A\n"
+  ],
+  "gnu_args": [
+    "-p1",
+    "-f",
+    "-F0",
+    "--no-backup-if-mismatch"
+  ],
+  "policy": "match",
+  "gnu": [
+    0,
+    {
+      "g": [
+        "-",
+        "0644",
+        "A\nb\n"
+      ]
+    }
+  ],
+  "auxiliary": {},
+  "scheme": [
+    0,
+    {
+      "g": [
+        "-",
+        "0644",
+        "A\nb\n"
+      ]
+    }
+  ]
+}

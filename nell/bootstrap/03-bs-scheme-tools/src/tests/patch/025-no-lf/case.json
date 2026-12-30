@@ -14,7 +14,7 @@
     "-F0",
     "--no-backup-if-mismatch"
   ],
-  "policy": "review",
+  "policy": "match",
   "gnu": [
     0,
     {

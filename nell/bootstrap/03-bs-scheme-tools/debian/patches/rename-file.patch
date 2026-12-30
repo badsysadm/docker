@@ -1,0 +1,25 @@
+--- a/m2/mes.c
++++ b/m2/mes.c
+@@ -1274,6 +1274,14 @@
+   BUILTINS [i].arity = arity;
+   *index = i + 1;
+   return acons (cstring_to_symbol (name), make_builtin (i), a);
++}
++
++struct scm *
++bootstrap_rename_file (struct scm *source, struct scm *target)
++{
++  long from = cast_charp_to_long (cell_bytes (source->string));
++  long to = cast_charp_to_long (cell_bytes (target->string));
++  return make_number (_sys_call2 (SYS_rename, from, to));
+ }
+ 
+ struct scm *
+@@ -1425,6 +1433,7 @@
+   a = init_builtin (&index, "getcwd", 0, &getcwd_, a);
+   a = init_builtin (&index, "dup", 1, &dup_, a);
+   a = init_builtin (&index, "dup2", 2, &dup2_, a);
++  a = init_builtin (&index, "core:rename-file", 2, &bootstrap_rename_file, a);
+   a = init_builtin (&index, "delete-file", 1, &delete_file, a);
+   a = init_builtin (&index, "uname", 0, &uname_, a);
+ 
