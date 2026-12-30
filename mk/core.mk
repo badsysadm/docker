@@ -15,10 +15,6 @@ shell_quote = '$(subst ','"'"',$(1))'
 BUILD_ARG_NELL = --build-arg $(call shell_quote,REGISTRY=$(REGISTRY)) \
                  --build-arg $(call shell_quote,AUTHORS=$(AUTHORS))
 
-ifneq ($(BOOTSTRAP_JOBS),)
-nell/bootstrap/16-bs-gcc-%/03_bin.Dockerfile nell/bootstrap/17-bs-gcc-%/03_bin.Dockerfile: private BUILD_ARG_NELL += --build-arg $(call shell_quote,BOOTSTRAP_JOBS=$(BOOTSTRAP_JOBS))
-endif
-
 kaniko:
 	mkdir -p .build/oci-bundle .build/rootfs
 	skopeo copy --src-tls-verify=false docker://$(KANIKO_IMAGE) oci:.build/oci-bundle:latest

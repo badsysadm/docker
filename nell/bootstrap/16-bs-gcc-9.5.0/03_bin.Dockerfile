@@ -3,7 +3,6 @@ ARG NAME=16-bs-gcc-9.5.0
 ARG VERSION=9.5.0
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
-ARG BOOTSTRAP_JOBS=2
 ENV PATH=/tools:/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
@@ -20,7 +19,7 @@ RUN LIBS="${GMP_LIBS}" ../pkg/configure --prefix=/usr --build=x86_64-linux-musl 
     --disable-nls --disable-werror --disable-libsanitizer --disable-libquadmath \
     --disable-libgomp --disable-libssp --disable-libatomic --disable-libitm \
     --disable-libvtv --disable-lto --without-isl
-RUN make -j"${BOOTSTRAP_JOBS}" HOST_GMPLIBS="${GMP_LIBS}" \
+RUN make -j4 HOST_GMPLIBS="${GMP_LIBS}" \
     MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
     MAKEINFO=true all-gcc all-target-libgcc all-target-libstdc++-v3
 RUN make -j1 HOST_GMPLIBS="${GMP_LIBS}" \
