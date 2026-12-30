@@ -15,6 +15,9 @@ bootstrap_builtins (struct scm *env)
 {
   struct scm *builtins = mes_builtins (env);
   unsigned short index = length__ (builtins) - length__ (env);
+  builtins = init_builtin (&index, "core:patch-output", 3, &patch_output, builtins);
+  builtins = init_builtin (&index, "core:patch-unlink", 1, &patch_unlink, builtins);
+  builtins = init_builtin (&index, "core:patch-mtime", 1, &patch_mtime, builtins);
   return init_builtin (&index, "core:close-file-port", 1, &close_file_port, builtins);
 }
 

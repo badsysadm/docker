@@ -330,11 +330,6 @@
             (loop (cdr ops) (+ n 1) (+ n 1) out)
             (loop (cdr ops) n n (cons (cdar ops) out))))))))
 
-(define (open-result file)
-  (let ((port (open-output-file file #o666)))
-    (when (< port 0) (fail "Не удалось открыть для записи " file))
-    port))
-
 ;; Первый Mes ещё не имеет расширений для работы с метаданными.
 (define extended? (defined? 'core:file-mode))
 (define (mode-of file) (and extended? file (core:file-mode file)))
@@ -383,26 +378,52 @@
    ((and mode (not (equal? (kind mode) #o100000))) (fail "Not a regular file " path))
    (else (contents path))))
 
-(define (set-mode path mode)
-  (when (and mode (not (link? mode)) (not dry?))
-    (chmod path (logand mode #o7777))))
+(define (file-error path status)
+  (fail path ": "
+        (case status
+         ((-5) "Input/output error") ((-13) "Permission denied")
+         ((-28) "No space left on device") ((-30) "Read-only file system")
+         (else (string-append "errno " (number->string (- 0 status)))))))
+
+(define (unlink-file file)
+  (let ((rc (core:patch-unlink file)))
+    (unless (zero? rc) (file-error file rc))))
+
+;; Создаём временный файл в том же каталоге. Коллизия имени не даёт
+;; права перезаписывать или удалять чужой файл.
+(define (save-file path text mode source stamp backup)
+  (unless dry?
+    (unless (parents path #t) (fail "Invalid directory " path))
+    (let* ((slash (string-rindex path #\/))
+           (dir (if slash (substring path 0 (+ slash 1)) ""))
+           (dest (and (not (equal? path "-")) path)))
+      (let choose ((n 0))
+        (let* ((tmp (string-append dir ".patch-tmp-" (number->string n)))
+               (rc (if (or (equal? tmp path) (equal? tmp source)) -17
+                       (core:patch-output dest text
+                          (list tmp source (or mode -1) (or stamp -1) backup)))))
+          (cond
+           ((and (= rc -17) (< n 1024)) (choose (+ n 1)))
+           ((not (zero? rc)) (file-error path rc))))))))
 
 (define (install path text mode)
-  (unless dry?
-    (cond
-     ((equal? path "-") (display text))
-     ((not extended?) (write-result path text))
-     (else
-      (unless (parents path #t) (fail "Invalid directory " path))
-      (let choose ((tmp (string-append path ".patch-tmp")))
-        (if (mode-of tmp) (choose (string-append tmp "~"))
-            (begin
-              (if (link? mode)
-                  (unless (zero? (core:symlink tmp text)) (fail "Cannot create link " path))
-                  (begin (write-result tmp text) (set-mode tmp mode)))
-              (unless (zero? (core:rename-file tmp path))
-                (delete-file tmp)
-                (fail "Cannot replace " path)))))))))
+  (save-file path text mode #f #f 0))
+
+(define (save-backup file text mode)
+  (let ((name (backup-name file)))
+    (when (equal? name file) (fail "Backup would replace " file))
+    (save-file name text mode (and mode file) #f 1)))
+
+(define (output-time source exists timestamp mismatch)
+  (and timestamp set-time?
+       (let* ((label (if reverse? new-label old-label))
+              (expected (and label (stamp label))))
+         (cond
+          ((and (not force?) exists expected (not (equal? expected (core:patch-mtime source))))
+           (say "Not setting time of file " source " (time mismatch)\n") #f)
+          ((and (not force?) mismatch)
+           (say "Not setting time of file " source " (contents mismatch)\n") #f)
+          (else timestamp)))))
 
 (define (octal s)
   (let loop ((chars (string->list s)) (n 0))
@@ -597,11 +618,6 @@
                 (reverse new) (list (add "#endif")) (conditional rest)))
        ((eq? (caar rest) #\-) (scan (cdr rest) (cons (car rest) old) new))
        (else (scan (cdr rest) old (cons (car rest) new))))))))
-
-(define (write-result file text)
-  (unless dry?
-    (if (equal? file "-") (display text)
-        (with-file file open-result with-output-to-port (lambda () (display text))))))
 
 (define (simple-backup file)
   (let ((slash (string-rindex file #\/)))
@@ -840,28 +856,26 @@
         (when (or backup? (and backup-mismatch? mismatch))
           (unless (member file backups)
             (let ((dest (mode-of file)))
-              (install (backup-name file) (if dest (file-data file dest) (if move "" text)) dest))
+              (save-backup file (if dest (file-data file dest) (if move "" text)) dest))
             (set! backups (cons file backups)))
           (when (and move (equal? action "renamed") (not (member source backups)))
-            (install (backup-name source) text original)
+            (save-backup source text original)
             (set! backups (cons source backups))))
         (cond
          ((and (or (and (not posix?) (not to)) empty-remove?) (equal? new "") exists (not output))
-          (delete-file file)
+          (unlink-file file)
           (unless posix? (remove-parents file)))
-         ((or output move (not (equal? new text)) (not exists))
+         ((or output move mode (not (equal? new text)) (not exists))
           (if (and output output-started? (not (equal? output "-")))
               (install out (string-append (contents output) new) (mode-of output))
-              (install out new (or mode original)))
+              (save-file out new (or mode original)
+                         (and exists (not follow) (not saved) source)
+                         (output-time source exists timestamp mismatch) 0))
           (when output (set! output-started? #t))
           (when (and move (not already) (equal? action "renamed") (not output)
                      (not (member source written)))
-            (delete-file source)))
-         (mode (set-mode file mode)))
-        (set! written (cons file written))
-        (when (and extended? timestamp set-time? (mode-of out))
-          (if mismatch (say "Not setting time of file " file " (time mismatch)\n")
-              (unless (zero? (core:set-time out timestamp)) (fail "Cannot set timestamp " out)))))
+            (unlink-file source))))
+        (set! written (cons file written)))
       (save-rejects (and (not (and ignored? (not exists))) (if (equal? output "-") file out)) result)
       (set! context? #f)
       (set! keep-index "")
@@ -1002,7 +1016,9 @@
 (define (ed-file file lines)
   (let loop ((rest lines) (text (if (file-exists? file) (contents file) "")))
     (if (or (null? rest) (equal? (car rest) "") (string-prefix? "--- " (car rest)))
-        (begin (install (or output file) text (mode-of file)) rest)
+        (begin
+          (save-file (or output file) text (mode-of file) (and (mode-of file) file) #f 0)
+          rest)
         (let* ((cmd (car rest)) (i (command-index cmd)))
           (unless (and i (= i (- (string-length cmd) 1))) (fail "Invalid ed command"))
           (let* ((op (string-ref cmd i)) (span (interval (substring cmd 0 i)))

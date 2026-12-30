@@ -43,7 +43,7 @@ RUN ["/usr/bin/catm", "m2/mes.c", \
     "lib/linux/dup.c", "lib/linux/dup2.c", "lib/string/strcmp.c", "lib/string/memcmp.c", \
     "lib/linux/uname.c", "lib/linux/unlink.c", "src/builtins.c", "src/core.c", \
     "src/display.c", "src/eval-apply.c", "src/gc.c", "src/hash.c", \
-    "src/lib.c", "src/math.c", "/src/ports.c", "src/mes.c", \
+    "src/lib.c", "src/math.c", "/src/patch-output.c", "/src/ports.c", "src/mes.c", \
     "src/module.c", "src/posix.c", "src/reader.c", "src/string.c", \
     "src/struct.c", "src/symbol.c", "src/variable.c", "src/compiler.c", \
     "src/vector.c"]
