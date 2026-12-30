@@ -75,11 +75,30 @@
   (capture-output "for f in $1; do if test -e \"$f\"; then printf '%s\\n' \"$f\"; fi; done" #f text))
 
 (define (physical-name path)
+  ;; В профиле 09 нет readlink. test -e исключает оборванные и циклические
+  ;; ссылки, ls показывает адрес последней ссылки, cd -P раскрывает каталог.
   (capture-output
    "test -e \"$1\" || exit 0
-    if command -v readlink >/dev/null; then readlink -f \"$1\"
-    elif test -d \"$1\"; then cd -P \"$1\" && pwd -P
-    else cd -P \"${1%/*}\" && printf '%s/%s\\n' \"$(pwd -P)\" \"${1##*/}\"; fi"
+if command -v readlink >/dev/null; then exec readlink -f \"$1\"; fi
+p=$1
+while test -L \"$p\"; do
+  entry=$(ls -ld \"$p\") || exit 0
+  target=${entry#*\" -> \"}
+  test \"$target\" != \"$entry\" || exit 0
+  case $target in
+    /*) p=$target ;;
+    *) p=${p%/*}/$target ;;
+  esac
+  test -e \"$p\" || exit 0
+done
+if test -d \"$p\"; then
+  cd -P \"$p\" && pwd -P
+else
+  dir=${p%/*}
+  cd -P \"${dir:-/}\" || exit 0
+  dir=$(pwd -P)
+  printf '%s/%s\\n' \"${dir%/}\" \"${p##*/}\"
+fi"
    #f (if (string-prefix? "/" path) path (string-append (lookup "CURDIR" '()) "/" path))))
 
 (define (raw-value key env)

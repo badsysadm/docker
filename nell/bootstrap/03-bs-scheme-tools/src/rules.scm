@@ -22,8 +22,12 @@
       (set! deps (cons (string-append "%." (car pair)) deps))))
   (when order
     (set! deps (list-head deps (- (length deps) (length order))))
-    (unless (or double? (pos name #\%))
+    (unless (or secondary? double? (pos name #\%))
       (hash-set! ordered name (append (hash-ref ordered name '()) (cdr order)))))
+  ;; Сохраняем обе части объявления вместе при переносе рецепта в начало.
+  (when (and secondary? (not double?) (not (pos name #\%))
+             (or order (some? pair? deps)))
+    (set! deps (list (cons deps (if order (cdr order) '())))))
   (let* ((rule (and (not double?) (not (pos name #\%)) (hash-ref rules name)))
          (previous (and rule (car rule))))
     (unless (or default-goal (and (string-prefix? "." name) (not (pos name #\/)))
@@ -78,12 +82,46 @@
 (define (substitute-dep dep part)
   (if (pair? dep) (list (replace-stem (car dep) part)) (replace-stem dep part)))
 
+(define (expand-deps deps env)
+  (apply append (map (lambda (d)
+                       (if (pair? d) (glob-deps (expand-text (car d) env)) (list d)))
+                     deps)))
+
 (define (resolve-deps deps goal part)
   (if (or (not secondary?) (not (some? pair? deps))) deps
-      (let ((env (list (cons "@" goal) (cons "*" part))))
-        (apply append (map (lambda (d)
-                             (if (pair? d) (glob-deps (expand-text (car d) env)) (list d)))
-                           deps)))))
+      (expand-deps deps (list (cons "@" goal) (cons "*" part)))))
+
+;; GNU Make 4.4.1 уже видит все простые зависимости. Отложенные
+;; объявления раскрываются по очереди на своих местах в списке.
+(define (secondary-deps deps order goal part)
+  (define (pending? item)
+    (and (pair? item) (or (some? pair? (car item)) (some? pair? (cdr item)))))
+  (define (collect items)
+    (let ((normal '()) (ordered-files order))
+      (for-each
+       (lambda (item)
+         (cond
+          ((string? item) (set! normal (cons item normal)))
+          ((not (pending? item))
+           (set! normal (append (reverse (car item)) normal))
+           (set! ordered-files (append ordered-files (cdr item))))))
+       items)
+      (cons (reverse normal) ordered-files)))
+  (let loop ((done '()) (rest deps))
+    (cond
+     ((null? rest) (collect (reverse done)))
+     ((not (pending? (car rest))) (loop (cons (car rest) done) (cdr rest)))
+     (else
+      (let* ((known (collect (append (reverse done) (cdr rest))))
+             (files (car known))
+             (env (list (cons "@" goal) (cons "*" part) (cons "?" "")
+                        (cons "<" (if (pair? files) (car files) ""))
+                        (cons "^" (join-items (unique-deps files) " "))
+                        (cons "+" (join-items files " "))
+                        (cons "|" (join-items (unique-deps (cdr known)) " "))))
+             (normal (expand-deps (caar rest) env))
+             (ordered-files (expand-deps (cdar rest) env)))
+        (loop (cons (cons normal ordered-files) done) (cdr rest)))))))
 
 (define target-vars (make-hash-table 1021))
 (define pattern-vars '())
@@ -245,6 +283,20 @@
         (loop (- i 1))
         (odd? (- (string-length line) i)))))
 
+(define (path-dirs text)
+  (if (pos text #\:) (words (string-join (string-split text #\:) " ")) (words text)))
+
+;; vpath без каталогов отменяет один шаблон, без аргументов — все.
+(define (set-vpath text)
+  (let ((items (words text)))
+    (cond
+     ((null? items) (set! paths '()))
+     ((null? (cdr items))
+      (set! paths (filter (lambda (item) (not (equal? (car item) (car items)))) paths)))
+     (else
+      (let ((dirs (path-dirs (string-join (cdr items) " "))))
+        (set! paths (append paths (list (cons (car items) dirs)))))))))
+
 (define (read-text file text)
   (let ((prefix "") (recipe-line? #f) (current '()) (parents '()) (active #t)
         (macro-name #f) (nesting 0) (body '()))
@@ -278,7 +330,7 @@
                        (when (file-exists? path) (read-rules path)))
                     (words (expand-text value '()))))
          ((equal? key "vpath")
-          (set! paths (append paths (list (words (expand-text value '()))))))
+          (set-vpath (expand-text value '())))
          ((equal? key "undefine")
           (let* ((name (expand-text value '())) (old (hash-ref variables name)))
             (unless (and old (or (eq? (car old) 'command) (forced? name old)))
@@ -402,7 +454,7 @@
       (let loop ((dirs (append (apply append (map (lambda (item)
                                                   (if (and (pair? item) (stem (car item) path))
                                                       (cdr item) '())) paths))
-                               (words (lookup "VPATH" '())))))
+                               (path-dirs (lookup "VPATH" '())))))
         (and (pair? dirs)
              (let ((file (string-append (car dirs) "/" path)))
                (if (file-exists? file) file (loop (cdr dirs))))))))
@@ -552,10 +604,13 @@
     (unless (or rule file (hash-ref phony goal)) (fail "Нет правила для " goal))
     (when rule
       (let* ((part (or (hash-ref stems goal) ""))
-             (normal (if explicit (resolve-deps (car explicit) goal part) '()))
+             (raw (if explicit (car explicit) '()))
+             (expanded (and secondary? (not double?) (some? pair? raw)
+                            (secondary-deps raw ordered-deps goal part)))
+             (normal (if expanded (car expanded) (resolve-deps raw goal part)))
              (names (if match-rule (append (car rule) normal) normal))
              (order (append (if match-rule (caddr match-rule) '())
-                            (resolve-deps ordered-deps goal part)))
+                            (if expanded (cdr expanded) (resolve-deps ordered-deps goal part))))
              (serial? (special? ".NOTPARALLEL" goal))
              (files (build-deps names order (cons goal parents) serial?))
              (deps (car files))
@@ -590,9 +645,26 @@
               (if parallel? (schedule goal action) (action)))))))
     (or file goal)))
 
-;; Отложить ошибку include до разбора правил, способных создать файл.
-;; Уже прочитанные файлы без правила не требуют повторного чтения.
-(define (remake-includes)
+;; Сохраняем содержимое и время до выполнения рецепта. cp -p и test -nt
+;; есть и в сокращённом BusyBox. До появления оболочки сравниваем текст.
+(define (remake-file path exists)
+  (let ((copy (string-append scratch ".before"))
+        (before (and exists (not shell?) (contents path))))
+    (when (and exists shell?) (run "cp" "-pL" path copy))
+    (build path '())
+    (when parallel? (await-goals (list (owner path))))
+    (let ((changed
+           (and (file-exists? path)
+                (or (not exists)
+                    (if shell?
+                        (or (newer? path (list copy)) (newer? copy (list path))
+                            (not (zero? (invoke "cmp" "-s" path copy))))
+                        (not (equal? before (contents path))))))))
+      (when (and exists shell?) (run "rm" "-f" copy))
+      changed)))
+
+;; Проверяем также файлы из -f. Стандартный ввод нельзя пересобрать.
+(define (remake-makefiles inputs)
   (let ((changed #f) (missing #f))
     (for-each
      (lambda (entry)
@@ -601,13 +673,12 @@
               (rule (hash-ref rules path)))
          (when (and (not (hash-ref phony path))
                     (or (and rule (pair? (cdr rule)))
-                        (and (not exists) (implicit path))))
-           (let ((before (and exists (contents path))))
-             (build path '())
-             (when parallel? (await-goals (list (owner path))))
-             (when (and (file-exists? path) (not (equal? before (contents path))))
-               (set! changed #t))))
+                        (and (not exists) (implicit path)))
+                    (remake-file path exists))
+           (set! changed #t))
          (when (and (cdr entry) (not (file-exists? path))) (set! missing path))))
-     (reverse includes))
+     (append (reverse includes)
+             (map (lambda (path) (cons path #t))
+                  (filter (lambda (path) (not (equal? path "-"))) inputs))))
     (when (and missing (not changed)) (fail "Нет файла " missing))
     changed))

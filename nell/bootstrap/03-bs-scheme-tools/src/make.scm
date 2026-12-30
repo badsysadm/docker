@@ -177,7 +177,7 @@
   (let read-again ((count 0))
     (for-each read-rules inputs)
     (prepare-environment)
-    (when (and (pair? includes) (remake-includes))
+    (when (remake-makefiles inputs)
       (set! variables (make-hash-table 1021))
       (for-each (lambda (pair) (hash-set! variables (car pair) (cdr pair))) initial)
       (constant "MAKE_RESTARTS" (number->string (+ 1 count)))
