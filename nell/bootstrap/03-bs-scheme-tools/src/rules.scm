@@ -188,7 +188,7 @@
   (if (and (string-prefix? "'" s) (string-suffix? "'" s))
       (substring s 1 (- (string-length s) 1)) s))
 
-(define (execute command env)
+(define (execute goal command env)
   ;; Префиксы команд могут находиться внутри переменных и многострочных макросов.
   (define (execute-line line)
     (let loop ((s (trim line)) (quiet silent) (ignore #f))
@@ -201,7 +201,7 @@
         (when (or dry-run (not quiet)) (display s) (newline))
         (unless dry-run
           (let ((args (if shell? (list "/bin/sh" "-c" s) (map argument (words s)))))
-            (if ignore (apply system* args) (apply run args))))))))
+            (if ignore (apply system* args) (run-command goal args))))))))
   (split-lines (expand-text command env) #\newline execute-line))
 
 (define (search-file path)
@@ -310,7 +310,7 @@
                        (lambda ()
                          (with-target-vars goal
                            (lambda ()
-                             (for-each (lambda (command) (execute command env)) (reverse (cdr rule))))))))
+                             (for-each (lambda (command) (execute goal command env)) (reverse (cdr rule))))))))
                   (if parallel? (schedule goal action) (action)))))))
         (hash-set! built goal (or file goal))
         (or file goal))))

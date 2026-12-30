@@ -2,13 +2,29 @@
 ;; именно процесс запущенной синхронной команды.
 (define invoke system*)
 (define cleanup #f)
-(define (run program . args)
-  (let ((status (apply invoke program args)))
+;; Mes возвращает необработанный статус waitpid, в том числе при system*.
+(define (status-message status)
+  (let ((signal (logand status 127)))
+    (if (zero? signal)
+        (string-append "код выхода " (number->string (quotient status 256)))
+        (string-append "сигнал " (number->string signal)))))
+
+(define (run-command goal argv)
+  (let ((status (apply invoke argv)))
     (unless (zero? status)
-      (write (cons program args) (current-error-port))
+      (when goal
+        (display "Цель " (current-error-port))
+        (write goal (current-error-port))
+        (display ", " (current-error-port)))
+      (display (status-message status) (current-error-port))
+      (display ", команда " (current-error-port))
+      (write argv (current-error-port))
       (newline (current-error-port))
       (when cleanup (cleanup))
-      (exit 1))))
+      (exit (if (zero? (logand status 127)) (quotient status 256) 1)))))
+
+(define (run program . args)
+  (run-command #f (cons program args)))
 
 ;; Ранний Mes восстанавливает текущий порт, но оставляет файл открытым.
 (define (with-file path open-port redirect thunk)

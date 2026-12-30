@@ -50,7 +50,7 @@
     (unless item (fail "Неизвестный дочерний процесс " result))
     (set! workers (filter (lambda (entry) (not (eq? entry item))) workers))
     (unless (zero? (car item)) (run "rmdir" (slot-path (car item))))
-    (unless (or failed (zero? (cdr result))) (set! failed (caddr item)))))
+    (unless (or failed (zero? (cdr result))) (set! failed (cons (caddr item) (cdr result))))))
 
 (define (wait-worker) (reap (waitpid -1)))
 
@@ -61,7 +61,9 @@
   (when workdir
     (run "rm" "-rf" workdir)
     (set! workdir #f))
-  (when failed (fail "Ошибка сборки цели " failed)))
+  (when failed
+    (fail (string-append "Обработчик завершился (" (status-message (cdr failed)) "), цель ")
+          (car failed))))
 
 (define (await-goals names)
   (when (and (pair? workers)

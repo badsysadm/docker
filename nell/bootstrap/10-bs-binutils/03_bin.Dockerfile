@@ -12,9 +12,9 @@ WORKDIR /src/pkg
 RUN ./configure --prefix=/usr --build=x86_64-linux-musl \
     --disable-nls --disable-intl --disable-plugins --disable-dependency-tracking \
     --enable-deterministic-archives --with-sysroot=
-RUN make -j4 MAKEINFO=true all-gas configure-binutils configure-ld
-RUN make -j4 -C binutils ar ranlib nm-new objdump readelf
-RUN make -j4 -C ld MAKEINFO=true tooldir=/usr
+RUN make -j1 MAKEINFO=true all-gas configure-binutils configure-ld
+RUN make -j1 -C binutils ar ranlib nm-new objdump readelf
+RUN make -j1 -C ld MAKEINFO=true tooldir=/usr
 RUN install -D gas/as-new /src/target/usr/bin/as && \
     install -D ld/ld-new /src/target/usr/bin/ld && \
     install -D binutils/nm-new /src/target/usr/bin/nm && \
