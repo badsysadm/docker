@@ -9,10 +9,10 @@ COPY --from=mes /target/usr/bin/ /usr/bin/
 COPY --from=mes /target/bootstrap/mes/ /bootstrap/mes/
 COPY --from=mes /target/bootstrap/mes/mes/module/ /tools/mes/module/
 COPY --from=mes /target/bootstrap/mes/module/mes/ /tools/module/mes/
-COPY --from=src_image /src/run.scm /tools/run.scm
-COPY --from=src_image /src/patch.scm /tools/patch.scm
-COPY --from=src_image /src/expand.scm /tools/expand.scm
-COPY --from=src_image /src/rules.scm /tools/rules.scm
-COPY --from=src_image /src/jobs.scm /tools/jobs.scm
-COPY --from=src_image /src/make.scm /tools/make
+COPY --from=src_image /src/common/run.scm /tools/run.scm
+COPY --from=src_image /src/patch/patch.scm /tools/patch.scm
+COPY --from=src_image /src/make/expand.scm /tools/expand.scm
+COPY --from=src_image /src/make/rules.scm /tools/rules.scm
+COPY --from=src_image /src/make/jobs.scm /tools/jobs.scm
+COPY --from=src_image /src/make/make.scm /tools/make
 RUN ["/usr/bin/chmod", "755", "/tools/make"]

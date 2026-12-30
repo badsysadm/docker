@@ -1,7 +1,7 @@
 #!/bin/sh
 # Выполнять вне сборки профиля. Каждый пример получает новый каталог.
 set -eu
-tests=$(CDPATH= cd -P "$(dirname "$0")" && pwd)
+cases=$(CDPATH= cd -P "$(dirname "$0")/cases" && pwd)
 program=$(command -v "${1:-/tools/make}") || { echo "Не найден make" >&2; exit 2; }
 case $program in
     /*) ;;
@@ -21,7 +21,7 @@ case $only in
 esac
 passed=0
 failed=0
-for file in "$tests"/[0-9][0-9][0-9]-*.mk; do
+for file in "$cases"/[0-9][0-9][0-9]-*.mk; do
     name=${file##*/}
     id=${name%%-*}
     if test -n "$only" && test "$only" != "$id"; then continue; fi
@@ -36,10 +36,10 @@ for file in "$tests"/[0-9][0-9][0-9]-*.mk; do
     case $id in
         006|107) set -- -j1 NELLCLI=yes ;;
         016|017|062|080|091|093|098|100) set -- -j4 NELLCLI=yes all ;;
-        020) cp "$tests/sub.mk" "$dir/"
+        020) cp "$cases/sub.mk" "$dir/"
             set -- -s "$@" ;;
         090|092|096)
-            if test "$id" = 090; then cp "$tests/overrides.mk" "$dir/"; fi
+            if test "$id" = 090; then cp "$cases/overrides.mk" "$dir/"; fi
             set -- -s -j1 'MAKEOVERRIDES=MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' all ;;
     esac
     set -- timeout 30 make "$@"

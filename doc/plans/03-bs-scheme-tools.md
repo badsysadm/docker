@@ -46,11 +46,11 @@
   [правила разработки](../internal/documentation.md) и [планирования](../internal/plans.md).
 - [GNU Make Manual](https://www.gnu.org/software/make/manual/make.html)
   и [исходный текст руководства для тега 4.4.1](https://github.com/mirror/make/blob/4.4.1/doc/make.texi).
-- [Параметры и рекурсия](../../nell/bootstrap/03-bs-scheme-tools/src/make.scm),
-  [разбор и граф](../../nell/bootstrap/03-bs-scheme-tools/src/rules.scm),
-  [раскрытие](../../nell/bootstrap/03-bs-scheme-tools/src/expand.scm),
-  [планировщик](../../nell/bootstrap/03-bs-scheme-tools/src/jobs.scm)
-  и [запуск команд](../../nell/bootstrap/03-bs-scheme-tools/src/run.scm).
+- [Параметры и рекурсия](../../nell/bootstrap/03-bs-scheme-tools/src/make/make.scm),
+  [разбор и граф](../../nell/bootstrap/03-bs-scheme-tools/src/make/rules.scm),
+  [раскрытие](../../nell/bootstrap/03-bs-scheme-tools/src/make/expand.scm),
+  [планировщик](../../nell/bootstrap/03-bs-scheme-tools/src/make/jobs.scm)
+  и [запуск команд](../../nell/bootstrap/03-bs-scheme-tools/src/common/run.scm).
 
 ## Согласованный подход
 
@@ -74,7 +74,7 @@
 ### Требование к каждому исследуемому случаю
 
 Каждое новое наблюдение о поведении Make сопровождать воспроизводимым
-тестом в [src/tests](../../nell/bootstrap/03-bs-scheme-tools/src/tests/README.md).
+тестом в [src/make/tests](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/README.md).
 До добавления теста отмечать вывод как результат чтения кода.
 Для нового случая зафиксировать вход, опции, ожидаемый результат GNU Make
 и фактический результат Scheme Make. Не пропускать пример из-за отсутствия
@@ -288,7 +288,7 @@ GNU Make с `-j1` и Scheme Make с `-j1` и `-j4` завершили обе ц�
 
 ### 4. Постоянные тесты
 
-[Инструкция](../../nell/bootstrap/03-bs-scheme-tools/src/tests/README.md)
+[Инструкция](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/README.md)
 описывает запуск всего набора и одного примера. Номера 01–60 совпадают
 с таблицей этапа 2. В каждом Makefile хранится эталон GNU Make. Сценарий
 `run.sh` требует нулевого кода и побайтового совпадения stdout, для № 77
@@ -310,38 +310,38 @@ GNU Make с `-j1` и Scheme Make с `-j1` и `-j4` завершили обе ц�
 
 | Дополнительный тест | Scheme Make |
 | --- | --- |
-| [061-direct-exec.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/061-direct-exec.mk) | Совпало |
-| [062-gcc-generator.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/062-gcc-generator.mk) | Отличается вывод |
-| [063-export-name.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/063-export-name.mk) | Совпало |
-| [064-unexport.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/064-unexport.mk) | Ошибка выполнения |
-| [065-private.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/065-private.mk) | Отличается вывод |
-| [066-undefine.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/066-undefine.mk) | Ошибка выполнения |
-| [067-simple-assignment.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/067-simple-assignment.mk) | Отличается вывод |
-| [068-immediate-assignment.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/068-immediate-assignment.mk) | Отличается вывод |
-| [069-shell-assignment.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/069-shell-assignment.mk) | Отличается вывод |
-| [070-nested-define.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/070-nested-define.mk) | Ошибка выполнения |
-| [071-and.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/071-and.mk) | Ошибка выполнения |
-| [072-intcmp.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/072-intcmp.mk) | Ошибка выполнения |
-| [073-let.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/073-let.mk) | Ошибка выполнения |
-| [074-value.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/074-value.mk) | Ошибка выполнения |
-| [075-join.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/075-join.mk) | Ошибка выполнения |
-| [076-realpath.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/076-realpath.mk) | Ошибка выполнения |
-| [077-warning.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/077-warning.mk) | Ошибка выполнения |
-| [078-default-rule.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/078-default-rule.mk) | Ошибка выполнения |
-| [079-recipe-prefix.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/079-recipe-prefix.mk) | Ошибка выполнения |
-| [080-wait.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/080-wait.mk) | Ошибка выполнения |
-| [081-silent.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/081-silent.mk) | Отличается вывод |
-| [082-ignore.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/082-ignore.mk) | Ошибка выполнения |
-| [083-export-all.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/083-export-all.mk) | Отличается вывод |
-| [084-makefile-list.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/084-makefile-list.mk) | Отличается вывод |
-| [085-wildcard.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/085-wildcard.mk) | Совпало |
-| [086-glob-prerequisite.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/086-glob-prerequisite.mk) | Ошибка выполнения |
-| [087-text-functions.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/087-text-functions.mk) | Совпало |
-| [088-newer.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/088-newer.mk) | Совпало |
-| [089-append-variable.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/089-append-variable.mk) | Совпало |
-| [090-makeoverrides.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/090-makeoverrides.mk) | Совпало |
+| [061-direct-exec.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/061-direct-exec.mk) | Совпало |
+| [062-gcc-generator.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/062-gcc-generator.mk) | Отличается вывод |
+| [063-export-name.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/063-export-name.mk) | Совпало |
+| [064-unexport.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/064-unexport.mk) | Ошибка выполнения |
+| [065-private.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/065-private.mk) | Отличается вывод |
+| [066-undefine.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/066-undefine.mk) | Ошибка выполнения |
+| [067-simple-assignment.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/067-simple-assignment.mk) | Отличается вывод |
+| [068-immediate-assignment.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/068-immediate-assignment.mk) | Отличается вывод |
+| [069-shell-assignment.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/069-shell-assignment.mk) | Отличается вывод |
+| [070-nested-define.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/070-nested-define.mk) | Ошибка выполнения |
+| [071-and.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/071-and.mk) | Ошибка выполнения |
+| [072-intcmp.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/072-intcmp.mk) | Ошибка выполнения |
+| [073-let.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/073-let.mk) | Ошибка выполнения |
+| [074-value.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/074-value.mk) | Ошибка выполнения |
+| [075-join.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/075-join.mk) | Ошибка выполнения |
+| [076-realpath.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/076-realpath.mk) | Ошибка выполнения |
+| [077-warning.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/077-warning.mk) | Ошибка выполнения |
+| [078-default-rule.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/078-default-rule.mk) | Ошибка выполнения |
+| [079-recipe-prefix.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/079-recipe-prefix.mk) | Ошибка выполнения |
+| [080-wait.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/080-wait.mk) | Ошибка выполнения |
+| [081-silent.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/081-silent.mk) | Отличается вывод |
+| [082-ignore.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/082-ignore.mk) | Ошибка выполнения |
+| [083-export-all.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/083-export-all.mk) | Отличается вывод |
+| [084-makefile-list.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/084-makefile-list.mk) | Отличается вывод |
+| [085-wildcard.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/085-wildcard.mk) | Совпало |
+| [086-glob-prerequisite.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/086-glob-prerequisite.mk) | Ошибка выполнения |
+| [087-text-functions.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/087-text-functions.mk) | Совпало |
+| [088-newer.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/088-newer.mk) | Совпало |
+| [089-append-variable.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/089-append-variable.mk) | Совпало |
+| [090-makeoverrides.mk](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/090-makeoverrides.mk) | Совпало |
 
-[Отдельный сценарий](../../nell/bootstrap/03-bs-scheme-tools/src/tests/all-zlib.sh)
+[Отдельный сценарий](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/all-zlib.sh)
 собрал обе цели этапа 3 на копиях настроенного дерева Binutils 2.30.
 Все четыре сравнения с эталонными архивами GNU Make прошли. В число 90
 они не включены.
@@ -423,7 +423,7 @@ Makefile с исходными переменными, очищенным гра
 ### Результат проверки пунктов 1 и 2
 
 Исходное состояние — [77bc663](https://github.com/badsysadm/docker/commit/77bc663b46b4502e8dfa76e1eaa816fc741042f6).
-Обновлённый [набор](../../nell/bootstrap/03-bs-scheme-tools/src/tests/README.md)
+Обновлённый [набор](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/README.md)
 запущен локально на GNU Make 4.4.1 и на том же Mes через M2-Planet, что на
 этапе 4. В локальной копии адаптированы пути к модулям и временным каталогам.
 
@@ -443,7 +443,7 @@ Makefile с исходными переменными, очищенным гра
 - [x] 3. Согласовать и реализовать расширения языка для 46 оставшихся
   примеров. Проверить сохранность результатов остальных 59 примеров.
 
-В таблице указаны номера из [набора тестов](../../nell/bootstrap/03-bs-scheme-tools/src/tests/README.md).
+В таблице указаны номера из [набора тестов](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/README.md).
 Каждая отметка относится к перечисленным случаям. Проверка не исчерпывает
 все сочетания конструкций GNU Make.
 
@@ -538,7 +538,7 @@ PID оболочки сохранился у `/tools/mes-m2 -s /tools/make`.
    В четвёртом Mes получил сигнал 11 после входа в поиск по пустому
    имени и до возврата из него. Вложенный Make ещё не запускался.
 3. Теперь `lookup` сразу возвращает пустую строку для имени длины ноль.
-   В [тесте № 119](../../nell/bootstrap/03-bs-scheme-tools/src/tests/119-empty-reference.mk)
+   В [тесте № 119](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/cases/119-empty-reference.mk)
    число таких обращений к хеш-таблице сократилось с четырёх до нуля.
    Тест проверяет результат раскрытия. Сам по себе он не воспроизводит
    падение при каждом запуске.
@@ -565,7 +565,7 @@ PID оболочки сохранился у `/tools/mes-m2 -s /tools/make`.
 
 30 декабря 2026 года согласовано расширение действующего плана. Эти
 пункты выполняются независимо от ожидания результата Kaniko по сборке № 69.
-Для каждого пункта 1–4 сначала добавить примеры в `src/tests`, установить
+Для каждого пункта 1–4 сначала добавить примеры в `src/make/tests`, установить
 эталон на GNU Make 4.4.1 и проверить исходное поведение Scheme Make.
 После исправления повторить сравнение на Mes, собранном через M2-Planet.
 Makefile пакетов оставить неизменными.
@@ -591,7 +591,7 @@ Makefile пакетов оставить неизменными.
 
 ### Результаты дополнительных проверок
 
-Входы и эталоны сохранены в [каталоге тестов](../../nell/bootstrap/03-bs-scheme-tools/src/tests/README.md).
+Входы и эталоны сохранены в [каталоге тестов](../../nell/bootstrap/03-bs-scheme-tools/src/make/tests/README.md).
 Новые примеры запускаются с `-j1 NELLCLI=yes all`.
 
 | Примеры | До исправления | После исправления |

@@ -180,7 +180,7 @@ GNU и Scheme совпали коды, содержимое, типы, прав�
 с `--posix` и подстановки ed `s/.//`. Они приняты как ограничения ADR
 и не засчитываются как совпадения.
 
-[Команды воспроизведения](../../nell/bootstrap/03-bs-scheme-tools/src/tests/patch/README.md).
+[Команды воспроизведения](../../nell/bootstrap/03-bs-scheme-tools/src/patch/tests/README.md).
 
 ### Этап 13. Файловые операции
 
@@ -199,7 +199,7 @@ GNU и Scheme совпали коды, содержимое, типы, прав�
 - [x] Повторить проверки NELL, CLI, терминала, выпуска GNU и серий
   профилей 01–17.
 
-[Проверки файловых операций](../../nell/bootstrap/03-bs-scheme-tools/src/tests/patch/files.py)
+[Проверки файловых операций](../../nell/bootstrap/03-bs-scheme-tools/src/patch/tests/files.py)
 исполняются вне сборки. Проверяется состояние дерева и статус процесса,
 включая завершение сигналом. Тексты системных ошибок не сравниваются.
 Файлы на заполненной и доступной только для чтения файловых системах
@@ -271,8 +271,8 @@ GNU перечислены сценарии самого выпуска. Зна�
 
 ## Ссылки
 
-- [Обработчик](../../nell/bootstrap/03-bs-scheme-tools/src/patch.scm),
-  [ввод и вывод](../../nell/bootstrap/03-bs-scheme-tools/src/run.scm),
+- [Обработчик](../../nell/bootstrap/03-bs-scheme-tools/src/patch/patch.scm),
+  [ввод и вывод](../../nell/bootstrap/03-bs-scheme-tools/src/common/run.scm),
   [сборка профиля 03](../../nell/bootstrap/03-bs-scheme-tools/03_bin.Dockerfile).
 - [GNU Diffutils Manual, применение патчей](https://www.gnu.org/software/diffutils/manual/html_node/Patching.html)
   и [исходный выпуск GNU patch 2.8](https://ftp.gnu.org/gnu/patch/patch-2.8.tar.xz).
@@ -282,11 +282,11 @@ GNU перечислены сценарии самого выпуска. Зна�
 ## Согласованный подход
 
 Для каждого проверяемого случая, включая неподдерживаемые формы, сохранить
-отдельный воспроизводимый тест в `src/tests/patch/NNN-описание/`. Начать
+отдельный воспроизводимый тест в `src/patch/tests/cases/NNN-описание/`. Начать
 нумерацию с `001`. Хранить исходное дерево, один патч или упорядоченную
 серию, параметры запуска, ожидаемый код завершения и итоговое состояние
 файлов. Для примеров без завершающего LF и с CRLF проверять точные байты.
-В `src/tests/patch/README.md` кратко описать группы и запуск одного примера
+В `src/patch/tests/README.md` кратко описать группы и запуск одного примера
 и всего набора. В общем README тестов дать ссылку на этот каталог.
 
 Каждую реализацию запускать в отдельной копии одного входного дерева.
@@ -333,7 +333,7 @@ T означает `dont-skip-weak-symbols-ar.patch`, затем
 ### Функции и ожидаемый результат
 
 Источники — справка `patch --help` версии 2.8, руководство GNU из раздела
-ссылок, процедуры [patch.scm](../../nell/bootstrap/03-bs-scheme-tools/src/patch.scm)
+ссылок, процедуры [patch.scm](../../nell/bootstrap/03-bs-scheme-tools/src/patch/patch.scm)
 и [ADR профиля](../../nell/bootstrap/03-bs-scheme-tools/ADR.md).
 Номера закреплены за примерами этапа 2. Для этапа 5 согласовано поведение GNU patch в проверяемых случаях.
 
@@ -405,8 +405,8 @@ POSIX относятся к полному интерфейсу GNU за гра�
 
 ### Постоянный набор
 
-[Запуск и формат](../../nell/bootstrap/03-bs-scheme-tools/src/tests/patch/README.md).
-[Исходные результаты](../../nell/bootstrap/03-bs-scheme-tools/src/tests/patch/before.log)
+[Запуск и формат](../../nell/bootstrap/03-bs-scheme-tools/src/patch/tests/README.md).
+[Исходные результаты](../../nell/bootstrap/03-bs-scheme-tools/src/patch/tests/results/before.log)
 записаны до исправлений на GNU patch 2.8 и Mes 0.28 из сборки M2-Planet.
 На этапе 2 проверены 48 примеров. Эталон воспроизведён в 48, Scheme Patch удовлетворил
 ожиданиям в 33. Это число включает предусмотренные отказы.
@@ -423,7 +423,7 @@ POSIX относятся к полному интерфейсу GNU за гра�
 
 ### Контрольный прогон
 
-[Результаты после исправлений](../../nell/bootstrap/03-bs-scheme-tools/src/tests/patch/after.log)
+[Результаты после исправлений](../../nell/bootstrap/03-bs-scheme-tools/src/patch/tests/results/after.log)
 сопоставлены по номерам с исходными. Дополнительные случаи 049–055
 проверены и на сохранённой исходной реализации. В двух журналах для
 каждого запуска зафиксированы код, дерево, служебные файлы и диагностика.

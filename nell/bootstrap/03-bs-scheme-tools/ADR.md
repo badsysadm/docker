@@ -31,7 +31,7 @@
 
 ## Решение
 
-Хранить общие процедуры в `src/`. Процедура `run` из `run.scm` вызывает
+Хранить общие процедуры в `src/common/`. Процедура `run` из `run.scm` вызывает
 программу через `system*` и останавливает сборку при ошибке.
 Сценарий `patch.scm` читает серию патчей в порядке аргументов.
 Для вызова с аргументами командной строки GNU использовать
@@ -227,7 +227,9 @@ GNU patch потребовал бы отдельного способа прав
 - [Закрытие файлов загруженных модулей Mes](debian/patches/close-loaded-modules.patch)
 - [Операции с файлами в Mes](debian/patches/patch-file-operations.patch)
 - [Переименование файлов в Mes](debian/patches/rename-file.patch)
-- [Обработчик патчей](src/patch.scm)
+- [Scheme Make](src/make/make.scm) и [его тесты](src/make/tests/README.md)
+- [Scheme Patch](src/patch/patch.scm) и [его тесты](src/patch/tests/README.md)
+- [Общие процедуры](src/common/run.scm)
 - [Сборка профиля](03_bin.Dockerfile)
 - [Правила сборки NELL](../../README.md)
 - [Общее решение для начальной сборки](../../../doc/adr/0001-bootstrap.md)
