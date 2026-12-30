@@ -1,0 +1,10 @@
+--- a/m2/mes.c
++++ b/m2/mes.c
+@@ -4647,6 +4647,7 @@
+ {
+   struct scm *builtins = mes_builtins (env);
+   unsigned short index = length__ (builtins) - length__ (env);
++  builtins = init_builtin (&index, "close-port", 1, &close_file_port, builtins);
+   return init_builtin (&index, "core:close-file-port", 1, &close_file_port, builtins);
+ }
+ 

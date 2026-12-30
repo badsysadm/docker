@@ -93,6 +93,13 @@ GNU make до получения первой оболочки. До BusyBox в�
 занятых дескрипторов иначе растёт с каждым файлом. Дочерние процессы
 наследуют открытые дескрипторы родительского `make`.
 
+При загрузке модулей `mes/boot.scm` проверяет наличие `close-port`.
+В сборке через M2-Planet функция закрытия зарегистрирована под именем
+`core:close-file-port`. Загрузчик оставлял файлы открытыми, и при лимите
+32 дескриптора тест GNU `deep-directories` завершался с кодом 139.
+Регистрировать во втором Mes оба имени одной встроенной функции.
+Проверка с тем же лимитом после пересборки прошла.
+
 Поставлять обработчики Makefile и патчей вместе с интерпретатором и модулями Mes.
 Копировать их в `/tools` только на время сборки потребителя.
 
@@ -174,6 +181,7 @@ GNU patch потребовал бы отдельного способа прав
 
 - [Граница строки в setenv](debian/patches/setenv-string-buffer-overflow.patch)
 - [Граница массива environ](debian/patches/setenv-environ-buffer-overflow.patch)
+- [Закрытие файлов загруженных модулей Mes](debian/patches/close-loaded-modules.patch)
 - [Операции с файлами в Mes](debian/patches/patch-file-operations.patch)
 - [Переименование файлов в Mes](debian/patches/rename-file.patch)
 - [Обработчик патчей](src/patch.scm)
