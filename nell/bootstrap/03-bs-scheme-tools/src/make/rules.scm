@@ -436,7 +436,10 @@
         (split-lines (expand-text command env) #\newline
           (lambda (line)
             (if (continued? line)
-                (set! prefix (string-append prefix line "\n"))
+                ;; При прямом запуске убираем продолжение без добавления пробела.
+                (set! prefix (string-append prefix
+                               (if shell? (string-append line "\n")
+                                   (string-drop-right line 1))))
                 (begin (execute-line (string-append prefix line)) (set! prefix "")))))
         (unless (equal? prefix "") (execute-line prefix)))))
 
