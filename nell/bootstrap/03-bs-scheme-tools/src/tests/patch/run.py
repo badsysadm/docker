@@ -10,7 +10,7 @@ import tempfile
 
 REFERENCE = os.environ.get("GNU_PATCH", "patch")
 HERE = Path(__file__).resolve().parent
-ENV = dict(LC_ALL="C", MES_PREFIX="/tools",
+ENV = dict(LC_ALL="C", PATCH=REFERENCE, MES_PREFIX="/tools",
            GUILE_LOAD_PATH="/tools/mes/module:/tools/module")
 
 
@@ -47,7 +47,7 @@ def execute(case, work, scheme):
             commands.append(["unshare", "-Ur", sys.executable, "-c",
                      "import os,sys; os.chroot(sys.argv[1]); os.chdir('/scheme'); "
                      "os.execve('/tools/mes-m2',sys.argv[2:],os.environ)",
-                     str(work), "/tools/mes-m2", "/tools/patch.scm",
+                     str(work), "/tools/mes-m2", "-s", "/tools/patch.scm",
                      "--gnu", *case["gnu_args"], "-i", "/" + Path(path).name])
     else:
         commands = [[REFERENCE, *case["gnu_args"], "-i", p] for p in patches]
@@ -55,7 +55,7 @@ def execute(case, work, scheme):
     for command in commands:
         proc = subprocess.run(command, cwd=target, env=ENV, timeout=60,
                               stdin=subprocess.DEVNULL, capture_output=True)
-        log.append([proc.stdout.decode(errors="replace"), proc.stderr.decode(errors="replace")])
+        log.append([proc.stdout.decode(errors="surrogateescape"), proc.stderr.decode(errors="surrogateescape")])
         if proc.returncode:
             break
     files = tree(target)
@@ -87,7 +87,7 @@ def main():
             s, sextra, slog = execute(case, root, True)
             result = dict(gnu=g, scheme=s, auxiliary=extra, scheme_auxiliary=sextra, diagnostics=[glog, slog])
             print(path.parent.name, json.dumps(result, ensure_ascii=True), flush=True)
-            if g != case["gnu"] or extra != case["auxiliary"] or s != g or sextra != extra:
+            if g != case["gnu"] or extra != case["auxiliary"] or s != g or sextra != extra or glog != slog:
                 failed += 1
                 print(path.parent.name, "расхождение", file=sys.stderr)
             for name in ("gnu", "scheme"):
