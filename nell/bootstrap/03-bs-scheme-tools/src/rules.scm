@@ -9,16 +9,17 @@
            (string-drop-right goal (string-length (car lst))))
           (else (loop (cdr lst))))))
 (define (declare name deps)
+  (define order (member "|" deps))
   (when (equal? name ".SUFFIXES")
     (set! suffixes (if (null? deps) '() (append suffixes deps))))
-  (let ((order (member "|" deps)))
-    (when order
-      (hash-set! ordered name (append (hash-ref ordered name '()) (cdr order)))
-      (set! deps (list-head deps (- (length deps) (length order))))))
   (when (and (not (pos name #\/)) (string-prefix? "." name) (pos (substring name 1) #\.))
     (let ((pair (cut (substring name 1) #\.)))
       (set! name (string-append "%." (cdr pair)))
       (set! deps (cons (string-append "%." (car pair)) deps))))
+  (when order
+    (set! deps (list-head deps (- (length deps) (length order))))
+    (unless (pos name #\%)
+      (hash-set! ordered name (append (hash-ref ordered name '()) (cdr order)))))
   (let* ((rule (and (not (pos name #\%)) (hash-ref rules name)))
          (previous (and rule (car rule))))
     (unless (or default-goal (and (string-prefix? "." name) (not (pos name #\/)))
@@ -28,7 +29,7 @@
         (begin
           (set! rule (list deps))
           (hash-set! rules name rule)
-          (when (pos name #\%) (set! patterns (append patterns (list (cons name rule)))))))
+          (when (pos name #\%) (set! patterns (append patterns (list (list name (if order (cdr order) '()) rule)))))))
     (cons rule (and previous (cons deps previous)))))
 
 (define (recipe targets command)
@@ -222,12 +223,14 @@
   (let loop ((lst patterns) (best #f))
     (if (null? lst) best
         (let* ((name (caar lst)) (part (stem name goal))
-               (rule (cdar lst)))
+               (rule (caddar lst)))
           (if (and part (pair? (cdr rule))
                    (or (not best) (< (string-length part) (string-length (car best)))))
-              (let ((deps (map (lambda (s) (replace-stem s part)) (car rule))))
-                (loop (cdr lst) (if (available? deps)
-                                    (cons part (cons deps (cdr rule)))
+              (let* ((subst (lambda (s) (replace-stem s part)))
+                     (deps (map subst (car rule)))
+                     (order (map subst (cadar lst))))
+                (loop (cdr lst) (if (and (available? deps) (available? order))
+                                    (list part (cons deps (cdr rule)) order)
                                     best)))
               (loop (cdr lst) best))))))
 
@@ -240,7 +243,7 @@
   (let* ((n (min 256 (length deps)))
          (batch (list-head deps n)))
     (and (pair? batch)
-         (or (zero? (apply system* "/bin/sh" "-c"
+         (or (zero? (apply invoke "/bin/sh" "-c"
                            "for f do if test \"$f\" -nt \"$0\"; then exit 0; fi; done; exit 1"
                            goal batch))
              (newer? goal (list-tail deps n))))))
@@ -280,15 +283,18 @@
              (match-rule (and (not (hash-ref phony goal))
                               (or (not explicit) (null? (cdr explicit)))
                               (implicit goal)))
-             (rule (if match-rule (cdr match-rule) explicit))
+             (rule (if match-rule (cadr match-rule) explicit))
              (file (and (not (hash-ref phony goal)) (search-file goal))))
         (unless (or rule file (hash-ref phony goal)) (fail "Нет правила для " goal))
         (when rule
           (let* ((names (if (and explicit match-rule)
                             (append (car rule) (car explicit)) (car rule)))
-                 (order (hash-ref ordered goal))
+                 (order (append (if match-rule (caddr match-rule) '()) (hash-ref ordered goal '())))
                  (deps (map (lambda (dep) (build dep (cons goal parents))) names)))
             (when order (for-each (lambda (dep) (unless (hash-ref built dep) (build dep (cons goal parents)))) order))
+            (when parallel?
+              (await-goals names)
+              (when order (await-goals order)))
             (when (and (pair? (cdr rule)) (or (not file) (outdated? file deps)))
               (let* ((unique (unique-deps deps))
                      (changed (if (and file (some? (lambda (line) (pos line #\?)) (cdr rule)))
@@ -300,8 +306,11 @@
                                 (cons "^" (join-items unique " "))
                                 (cons "?" (join-items changed " ")))))
                 (set! file goal)
-                (with-target-vars goal
-                  (lambda ()
-                    (for-each (lambda (command) (execute command env)) (reverse (cdr rule)))))))))
+                (let ((action
+                       (lambda ()
+                         (with-target-vars goal
+                           (lambda ()
+                             (for-each (lambda (command) (execute command env)) (reverse (cdr rule))))))))
+                  (if parallel? (schedule goal action) (action)))))))
         (hash-set! built goal (or file goal))
         (or file goal))))

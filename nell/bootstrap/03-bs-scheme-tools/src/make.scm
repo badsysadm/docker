@@ -1,6 +1,6 @@
 #!/tools/mes-m2 -s
 !#
-;; Последовательная сборка. До BusyBox команды запускаются напрямую.
+;; До BusyBox команды запускаются напрямую.
 (mes-use-module (srfi srfi-13))
 (load "/tools/run.scm")
 
@@ -17,10 +17,15 @@
 (define silent #f)
 (define shell? (equal? (getenv "CONFIG_SHELL") "/bin/sh"))
 
+(define jobs 1)
+(define parallel? #f)
+(define scratch "/tmp/make")
+
 (define (fail message value)
   (display message (current-error-port))
   (write value (current-error-port))
   (newline (current-error-port))
+  (when cleanup (cleanup))
   (exit 1))
 
 (define (pos s c)
@@ -73,6 +78,13 @@
 (load "/tools/expand.scm")
 (load "/tools/rules.scm")
 
+(define (job-count s)
+  (unless (and (> (string-length s) 0)
+               (not (some? (lambda (c) (not (char-numeric? c))) (string->list s)))
+               (> (string->number s) 0))
+    (fail "Неверное число заданий " s))
+  (string->number s))
+
 (define (options args)
   (unless (null? args)
     (let ((arg (car args)) (rest (cdr args)))
@@ -81,7 +93,13 @@
         (when (null? rest) (fail "Нет имени файла после " arg))
         (set! files (cons (car rest) files))
         (options (cdr rest)))
-       ((equal? arg "-j1") (options rest))
+       ((equal? arg "-j")
+        (when (null? rest) (fail "Не указано число заданий " arg))
+        (set! jobs (job-count (car rest)))
+        (options (cdr rest)))
+       ((string-prefix? "-j" arg)
+        (set! jobs (job-count (substring arg 2)))
+        (options rest))
        ((equal? arg "-n") (set! dry-run #t) (options rest))
        ((equal? arg "-s") (set! silent #t) (options rest))
        ((string-prefix? "-" arg) (fail "Неизвестный параметр " arg))
@@ -106,10 +124,19 @@
 (unless (getenv "CPP")
   (hash-set! variables "CPP" (cons 'default "$(CC) -E")))
 
+(define inherited-jobs (getenv "MES_MAKE_JOBS"))
+(when inherited-jobs (set! jobs (job-count inherited-jobs)))
 (define level (or (getenv "MAKELEVEL") "0"))
 (when (getenv "MES_MAKE_ARGS")
   (unless (equal? (getenv "MES_MAKE_ARGS") "") (options (string-split (getenv "MES_MAKE_ARGS") #\newline))))
 (change-directory (cdr (command-line)) '())
+(when inherited-jobs (set! jobs (min jobs (job-count inherited-jobs))))
+(when (and (> jobs 1) (not shell?)) (fail "Параллельная сборка требует оболочки " jobs))
+(when shell?
+  (load "/tools/jobs.scm")
+  (when (and (> jobs 1) (not dry-run)) (set! parallel? #t))
+  (start-jobs)
+  (set! cleanup finish-jobs))
 (define (constant key value) (hash-set! variables key (cons 'simple value)))
 (constant "MAKE" "make")
 (constant "MAKECMDGOALS" (string-join (reverse goals) " "))
@@ -131,3 +158,4 @@
 (unless default-goal (fail "Нет целей в " files))
 (for-each (lambda (goal) (build goal '()))
           (if (null? goals) (list default-goal) (reverse goals)))
+(when shell? (finish-jobs))

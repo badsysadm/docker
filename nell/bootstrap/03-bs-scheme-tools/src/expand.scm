@@ -40,9 +40,9 @@
 
 (define (capture cmd)
   (unless shell? (fail "Команда требует оболочки " cmd))
-  (run "/bin/sh" "-c" (string-append "( " cmd " ) >/tmp/make.out"))
+  (run "/bin/sh" "-c" (string-append "( " cmd " ) >" scratch ".out"))
   (let ((out '()))
-    (split-lines (contents "/tmp/make.out") #\newline (lambda (s) (set! out (cons s out))))
+    (split-lines (contents (string-append scratch ".out")) #\newline (lambda (s) (set! out (cons s out))))
     (join-items (reverse out) " ")))
 
 (define (stem pattern word)
@@ -150,9 +150,9 @@
     (join-items (map part (words (arg 0))) " "))
    ((equal? name "sort")
     (let ((lst (words (arg 0))))
-      (write-contents "/tmp/make.sort"
+      (write-contents (string-append scratch ".sort")
         (lambda () (for-each (lambda (s) (display s) (newline)) lst)))
-      (capture "sort -u /tmp/make.sort")))
+      (capture (string-append "sort -u " scratch ".sort"))))
    ((equal? name "strip") (join-items (words (arg 0)) " "))
    ((equal? name "words") (number->string (length (words (arg 0)))))
    ((equal? name "firstword") (let ((lst (words (arg 0)))) (if (null? lst) "" (car lst))))

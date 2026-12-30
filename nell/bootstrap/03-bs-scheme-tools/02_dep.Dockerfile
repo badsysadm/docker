@@ -13,5 +13,6 @@ COPY --from=src_image /src/run.scm /tools/run.scm
 COPY --from=src_image /src/patch.scm /tools/patch.scm
 COPY --from=src_image /src/expand.scm /tools/expand.scm
 COPY --from=src_image /src/rules.scm /tools/rules.scm
+COPY --from=src_image /src/jobs.scm /tools/jobs.scm
 COPY --from=src_image /src/make.scm /tools/make
 RUN ["/usr/bin/chmod", "755", "/tools/make"]

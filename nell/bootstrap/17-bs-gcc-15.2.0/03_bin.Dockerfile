@@ -5,6 +5,7 @@ ARG VERSION=15.2.0
 FROM ${REGISTRY}/bin/bootstrap/10-bs-binutils:2.30 AS binutils-image
 FROM ${REGISTRY}/bin/bootstrap/15-bs-musl-1.2.5-gcc:1.2.5 AS musl-1-2-5-image
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
+ARG BOOTSTRAP_JOBS=2
 ENV PATH=/tools:/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
@@ -22,12 +23,12 @@ RUN LIBS="${GMP_LIBS}" ../pkg/configure --prefix=/usr --libdir=/usr/lib --build=
     --enable-languages=c,c++ --disable-libstdcxx-pch --disable-multilib --disable-nls --disable-werror \
     --disable-libsanitizer --disable-libquadmath --disable-libgomp \
     --disable-libssp --disable-libatomic --disable-libitm --disable-lto --without-isl
+RUN make -j"${BOOTSTRAP_JOBS}" HOST_GMPLIBS="${GMP_LIBS}" \
+    MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
+    all
 RUN make -j1 HOST_GMPLIBS="${GMP_LIBS}" \
     MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
-    all-host all-target
-RUN make -j1 HOST_GMPLIBS="${GMP_LIBS}" \
-    MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
-    installdirs install-host install-target DESTDIR=/src/target
+    install DESTDIR=/src/target
 RUN ln -s gcc /src/target/usr/bin/cc
 RUN rm -rf /src/target/usr/share/doc /src/target/usr/share/man /src/target/usr/share/info
 
