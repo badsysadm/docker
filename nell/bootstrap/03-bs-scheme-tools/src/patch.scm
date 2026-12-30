@@ -54,50 +54,51 @@
               (else (fail "Некорректная строка " (car rest)))))))))))
 
 ;; memq ищет конец строки без интерпретации каждого символа в Scheme.
-(define (skip-lines chars n file)
+(define (skip-lines chars n)
   (if (zero? n) chars
       (let ((end (memq #\newline chars)))
-        (unless end (fail "Блок за концом файла " file))
-        (skip-lines (cdr end) (- n 1) file))))
+        (and end (skip-lines (cdr end) (- n 1))))))
 
 (define (prefix? chars pattern)
   (or (null? pattern)
       (and (pair? chars) (eq? (car chars) (car pattern))
            (prefix? (cdr chars) (cdr pattern)))))
 
-;; При смещении принимаем только единственное полное совпадение блока.
-(define (locate text start old file minimum count)
-  (let* ((chars (string->list text))
-         (tail (skip-lines chars start file))
-         (expected (- (string-length text) (length tail)))
+;; Возвращаем позицию в тексте и число строк перед найденным блоком.
+;; Искать можно только в ещё не обработанной части файла.
+(define (locate text start old file minimum line)
+  (let* ((chars (list-tail (string->list text) minimum))
+         (tail (and (>= start line) (skip-lines chars (- start line))))
          (pattern (string->list old)))
+    (define (position rest n)
+      (cons (- (string-length text) (length rest)) n))
     (cond
-     ((and (>= expected minimum) (prefix? tail pattern)) expected)
-     ((< count 2)
-      (fail "Не совпала строка в " file))
+     ((and tail (prefix? tail pattern)) (position tail start))
+     ((null? pattern) (fail "Вставка за границами блока в " file))
      (else
-      (let search ((rest (list-tail chars minimum)) (found #f))
-        (let ((end (memq #\newline rest)))
-          (cond
-           ((not end) (or found (fail "Не найден контекст в " file)))
-           ((prefix? rest pattern)
-            (when found (fail "Неоднозначный контекст в " file))
-            (search (cdr end) (- (string-length text) (length rest))))
-           (else (search (cdr end) found)))))))))
+      (let search ((rest chars) (n line) (found #f))
+        (if (null? rest) (or found (fail "Не найден контекст в " file))
+            (let ((end (memq #\newline rest))
+                  (match (prefix? rest pattern)))
+              (when (and match found) (fail "Неоднозначный контекст в " file))
+              (search (if end (cdr end) '()) (+ n 1)
+                      (if match (position rest n) found)))))))))
 
 (define (apply-file file lines)
-  (let loop ((text (contents file)) (rest lines) (delta 0) (last 0) (minimum 0))
+  (let loop ((text (contents file)) (rest lines) (delta 0) (offset 0) (last 0) (minimum 0))
     (if (and (pair? rest) (string-prefix? "@@ " (car rest)))
         (let* ((block (hunk (car rest) (cdr rest)))
                (start (+ delta (car block)))
                (old (list-ref block 4)) (new (list-ref block 5)))
           (unless (and (= start (cadr block)) (>= start last))
             (fail "Несогласованные диапазоны " (car rest)))
-          (let ((pos (locate text start old file minimum (caddr block))))
+          ;; Заголовки проверяются без сдвига, поиск учитывает фактическую строку.
+          (let* ((hit (locate text (+ start offset) old file minimum (+ last offset)))
+                 (pos (car hit)))
             (loop (string-append (substring text 0 pos) new
                                  (substring text (+ pos (string-length old))))
                   (list-ref block 6) (+ delta (- (list-ref block 3) (caddr block)))
-                  (+ start (list-ref block 3)) (+ pos (string-length new)))))
+                  (- (cdr hit) start) (+ start (list-ref block 3)) (+ pos (string-length new)))))
         (cons text rest))))
 
 (define (save result)
