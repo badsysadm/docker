@@ -24,10 +24,10 @@ RUN LIBS="${GMP_LIBS}" ../pkg/configure --prefix=/usr --libdir=/usr/lib --build=
     --disable-libssp --disable-libatomic --disable-libitm --disable-lto --without-isl
 RUN make -j8 HOST_GMPLIBS="${GMP_LIBS}" \
     MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
-    all
+    all-host all-target
 RUN make -j1 HOST_GMPLIBS="${GMP_LIBS}" \
     MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
-    install DESTDIR=/src/target
+    installdirs install-host install-target DESTDIR=/src/target
 RUN ln -s gcc /src/target/usr/bin/cc
 RUN rm -rf /src/target/usr/share/doc /src/target/usr/share/man /src/target/usr/share/info
 
