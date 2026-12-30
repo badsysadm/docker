@@ -72,7 +72,7 @@ def main():
         sys.exit("Требуется GNU patch 2.8")
     tools = Path(sys.argv[1]).resolve()
     only = sys.argv[2].zfill(3) if len(sys.argv) > 2 else "*"
-    cases = sorted(CASES.glob(only + "-*/case.json"))
+    cases = sorted(CASES.glob(only + "-*.json"))
     if not cases:
         sys.exit("Нет примеров")
     failed = 0
@@ -86,10 +86,10 @@ def main():
             g, extra, glog = execute(case, root, False)
             s, sextra, slog = execute(case, root, True)
             result = dict(gnu=g, scheme=s, auxiliary=extra, scheme_auxiliary=sextra, diagnostics=[glog, slog])
-            print(path.parent.name, json.dumps(result, ensure_ascii=True), flush=True)
+            print(path.stem, json.dumps(result, ensure_ascii=True), flush=True)
             if g != case["gnu"] or extra != case["auxiliary"] or s != g or sextra != extra or glog != slog:
                 failed += 1
-                print(path.parent.name, "расхождение", file=sys.stderr)
+                print(path.stem, "расхождение", file=sys.stderr)
             for name in ("gnu", "scheme"):
                 shutil.rmtree(root / name)
     sys.exit(int(bool(failed)))
