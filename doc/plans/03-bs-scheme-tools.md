@@ -310,36 +310,36 @@ GNU Make с `-j1` и Scheme Make с `-j1` и `-j4` завершили обе ц�
 
 | Дополнительный тест | Scheme Make |
 | --- | --- |
-| [61-direct-exec.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/61-direct-exec.mk) | Совпало |
-| [62-gcc-generator.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/62-gcc-generator.mk) | Отличается вывод |
-| [63-export-name.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/63-export-name.mk) | Совпало |
-| [64-unexport.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/64-unexport.mk) | Ошибка выполнения |
-| [65-private.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/65-private.mk) | Отличается вывод |
-| [66-undefine.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/66-undefine.mk) | Ошибка выполнения |
-| [67-simple-assignment.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/67-simple-assignment.mk) | Отличается вывод |
-| [68-immediate-assignment.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/68-immediate-assignment.mk) | Отличается вывод |
-| [69-shell-assignment.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/69-shell-assignment.mk) | Отличается вывод |
-| [70-nested-define.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/70-nested-define.mk) | Ошибка выполнения |
-| [71-and.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/71-and.mk) | Ошибка выполнения |
-| [72-intcmp.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/72-intcmp.mk) | Ошибка выполнения |
-| [73-let.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/73-let.mk) | Ошибка выполнения |
-| [74-value.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/74-value.mk) | Ошибка выполнения |
-| [75-join.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/75-join.mk) | Ошибка выполнения |
-| [76-realpath.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/76-realpath.mk) | Ошибка выполнения |
-| [77-warning.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/77-warning.mk) | Ошибка выполнения |
-| [78-default-rule.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/78-default-rule.mk) | Ошибка выполнения |
-| [79-recipe-prefix.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/79-recipe-prefix.mk) | Ошибка выполнения |
-| [80-wait.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/80-wait.mk) | Ошибка выполнения |
-| [81-silent.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/81-silent.mk) | Отличается вывод |
-| [82-ignore.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/82-ignore.mk) | Ошибка выполнения |
-| [83-export-all.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/83-export-all.mk) | Отличается вывод |
-| [84-makefile-list.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/84-makefile-list.mk) | Отличается вывод |
-| [85-wildcard.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/85-wildcard.mk) | Совпало |
-| [86-glob-prerequisite.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/86-glob-prerequisite.mk) | Ошибка выполнения |
-| [87-text-functions.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/87-text-functions.mk) | Совпало |
-| [88-newer.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/88-newer.mk) | Совпало |
-| [89-append-variable.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/89-append-variable.mk) | Совпало |
-| [90-makeoverrides.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/90-makeoverrides.mk) | Совпало |
+| [061-direct-exec.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/061-direct-exec.mk) | Совпало |
+| [062-gcc-generator.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/062-gcc-generator.mk) | Отличается вывод |
+| [063-export-name.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/063-export-name.mk) | Совпало |
+| [064-unexport.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/064-unexport.mk) | Ошибка выполнения |
+| [065-private.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/065-private.mk) | Отличается вывод |
+| [066-undefine.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/066-undefine.mk) | Ошибка выполнения |
+| [067-simple-assignment.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/067-simple-assignment.mk) | Отличается вывод |
+| [068-immediate-assignment.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/068-immediate-assignment.mk) | Отличается вывод |
+| [069-shell-assignment.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/069-shell-assignment.mk) | Отличается вывод |
+| [070-nested-define.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/070-nested-define.mk) | Ошибка выполнения |
+| [071-and.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/071-and.mk) | Ошибка выполнения |
+| [072-intcmp.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/072-intcmp.mk) | Ошибка выполнения |
+| [073-let.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/073-let.mk) | Ошибка выполнения |
+| [074-value.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/074-value.mk) | Ошибка выполнения |
+| [075-join.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/075-join.mk) | Ошибка выполнения |
+| [076-realpath.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/076-realpath.mk) | Ошибка выполнения |
+| [077-warning.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/077-warning.mk) | Ошибка выполнения |
+| [078-default-rule.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/078-default-rule.mk) | Ошибка выполнения |
+| [079-recipe-prefix.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/079-recipe-prefix.mk) | Ошибка выполнения |
+| [080-wait.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/080-wait.mk) | Ошибка выполнения |
+| [081-silent.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/081-silent.mk) | Отличается вывод |
+| [082-ignore.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/082-ignore.mk) | Ошибка выполнения |
+| [083-export-all.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/083-export-all.mk) | Отличается вывод |
+| [084-makefile-list.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/084-makefile-list.mk) | Отличается вывод |
+| [085-wildcard.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/085-wildcard.mk) | Совпало |
+| [086-glob-prerequisite.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/086-glob-prerequisite.mk) | Ошибка выполнения |
+| [087-text-functions.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/087-text-functions.mk) | Совпало |
+| [088-newer.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/088-newer.mk) | Совпало |
+| [089-append-variable.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/089-append-variable.mk) | Совпало |
+| [090-makeoverrides.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/090-makeoverrides.mk) | Совпало |
 
 [Отдельный сценарий](../../nell/bootstrap/03-bs-scheme-tools/src/tests/all-zlib.sh)
 собрал обе цели этапа 3 на копиях настроенного дерева Binutils 2.30.

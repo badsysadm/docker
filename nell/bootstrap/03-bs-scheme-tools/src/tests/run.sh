@@ -15,9 +15,13 @@ mkdir "$work/bin"
 ln -s "$program" "$work/bin/make"
 
 only=${2:-}
+case $only in
+    [0-9]) only=00$only ;;
+    [0-9][0-9]) only=0$only ;;
+esac
 passed=0
 failed=0
-for file in "$tests"/[0-9]*-*.mk; do
+for file in "$tests"/[0-9][0-9][0-9]-*.mk; do
     name=${file##*/}
     id=${name%%-*}
     if test -n "$only" && test "$only" != "$id"; then continue; fi
@@ -30,16 +34,16 @@ for file in "$tests"/[0-9]*-*.mk; do
 
     set -- -j1 NELLCLI=yes all
     case $id in
-        06|107) set -- -j1 NELLCLI=yes ;;
-        16|17|62|80|91|93|98|100) set -- -j4 NELLCLI=yes all ;;
-        20) cp "$tests/sub.mk" "$dir/"
+        006|107) set -- -j1 NELLCLI=yes ;;
+        016|017|062|080|091|093|098|100) set -- -j4 NELLCLI=yes all ;;
+        020) cp "$tests/sub.mk" "$dir/"
             set -- -s "$@" ;;
-        90|92|96)
-            if test "$id" = 90; then cp "$tests/overrides.mk" "$dir/"; fi
+        090|092|096)
+            if test "$id" = 090; then cp "$tests/overrides.mk" "$dir/"; fi
             set -- -s -j1 'MAKEOVERRIDES=MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' all ;;
     esac
     set -- timeout 30 make "$@"
-    if test "$id" != 61; then set -- CONFIG_SHELL=/bin/sh "$@"; fi
+    if test "$id" != 061; then set -- CONFIG_SHELL=/bin/sh "$@"; fi
     status=0
     (
         cd "$dir"
@@ -52,10 +56,10 @@ for file in "$tests"/[0-9]*-*.mk; do
         }
         run_make "$@" || exit $?
         case $id in
-            97|98|99|100|101|102|103|104) run_make "$@" ;;
+            097|098|099|100|101|102|103|104) run_make "$@" ;;
         esac
     ) > "$work/output" 2> "$work/error" || status=$?
-    if test "$id" = 77 && ! grep -q diagnostic "$work/error"; then
+    if test "$id" = 077 && ! grep -q diagnostic "$work/error"; then
         echo "Нет предупреждения diagnostic" >&2
         status=1
     fi
