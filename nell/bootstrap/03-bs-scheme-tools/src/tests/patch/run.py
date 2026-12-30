@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 
+REFERENCE = os.environ.get("GNU_PATCH", "patch")
 HERE = Path(__file__).resolve().parent
 ENV = dict(LC_ALL="C", MES_PREFIX="/tools",
            GUILE_LOAD_PATH="/tools/mes/module:/tools/module")
@@ -41,13 +42,15 @@ def execute(case, work, scheme):
         path.write_bytes(body.encode())
         patches.append(str(path))
     if scheme:
-        commands = [["unshare", "-Ur", sys.executable, "-c",
+        commands = []
+        for path in patches:
+            commands.append(["unshare", "-Ur", sys.executable, "-c",
                      "import os,sys; os.chroot(sys.argv[1]); os.chdir('/scheme'); "
                      "os.execve('/tools/mes-m2',sys.argv[2:],os.environ)",
                      str(work), "/tools/mes-m2", "/tools/patch.scm",
-                     *["/" + Path(p).name for p in patches]]]
+                     "--gnu", *case["gnu_args"], "-i", "/" + Path(path).name])
     else:
-        commands = [["patch", *case["gnu_args"], "-i", p] for p in patches]
+        commands = [[REFERENCE, *case["gnu_args"], "-i", p] for p in patches]
     log = []
     for command in commands:
         proc = subprocess.run(command, cwd=target, env=ENV, timeout=60,
@@ -57,16 +60,15 @@ def execute(case, work, scheme):
             break
     files = tree(target)
     extra = {}
-    if not scheme:
-        for name in list(files):
-            if name.endswith((".rej", ".orig")) and name not in before:
-                extra[name] = files.pop(name)
+    for name in list(files):
+        if name.endswith((".rej", ".orig")) and name not in before:
+            extra[name] = files.pop(name)
     return [proc.returncode, files], extra, log
 
 
 def main():
     os.umask(0o022)
-    if subprocess.check_output(["patch", "--version"], env=ENV).splitlines()[0] != b"GNU patch 2.8":
+    if subprocess.check_output([REFERENCE, "--version"], env=ENV).splitlines()[0] != b"GNU patch 2.8":
         sys.exit("Требуется GNU patch 2.8")
     tools = Path(sys.argv[1]).resolve()
     only = sys.argv[2].zfill(3) if len(sys.argv) > 2 else "*"
@@ -82,10 +84,10 @@ def main():
         for path in cases:
             case = json.loads(path.read_text())
             g, extra, glog = execute(case, root, False)
-            s, _, slog = execute(case, root, True)
-            result = dict(gnu=g, scheme=s, auxiliary=extra, diagnostics=[glog, slog])
+            s, sextra, slog = execute(case, root, True)
+            result = dict(gnu=g, scheme=s, auxiliary=extra, scheme_auxiliary=sextra, diagnostics=[glog, slog])
             print(path.parent.name, json.dumps(result, ensure_ascii=True), flush=True)
-            if g != case["gnu"] or extra != case["auxiliary"] or s != case["scheme"]:
+            if g != case["gnu"] or extra != case["auxiliary"] or s != g or sextra != extra:
                 failed += 1
                 print(path.parent.name, "расхождение", file=sys.stderr)
             for name in ("gnu", "scheme"):
