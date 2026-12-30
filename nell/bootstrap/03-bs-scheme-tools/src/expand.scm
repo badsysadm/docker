@@ -31,7 +31,8 @@
   (let* ((old (hash-ref variables key))
          (simple (or (eq? op 'simple)
                      (and (eq? op 'append) old (eq? (car old) 'simple)))))
-    (unless (and old (or (eq? op 'default) (and (not force) (eq? (car old) 'command))))
+    (unless (or (and (eq? op 'default) (or old (getenv key)))
+                (and old (not force) (eq? (car old) 'command)))
       (let ((s (if simple (expand-text value '()) value)))
         (hash-set! variables key
                    (cons (if simple 'simple 'recursive)
