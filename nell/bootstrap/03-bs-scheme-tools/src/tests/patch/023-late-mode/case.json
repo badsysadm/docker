@@ -1,0 +1,53 @@
+{
+  "files": {
+    "f": [
+      "0644",
+      "a\n"
+    ],
+    "g": [
+      "0644",
+      "g\n"
+    ]
+  },
+  "patches": [
+    "diff --git a/f b/f\n--- a/f\n+++ b/f\n@@ -1 +1 @@\n-a\n+A\ndiff --git a/g b/g\nold mode 100644\nnew mode 100755\n"
+  ],
+  "gnu_args": [
+    "-p1",
+    "-f",
+    "-F0",
+    "--no-backup-if-mismatch"
+  ],
+  "policy": "metadata",
+  "gnu": [
+    0,
+    {
+      "f": [
+        "-",
+        "0644",
+        "A\n"
+      ],
+      "g": [
+        "-",
+        "0755",
+        "g\n"
+      ]
+    }
+  ],
+  "auxiliary": {},
+  "scheme": [
+    1,
+    {
+      "f": [
+        "-",
+        "0644",
+        "a\n"
+      ],
+      "g": [
+        "-",
+        "0644",
+        "g\n"
+      ]
+    }
+  ]
+}

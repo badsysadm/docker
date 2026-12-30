@@ -1,0 +1,41 @@
+{
+  "files": {
+    "f": [
+      "0644",
+      "a\n"
+    ]
+  },
+  "patches": [
+    "1c1\n< a\n---\n> A\n"
+  ],
+  "gnu_args": [
+    "-p1",
+    "-f",
+    "-F0",
+    "--no-backup-if-mismatch",
+    "-n",
+    "f"
+  ],
+  "policy": "reject",
+  "gnu": [
+    0,
+    {
+      "f": [
+        "-",
+        "0644",
+        "A\n"
+      ]
+    }
+  ],
+  "auxiliary": {},
+  "scheme": [
+    1,
+    {
+      "f": [
+        "-",
+        "0644",
+        "a\n"
+      ]
+    }
+  ]
+}

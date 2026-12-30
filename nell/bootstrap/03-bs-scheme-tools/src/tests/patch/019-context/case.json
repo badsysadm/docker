@@ -1,0 +1,45 @@
+{
+  "files": {
+    "f": [
+      "0644",
+      "x\na\nb\ny\n"
+    ]
+  },
+  "patches": [
+    "--- a/f\n+++ b/f\n@@ -2,3 +2,3 @@\n a\n-b\n+B\n c\n"
+  ],
+  "gnu_args": [
+    "-p1",
+    "-f",
+    "-F0",
+    "--no-backup-if-mismatch"
+  ],
+  "policy": "reject",
+  "gnu": [
+    1,
+    {
+      "f": [
+        "-",
+        "0644",
+        "x\na\nb\ny\n"
+      ]
+    }
+  ],
+  "auxiliary": {
+    "f.rej": [
+      "-",
+      "0644",
+      "--- f\n+++ f\n@@ -2,3 +2,3 @@\n a\n-b\n+B\n c\n"
+    ]
+  },
+  "scheme": [
+    1,
+    {
+      "f": [
+        "-",
+        "0644",
+        "x\na\nb\ny\n"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "files": {
+    "f": [
+      "0644",
+      "x\nstart\na\nb\nc\nz\nz\nd\nt\nu\nv\nw\n"
+    ]
+  },
+  "patches": [
+    "--- a/f\n+++ b/f\n@@ -2,3 +2,3 @@\n a\n-b\n+B\n c\n@@ -7,3 +7,3 @@\n t\n-u\n+U\n v\n@@ -10,0 +11 @@\n+X\n"
+  ],
+  "gnu_args": [
+    "-p1",
+    "-f",
+    "-F0",
+    "--no-backup-if-mismatch"
+  ],
+  "policy": "match",
+  "gnu": [
+    0,
+    {
+      "f": [
+        "-",
+        "0644",
+        "x\nstart\na\nB\nc\nz\nz\nd\nt\nU\nv\nw\nX\n"
+      ]
+    }
+  ],
+  "auxiliary": {},
+  "scheme": [
+    0,
+    {
+      "f": [
+        "-",
+        "0644",
+        "x\nstart\na\nB\nc\nz\nz\nd\nt\nU\nv\nw\nX\n"
+      ]
+    }
+  ]
+}

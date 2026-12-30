@@ -58,3 +58,5 @@ GNU_MAKE=/usr/bin/make sh all-zlib.sh "$BINUTILS" "$ROOT" /tools/make
 строке после `# expect: ` записать stdout без конечного перевода строки.
 Внутренний перевод строки обозначается `\n`, обратная косая черта — `\\`.
 Проверить эталон на GNU Make и записать результат Scheme Make в план.
+
+[Сравнительные тесты Scheme Patch](patch/README.md) запускаются отдельно.

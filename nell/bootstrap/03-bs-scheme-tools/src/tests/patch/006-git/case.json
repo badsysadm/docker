@@ -1,0 +1,39 @@
+{
+  "files": {
+    "f": [
+      "0644",
+      "a\n"
+    ]
+  },
+  "patches": [
+    "diff --git a/f b/f\nindex 7898192..f70f10e 100644\n--- a/f\n+++ b/f\n@@ -1 +1 @@\n-a\n+A\n"
+  ],
+  "gnu_args": [
+    "-p1",
+    "-f",
+    "-F0",
+    "--no-backup-if-mismatch"
+  ],
+  "policy": "match",
+  "gnu": [
+    0,
+    {
+      "f": [
+        "-",
+        "0644",
+        "A\n"
+      ]
+    }
+  ],
+  "auxiliary": {},
+  "scheme": [
+    0,
+    {
+      "f": [
+        "-",
+        "0644",
+        "A\n"
+      ]
+    }
+  ]
+}
