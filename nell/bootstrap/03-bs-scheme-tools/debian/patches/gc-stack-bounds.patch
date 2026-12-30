@@ -1,0 +1,12 @@
+--- a/m2/mes.c
++++ b/m2/mes.c
+@@ -3223,3 +3223,3 @@
+   long i;
+-  for (i = 0; i <= g_stack; i++)
++  for (i = 0; i < g_stack; i++)
+     stack_set (i, stack_index (i) - dist);
+@@ -3402,3 +3402,3 @@
+   long i;
+-  for (i = 0; i <= g_stack; i++)
++  for (i = 0; i < g_stack; i++)
+     stack_set (i, gc_copy (stack_index (i)));

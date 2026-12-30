@@ -1,7 +1,8 @@
 PATCHES := /src/patches/setenv-string-buffer-overflow.patch \
     /src/patches/setenv-environ-buffer-overflow.patch \
     /src/patches/rename-file.patch \
-    /src/patches/close-loaded-modules.patch
+    /src/patches/close-loaded-modules.patch \
+    /src/patches/gc-stack-bounds.patch
 
 .PHONY: all patch
 
