@@ -3,17 +3,18 @@ ARG NAME=05-bs-tcc-0.9.26
 ARG VERSION=0.9.26
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
+ARG VERSION
 ENV PATH=/usr/bin TMPDIR=/tmp
 ENV MES_PREFIX=/bootstrap/mes
 ENV GUILE_LOAD_PATH=/bootstrap/mes/mes/module:/bootstrap/mes/module:/bootstrap/nyacc/module
 ENV MES_ARENA=30000000 MES_MAX_ARENA=30000000
 ENV MES_LIB=/bootstrap/mes/lib MES_SOURCE=/bootstrap/mes
 
-ARG VERSION
 WORKDIR /src
 COPY debian/patches/_build.patch /src/patches/_build.patch
 RUN ["/tools/patch", "/src/patches/_build.patch"]
-COPY build/Makefile /src/Makefile
+COPY src/va.h /va.h
+COPY build/Makefile ./Makefile
 RUN ["/tools/make", "-j1"]
 
 COPY debian/patches/_mes.patch /src/patches/_mes.patch

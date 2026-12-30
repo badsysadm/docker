@@ -7,7 +7,7 @@ FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 ENV MES_PREFIX=/tools GUILE_LOAD_PATH=/tools/mes/module:/tools/module
 WORKDIR /bootstrap/mes
 COPY debian/patches/ /src/patches/
-COPY build/Makefile /bootstrap/mes/Makefile
+COPY build/Makefile ./Makefile
 RUN ["/tools/make", "-j1"]
 
 FROM scratch AS bundle

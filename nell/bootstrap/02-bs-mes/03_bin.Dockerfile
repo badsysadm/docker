@@ -47,11 +47,11 @@ RUN ["/usr/bin/catm", "m2/mes.c", \
     "src/module.c", "src/posix.c", "src/reader.c", "src/string.c", \
     "src/struct.c", "src/symbol.c", "src/variable.c", "src/compiler.c", \
     "src/vector.c"]
-RUN ["/usr/bin/M2-Planet", "--debug", "--architecture", "amd64", "-D", "__x86_64__=1", "-D", "__linux__=1", "-f", "m2/libc.c", "-f", "lib/posix/setenv.c", "-f", "m2/mes.c", "-o", "m2/mes.M1"]
-RUN ["/usr/bin/blood-elf", "--64", "--little-endian", "-f", "m2/mes.M1", "-o", "m2/mes.blood-elf-M1"]
-RUN ["/usr/bin/M1", "--architecture", "amd64", "--little-endian", "-f", "lib/m2/x86_64/x86_64_defs.M1", "-f", "lib/x86_64-mes/x86_64.M1", "-f", "lib/linux/x86_64-mes-m2/crt1.M1", "-f", "m2/mes.M1", "-f", "m2/mes.blood-elf-M1", "-o", "m2/mes.hex2"]
+RUN ["/usr/bin/M2-Planet", "--debug", "--architecture", "amd64", "-D", "__x86_64__=1", "-D", "__linux__=1", "-f", "m2/libc.c", "-f", "lib/posix/setenv.c", "-f", "m2/mes.c", "-o", "/src/mes.M1"]
+RUN ["/usr/bin/blood-elf", "--64", "--little-endian", "-f", "/src/mes.M1", "-o", "/src/mes.blood-elf-M1"]
+RUN ["/usr/bin/M1", "--architecture", "amd64", "--little-endian", "-f", "lib/m2/x86_64/x86_64_defs.M1", "-f", "lib/x86_64-mes/x86_64.M1", "-f", "lib/linux/x86_64-mes-m2/crt1.M1", "-f", "/src/mes.M1", "-f", "/src/mes.blood-elf-M1", "-o", "/src/mes.hex2"]
 RUN ["/usr/bin/mkdir", "-p", "bin"]
-RUN ["/usr/bin/hex2", "--architecture", "amd64", "--little-endian", "--base-address", "0x8048000", "-f", "lib/m2/x86_64/ELF-x86_64.hex2", "-f", "m2/mes.hex2", "-o", "bin/mes-m2"]
+RUN ["/usr/bin/hex2", "--architecture", "amd64", "--little-endian", "--base-address", "0x8048000", "-f", "lib/m2/x86_64/ELF-x86_64.hex2", "-f", "/src/mes.hex2", "-o", "bin/mes-m2"]
 RUN ["/usr/bin/cp", "bin/mes-m2", "/usr/bin/mes-m2"]
 RUN ["/usr/bin/chmod", "755", "/usr/bin/mes-m2"]
 

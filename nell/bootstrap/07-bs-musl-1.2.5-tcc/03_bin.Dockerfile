@@ -6,12 +6,12 @@ FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 ENV PATH=/usr/bin TMPDIR=/tmp
 WORKDIR /tmp
 WORKDIR /src/pkg
-COPY debian/patches /src/patches/
-COPY syscall.s /src/pkg/src/internal/x86_64/syscall_amd64.s
-COPY headers.c /src/headers.c
+COPY debian/patches/ /src/patches/
+COPY src/syscall.s /src/pkg/src/internal/x86_64/syscall_amd64.s
+COPY src/headers.c /src/headers.c
 RUN ["/tools/patch", "/src/patches/_build.patch"]
-COPY build/Makefile /src/Makefile
-RUN ["/tools/make", "-j1", "-f", "/src/Makefile"]
+COPY build/Makefile ./Makefile
+RUN ["/tools/make", "-j1"]
 
 FROM scratch AS bundle
 ARG NAME

@@ -7,13 +7,13 @@ ENV PATH=/usr/bin TMPDIR=/tmp LC_ALL=C KCONFIG_NOTIMESTAMP=1
 WORKDIR /tmp
 WORKDIR /src/target/bin
 WORKDIR /src/pkg
-COPY debian/patches /src/patches/
-COPY generate.c /src/generate.c
-COPY allno.config /src/pkg/allno.config
-COPY common_bufsiz.h /src/pkg/include/common_bufsiz.h
+COPY debian/patches/ /src/patches/
+COPY src/generate.c /src/generate.c
+COPY config/allno.config /src/pkg/allno.config
+COPY src/common_bufsiz.h /src/pkg/include/common_bufsiz.h
 RUN ["/tools/patch", "/src/patches/_build.patch"]
-COPY build/Makefile /src/Makefile
-RUN ["/tools/make", "-j1", "-f", "/src/Makefile"]
+COPY build/Makefile ./Makefile
+RUN ["/tools/make", "-j1"]
 
 FROM scratch AS bundle
 ARG NAME

@@ -7,7 +7,7 @@ ENV PATH=/tools:/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
-COPY debian/patches /src/patches/
+COPY debian/patches/ /src/patches/
 RUN ["/tools/patch", "/src/patches/_build.patch"]
 ENV CC=tcc LD=tcc AR="tcc -ar" RANLIB=true
 ENV CFLAGS="-O2 -fPIC" LDFLAGS="-static" MAKEINFO=true

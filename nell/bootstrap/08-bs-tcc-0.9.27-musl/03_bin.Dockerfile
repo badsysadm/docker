@@ -7,14 +7,14 @@ ARG VERSION
 ENV PATH=/usr/bin TMPDIR=/tmp
 WORKDIR /tmp
 WORKDIR /src/pkg
-COPY debian/patches /src/patches/
+COPY debian/patches/ /src/patches/
 RUN ["/tools/patch", \
     "/src/recipe/patches/dont-skip-weak-symbols-ar.patch", \
     "/src/recipe/patches/ignore-static-inside-array.patch", \
     "/src/recipe/patches/static-link.patch", \
     "/src/patches/_build.patch"]
-COPY build/Makefile /src/Makefile
-RUN ["/tools/make", "-j1", "-f", "/src/Makefile"]
+COPY build/Makefile ./Makefile
+RUN ["/tools/make", "-j1"]
 
 FROM scratch AS bundle
 ARG NAME

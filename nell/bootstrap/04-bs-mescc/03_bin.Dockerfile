@@ -14,8 +14,8 @@ COPY build/nyacc.mk /src/nyacc.mk
 RUN ["/tools/make", "-j1", "-f", "/src/nyacc.mk"]
 
 WORKDIR /bootstrap/mes
-COPY build/Makefile /src/Makefile
-RUN ["/tools/make", "-j1", "-f", "/src/Makefile"]
+COPY build/Makefile ./Makefile
+RUN ["/tools/make", "-j1"]
 
 FROM scratch AS bundle
 ARG NAME
@@ -27,7 +27,11 @@ LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Build MesCC and its x86_64 C runtime"
 
 COPY --from=build /usr/ /target/usr/
-COPY --from=build /bootstrap/ /target/bootstrap/
+COPY --from=build /bootstrap/mes/mes/module/ /target/bootstrap/mes/mes/module/
+COPY --from=build /bootstrap/mes/module/ /target/bootstrap/mes/module/
+COPY --from=build /bootstrap/mes/include/ /target/bootstrap/mes/include/
+COPY --from=build /bootstrap/mes/lib/ /target/bootstrap/mes/lib/
+COPY --from=build /bootstrap/nyacc/module/ /target/bootstrap/nyacc/module/
 COPY --from=build /bootstrap/mes/include/*.h /target/usr/include/mes/
 COPY --from=build /bootstrap/mes/include/arch/*.h /target/usr/include/mes/arch/
 COPY --from=build /bootstrap/mes/include/linux/syscall.h /target/usr/include/mes/linux/

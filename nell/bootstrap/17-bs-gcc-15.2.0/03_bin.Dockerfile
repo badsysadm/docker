@@ -2,8 +2,8 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=17-bs-gcc-15.2.0
 ARG VERSION=15.2.0
 
-FROM ${REGISTRY}/bin/bootstrap/10-bs-binutils:2.30 AS binutils-image
-FROM ${REGISTRY}/bin/bootstrap/15-bs-musl-1.2.5-gcc:1.2.5 AS musl-1-2-5-image
+FROM ${REGISTRY}/bin/bootstrap/10-bs-binutils:2.30 AS binutils
+FROM ${REGISTRY}/bin/bootstrap/15-bs-musl-1.2.5-gcc:1.2.5 AS libc
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 ENV PATH=/tools:/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
@@ -40,6 +40,6 @@ LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Build static GCC and G++ on x86_64 musl"
 
-COPY --from=binutils-image /target/ /target/
-COPY --from=musl-1-2-5-image /target/ /target/
+COPY --from=binutils /target/ /target/
+COPY --from=libc /target/ /target/
 COPY --from=build /src/target/ /target/

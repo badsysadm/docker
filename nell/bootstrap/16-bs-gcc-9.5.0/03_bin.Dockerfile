@@ -22,10 +22,13 @@ RUN LIBS="${GMP_LIBS}" ../pkg/configure --prefix=/usr --build=x86_64-linux-musl 
 RUN make -j8 HOST_GMPLIBS="${GMP_LIBS}" \
     MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
     MAKEINFO=true all-gcc all-target-libgcc all-target-libstdc++-v3
-RUN make -j1 HOST_GMPLIBS="${GMP_LIBS}" \
-    MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
-    MAKEINFO=true install-gcc install-target-libgcc install-target-libstdc++-v3
-RUN rm -rf /usr/share/info /usr/share/man /usr/share/doc
+RUN previous=$(gcc -dumpversion) && \
+    make -j1 HOST_GMPLIBS="${GMP_LIBS}" \
+        MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
+        MAKEINFO=true install-gcc install-target-libgcc install-target-libstdc++-v3 && \
+    rm -rf /usr/bin/*-gcc-"${previous:?}" /usr/lib/gcc/*/"$previous" \
+        /usr/libexec/gcc/*/"$previous" /usr/include/c++/"$previous" \
+        /usr/share/gcc-"$previous" /usr/share/info /usr/share/man /usr/share/doc
 
 FROM scratch AS bundle
 ARG NAME

@@ -3,10 +3,10 @@ ARG NAME=11-bs-gmp
 ARG VERSION=6.2.1
 
 FROM ${REGISTRY}/src/bootstrap/${NAME}:${VERSION} AS src_image
-FROM ${REGISTRY}/bin/bootstrap/09-bs-busybox:1.36.1 AS busybox-image
+FROM ${REGISTRY}/bin/bootstrap/09-bs-busybox:1.36.1 AS busybox
 FROM ${REGISTRY}/bin/bootstrap/03-bs-scheme-tools:1.0 AS scheme
 FROM scratch AS build
-COPY --from=busybox-image /target/ /
+COPY --from=busybox /target/ /
 COPY --from=src_image /src/ /src/
 COPY --from=scheme /target/tools/ /tools/
 ENV MES_PREFIX=/tools GUILE_LOAD_PATH=/tools/mes/module:/tools/module
