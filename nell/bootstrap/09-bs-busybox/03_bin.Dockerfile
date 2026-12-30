@@ -11,7 +11,7 @@ COPY debian/patches /src/patches/
 COPY generate.c /src/generate.c
 COPY allno.config /src/pkg/allno.config
 COPY common_bufsiz.h /src/pkg/include/common_bufsiz.h
-RUN ["/tools/mes-m2", "/tools/patch.scm", "/src/patches/_build.patch"]
+RUN ["/tools/patch", "/src/patches/_build.patch"]
 COPY build/Makefile /src/Makefile
 RUN ["/tools/make", "-j1", "-f", "/src/Makefile"]
 

@@ -1,3 +1,5 @@
+#!/tools/mes-m2 -s
+!#
 ;; Интерфейс GNU и список патчей, передаваемый профилями bootstrap.
 (mes-use-module (srfi srfi-13))
 (load "/tools/run.scm")
@@ -132,7 +134,7 @@
         (unless (member merge-style '("merge" "diff3")) (fail "Invalid merge style")))
        ((member key '("-v" "--version")) (emit "Scheme Patch (NELL bootstrap)\n") (exit 0))
        ((equal? key "--help")
-        (emit "Usage: patch.scm --gnu [OPTION]... [ORIGFILE [PATCHFILE]]\n"
+        (emit "Usage: patch --gnu [OPTION]... [ORIGFILE [PATCHFILE]]\n"
               "  -p NUM  -F NUM  -l  -i FILE  -o FILE  -r FILE  -d DIR  -D NAME\n"
               "  -u  -c  -n  -e  -R  -N  -t  -f  -s  -b  -E  -T  -Z  -V STYLE\n"
               "  -g NUM  --quoting-style=STYLE  --dry-run  --merge[=diff3]  --binary  --posix  --verbose\n")

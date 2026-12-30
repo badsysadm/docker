@@ -12,12 +12,12 @@ ENV MES_LIB=/bootstrap/mes/lib MES_SOURCE=/bootstrap/mes
 ARG VERSION
 WORKDIR /src
 COPY debian/patches/_build.patch /src/patches/_build.patch
-RUN ["/tools/mes-m2", "/tools/patch.scm", "/src/patches/_build.patch"]
+RUN ["/tools/patch", "/src/patches/_build.patch"]
 COPY build/Makefile /src/Makefile
 RUN ["/tools/make", "-j1"]
 
 COPY debian/patches/_mes.patch /src/patches/_mes.patch
-RUN ["/tools/mes-m2", "/tools/patch.scm", "/src/patches/_mes.patch"]
+RUN ["/tools/patch", "/src/patches/_mes.patch"]
 
 WORKDIR /src/mes/lib
 COPY build/libc.mk /src/libc.mk

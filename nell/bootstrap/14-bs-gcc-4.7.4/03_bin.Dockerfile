@@ -8,7 +8,7 @@ ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
 WORKDIR /src/pkg
 COPY debian/patches/ /src/patches/
-RUN /tools/mes-m2 /tools/patch.scm /src/recipe/patches/000[2-8]-*.patch \
+RUN /tools/patch /src/recipe/patches/000[2-8]-*.patch \
     /src/patches/_build.patch /src/patches/_stamp-bits.patch
 RUN cp /src/config.sub ./config.sub
 RUN touch gcc/configure

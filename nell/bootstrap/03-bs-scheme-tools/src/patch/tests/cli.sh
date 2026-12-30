@@ -25,7 +25,7 @@ check() {
                 bwrap --ro-bind "$tools" /tools --dev /dev --bind "$PWD" /src \
                     --chdir /src --setenv MES_PREFIX /tools \
                     --setenv GUILE_LOAD_PATH /tools/mes/module:/tools/module \
-                    /tools/mes-m2 -s /tools/patch.scm --gnu -p1 "$@" -i p >stdout 2>stderr || rc=$?
+                    /tools/patch --gnu -p1 "$@" -i p >stdout 2>stderr || rc=$?
             fi
             echo "$rc" > status
             find . ! -name modes -printf '%y %m %p\n' | sort > modes

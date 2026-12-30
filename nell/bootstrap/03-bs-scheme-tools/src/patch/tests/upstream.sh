@@ -32,7 +32,7 @@ esac
 exec bwrap --ro-bind "$SCHEME_TOOLS" /tools --dev /dev --bind "$dir" "$dir" \
     --chdir "$wd" --setenv MES_PREFIX /tools \
     --setenv GUILE_LOAD_PATH /tools/mes/module:/tools/module \
-    /tools/mes-m2 -s /tools/patch.scm --gnu "$@"
+    /tools/patch --gnu "$@"
 EOF
 chmod 755 "$PATCH"
 mkdir -p "$abs_top_builddir/empty"

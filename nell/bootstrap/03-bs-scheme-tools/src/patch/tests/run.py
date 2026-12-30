@@ -46,8 +46,8 @@ def execute(case, work, scheme):
         for path in patches:
             commands.append(["unshare", "-Ur", sys.executable, "-c",
                      "import os,sys; os.chroot(sys.argv[1]); os.chdir('/scheme'); "
-                     "os.execve('/tools/mes-m2',sys.argv[2:],os.environ)",
-                     str(work), "/tools/mes-m2", "-s", "/tools/patch.scm",
+                     "os.execve('/tools/patch',sys.argv[2:],os.environ)",
+                     str(work), "/tools/patch",
                      "--gnu", *case["gnu_args"], "-i", "/" + Path(path).name])
     else:
         commands = [[REFERENCE, *case["gnu_args"], "-i", p] for p in patches]

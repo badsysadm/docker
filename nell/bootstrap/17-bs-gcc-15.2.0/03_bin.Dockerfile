@@ -14,7 +14,7 @@ ENV CC=gcc CXX=g++ LDFLAGS=-static MAKEINFO=true
 ENV GMP_LIBS="-lmpc -lmpfr -lgmp /usr/lib/tcc/libtcc1.a"
 WORKDIR /src/pkg
 COPY debian/patches/ /src/patches/
-RUN /tools/mes-m2 /tools/patch.scm /src/patches/_build.patch
+RUN /tools/patch /src/patches/_build.patch
 WORKDIR /src/build
 RUN LIBS="${GMP_LIBS}" ../pkg/configure --prefix=/usr --libdir=/usr/lib --build=x86_64-linux-musl \
     --enable-threads=posix --disable-shared --disable-bootstrap \

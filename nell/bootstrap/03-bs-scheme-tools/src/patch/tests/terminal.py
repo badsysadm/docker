@@ -61,7 +61,7 @@ def main():
               "--bind", ".", "/src", "--chdir", "/src",
               "--setenv", "MES_PREFIX", "/tools",
               "--setenv", "GUILE_LOAD_PATH", "/tools/mes/module:/tools/module",
-              "/tools/mes-m2", "-s", "/tools/patch.scm", "--gnu"]
+              "/tools/patch", "--gnu"]
     for scenario in ("reverse", "choose"):
         expected = execute([os.environ.get("GNU_PATCH", "patch")], scenario)
         actual = execute(scheme, scenario)

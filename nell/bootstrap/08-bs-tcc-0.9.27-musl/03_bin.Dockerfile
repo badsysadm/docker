@@ -8,7 +8,7 @@ ENV PATH=/usr/bin TMPDIR=/tmp
 WORKDIR /tmp
 WORKDIR /src/pkg
 COPY debian/patches /src/patches/
-RUN ["/tools/mes-m2", "/tools/patch.scm", \
+RUN ["/tools/patch", \
     "/src/recipe/patches/dont-skip-weak-symbols-ar.patch", \
     "/src/recipe/patches/ignore-static-inside-array.patch", \
     "/src/recipe/patches/static-link.patch", \

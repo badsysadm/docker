@@ -52,7 +52,7 @@ def tree(directory, case):
 
 def run(root, case, scheme):
     directory = root / "src"
-    cmd = [GNU] if not scheme else ["/tools/mes-m2", "-s", "/tools/patch.scm", "--gnu"]
+    cmd = [GNU] if not scheme else ["/tools/patch", "--gnu"]
     cmd += ["-p1", "-f"]
     data = CHANGE
     if case in ("backup", "backup-error"):
@@ -73,7 +73,7 @@ def run(root, case, scheme):
         cmd += ["-i", "pipe"]
     if case == "early-full" and scheme:
         (root / "p").write_bytes(data)
-        cmd = ["/early", "/tools/patch.scm", "/p"]
+        cmd = ["/tools/patch", "/p"]
 
     def prepare():
         if scheme:
@@ -136,14 +136,17 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         shutil.copytree(sys.argv[1], root / "tools", symlinks=True)
-        shutil.copy(sys.argv[2], root / "early")
         (root / "src").mkdir()
         (root / "dev").mkdir()
         (root / "dev/null").touch()
         for case in ("backup", "timestamp", "partial-full", "collision", "full", "early-full", "reject-full",
                      "read-only", "unlink-error", "backup-error", "stdout", "file-limit", "interrupt"):
             expected = run(root, case, False)
+            if case == "early-full":
+                shutil.copy(sys.argv[2], root / "tools/mes-m2")
             actual = run(root, case, True)
+            if case == "early-full":
+                shutil.copy(Path(sys.argv[1]) / "mes-m2", root / "tools/mes-m2")
             status = {"backup": 0, "collision": 0, "timestamp": 0, "file-limit": -signal.SIGXFSZ,
                       "interrupt": -signal.SIGTERM}.get(case, 2)
             if actual[:2] != expected[:2] or actual[0] != status:

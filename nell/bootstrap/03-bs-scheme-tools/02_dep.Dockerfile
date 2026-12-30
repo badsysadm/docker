@@ -6,13 +6,15 @@ FROM ${REGISTRY}/src/bootstrap/${NAME}:${VERSION} AS src_image
 FROM ${REGISTRY}/bin/bootstrap/02-bs-mes:0.28 AS mes
 FROM scratch AS build
 COPY --from=mes /target/usr/bin/ /usr/bin/
+COPY --from=mes /target/usr/bin/mes-m2 /tools/mes-m2
 COPY --from=mes /target/bootstrap/mes/ /bootstrap/mes/
 COPY --from=mes /target/bootstrap/mes/mes/module/ /tools/mes/module/
 COPY --from=mes /target/bootstrap/mes/module/mes/ /tools/module/mes/
 COPY --from=src_image /src/common/run.scm /tools/run.scm
-COPY --from=src_image /src/patch/patch.scm /tools/patch.scm
+COPY --from=src_image /src/patch/patch.scm /tools/patch
 COPY --from=src_image /src/make/expand.scm /tools/expand.scm
 COPY --from=src_image /src/make/rules.scm /tools/rules.scm
 COPY --from=src_image /src/make/jobs.scm /tools/jobs.scm
 COPY --from=src_image /src/make/make.scm /tools/make
+RUN ["/usr/bin/chmod", "755", "/tools/patch"]
 RUN ["/usr/bin/chmod", "755", "/tools/make"]
