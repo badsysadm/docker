@@ -1,0 +1,10 @@
+--- a/libstdc++-v3/src/Makefile.in
++++ b/libstdc++-v3/src/Makefile.in
+@@ -1124,6 +1124,6 @@
+ 	if test ! -f .libs/libstdc++.a; then \
+ 	  cp .libs/libstdc++convenience.a .libs/libstdc++.a; \
+ 	fi; \
+-	date > stamp-libstdc++convenience;
++	$(STAMP) stamp-libstdc++convenience;
+ 
+ # Build a debug variant.

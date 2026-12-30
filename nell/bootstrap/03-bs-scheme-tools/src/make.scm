@@ -102,6 +102,10 @@
     (exit 0))
    (else (change-directory (cdr args) (cons (car args) prev)))))
 
+;; Отложить раскрытие CC до использования препроцессора.
+(unless (getenv "CPP")
+  (hash-set! variables "CPP" (cons 'default "$(CC) -E")))
+
 (define level (or (getenv "MAKELEVEL") "0"))
 (when (getenv "MES_MAKE_ARGS")
   (unless (equal? (getenv "MES_MAKE_ARGS") "") (options (string-split (getenv "MES_MAKE_ARGS") #\newline))))

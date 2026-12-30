@@ -66,6 +66,16 @@
   (and (pair? patterns)
        (or (stem (car patterns) word) (matches (cdr patterns) word))))
 
+;; abspath нормализует путь без обращения к файловой системе и раскрытия ссылок.
+(define (absolute-name path)
+  (let ((full (if (string-prefix? "/" path) path
+                  (string-append (lookup "CURDIR" '()) "/" path))))
+    (let loop ((parts (string-split full #\/)) (out '()))
+      (cond ((null? parts) (string-append "/" (join-items (reverse out) "/")))
+            ((member (car parts) '("" ".")) (loop (cdr parts) out))
+            ((equal? (car parts) "..") (loop (cdr parts) (if (pair? out) (cdr out) out)))
+            (else (loop (cdr parts) (cons (car parts) out)))))))
+
 (define (function name args env)
   (define (ex x) (expand-text x env))
   (define (arg n) (if (< n (length args)) (ex (list-ref args n)) ""))
@@ -94,6 +104,7 @@
     (let* ((key (arg 0)) (binding (hash-ref variables key)))
       (cond ((not binding) (if (getenv key) "environment" "undefined"))
             ((eq? (car binding) 'command) "command line")
+            ((eq? (car binding) 'default) "default")
             (else "file"))))
    ((equal? name "if") (if (truth (arg 0)) (arg 1) (arg 2)))
    ((equal? name "foreach")
@@ -148,6 +159,8 @@
     (let* ((lst (words (arg 2))) (end (min (length lst) (string->number (string-trim-both (arg 1)))))
            (start (- (string->number (string-trim-both (arg 0))) 1)))
       (if (>= start end) "" (join-items (list-head (list-tail lst start) (- end start)) " "))))
+   ((equal? name "abspath")
+    (join-items (map absolute-name (words (arg 0))) " "))
    ((equal? name "wildcard")
     (let ((names (arg 0)))
       (if (not (truth names)) ""
