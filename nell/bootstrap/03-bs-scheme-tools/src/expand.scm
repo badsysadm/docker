@@ -4,6 +4,10 @@
 ;; не требуют повторного обхода каталогов.
 (define cached #f)
 (define (lookup name env)
+  ;; Пустая ссылка $() в GCC_FOR_TARGET у Binutils даёт пустую строку.
+  (if (zero? (string-length name)) "" (lookup-variable name env)))
+
+(define (lookup-variable name env)
   (let ((local (assoc name env)) (entry (hash-ref variables name))
         (key (let ((frame (assoc 'call-key env)))
                (if (and frame (equal? name (cadr frame))) (cdr frame) name))))
