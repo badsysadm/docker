@@ -1,0 +1,66 @@
+--- a/lib/posix/setenv.c
++++ b/lib/posix/setenv.c
+@@ -22,12 +22,16 @@
+ #include <string.h>
+ #include <stdlib.h>
+ 
++static char **__setenv_vector;
++static size_t __setenv_capacity;
++
+ int
+ setenv (char const *s, char const *v, int overwrite_p)
+ {
+   char **p = environ;
+   int length = strlen (s);
+   char* q;
++  size_t count = 0;
+ 
+   while (p[0] != 0)
+     {
+@@ -38,15 +42,42 @@
+             break;
+         }
+       p = p + M2_PTR_SIZE;
++      count = count + 1;
+     }
++  if (p[0] != 0 && !overwrite_p)
++    return 0;
++
+   char *entry = malloc (length + strlen (v) + 2);
+-  int end_p = p[0] == 0;
+-  p[0] = entry;
++  if (!entry)
++    return -1;
+   strcpy (entry, s);
+   strcpy (entry + length, "=");
+   strcpy (entry + length + 1, v);
+-  if (end_p != 0)
+-    p[1] = 0;
+ 
++  if (p[0] != 0)
++    {
++      p[0] = entry;
++      return 0;
++    }
++
++  /* The initial envp has no space beyond its terminator.  */
++  if (environ != __setenv_vector || count + 2 > __setenv_capacity)
++    {
++      size_t capacity = (count + 2) * 2;
++      char **vector = malloc (capacity * sizeof (char *));
++      if (!vector)
++        return -1;
++      memcpy (vector, environ, count * sizeof (char *));
++      vector[count] = entry;
++      vector[count + 1] = 0;
++      __setenv_vector = vector;
++      __setenv_capacity = capacity;
++      environ = vector;
++    }
++  else
++    {
++      p[1] = 0;
++      p[0] = entry;
++    }
+   return 0;
+ }
