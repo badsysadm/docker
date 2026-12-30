@@ -4,7 +4,9 @@
 ;; не требуют повторного обхода каталогов.
 (define cached #f)
 (define (lookup name env)
-  (let ((local (assoc name env)) (entry (hash-ref variables name)))
+  (let ((local (assoc name env)) (entry (hash-ref variables name))
+        (key (let ((frame (assoc 'call-key env)))
+               (if (and frame (equal? name (cadr frame))) (cdr frame) name))))
     (cond
      (local (cdr local))
      ((and (= (string-length name) 2) (memq (string-ref name 0) '(#\@ #\< #\* #\^))
@@ -16,9 +18,9 @@
      ((not entry) (or (getenv name) ""))
      ((eq? (car entry) 'simple) (cdr entry))
      ((and cached (null? env) (hash-ref cached name)) (hash-ref cached name))
-     ((member name expanding) (fail "Рекурсивная переменная " name))
+     ((member key expanding) (fail "Рекурсивная переменная " name))
      (else
-      (set! expanding (cons name expanding))
+      (set! expanding (cons key expanding))
       (let ((result (expand-text (cdr entry) env)))
         (set! expanding (cdr expanding))
         (when (and cached (null? env) (> (string-length result) 1024))
@@ -112,9 +114,11 @@
       (join-items (map (lambda (s) (expand-text body (acons var s env)))
                         (words (arg 1))) " ")))
    ((equal? name "call")
-    (let loop ((lst args) (n 0) (bindings env))
-      (if (null? lst) (lookup (arg 0) bindings)
-          (loop (cdr lst) (+ n 1) (acons (number->string n) (ex (car lst)) bindings)))))
+    ;; Рекурсивный call может вызывать ту же функцию с другими аргументами.
+    (let ((frame (map ex args)))
+      (let loop ((lst frame) (n 0) (bindings (acons 'call-key frame env)))
+        (if (null? lst) (lookup (car frame) bindings)
+            (loop (cdr lst) (+ n 1) (acons (number->string n) (car lst) bindings))))))
    ((equal? name "patsubst") (substitute (arg 0) (arg 1) (arg 2)))
    ((equal? name "subst")
     (let ((from (arg 0)) (to (arg 1)))

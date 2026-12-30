@@ -1,6 +1,16 @@
 ;; Несколько объявлений одной цели дополняют список зависимостей.
 (define ordered (make-hash-table 2048))
+;; В явном правиле $* отбрасывает только суффикс из текущего списка .SUFFIXES.
+(define suffixes (words ".out .a .ln .o .c .cc .C .cpp .p .f .F .m .r .y .l .ym .yl .s .S .mod .sym .def .h .info .dvi .tex .texinfo .texi .txinfo .w .ch .web .sh .elc .el"))
+(define (explicit-stem goal)
+  (let loop ((lst suffixes))
+    (cond ((null? lst) "")
+          ((string-suffix? (car lst) goal)
+           (string-drop-right goal (string-length (car lst))))
+          (else (loop (cdr lst))))))
 (define (declare name deps)
+  (when (equal? name ".SUFFIXES")
+    (set! suffixes (if (null? deps) '() (append suffixes deps))))
   (let ((order (member "|" deps)))
     (when order
       (hash-set! ordered name (append (hash-ref ordered name '()) (cdr order)))
@@ -137,6 +147,16 @@
               (set! exports (append (words value) exports))))
          ((equal? key "override") (set! current (definition value #t)))
          (else (set! current (definition s #f))))))
+    (define (strip-comment line)
+      (let ((i (pos line #\#)))
+        (if (not i) line
+          (let loop ((j i))
+            (if (and (> j 0) (eq? (string-ref line (- j 1)) #\\))
+                (loop (- j 1))
+                (let ((before (substring line 0 (+ j (quotient (- i j) 2)))))
+                  (if (odd? (- i j))
+                      (string-append before "#" (strip-comment (substring line (+ i 1))))
+                      before)))))))
     (define (parse line)
       (cond
        (macro-name
@@ -149,7 +169,7 @@
        ((and (pair? current) (eq? (string-ref line 0) #\tab))
         (when active (recipe current (substring line 1))))
        (else
-        (let* ((hash (pos line #\#)) (s (trim (if hash (substring line 0 hash) line))))
+        (let ((s (trim (strip-comment line))))
           (unless (equal? s "") (set! cached #f) (directive s))))))
     (define (physical raw)
       (let ((s (if (equal? prefix "") raw (string-append prefix (trim raw)))))
@@ -276,7 +296,7 @@
                                   unique))
                      (first (if (pair? deps) (car deps) ""))
                      (env (list (cons "@" goal) (cons "<" first)
-                                (cons "*" (if match-rule (car match-rule) (hash-ref stems goal "")))
+                                (cons "*" (if match-rule (car match-rule) (or (hash-ref stems goal) (explicit-stem goal))))
                                 (cons "^" (join-items unique " "))
                                 (cons "?" (join-items changed " ")))))
                 (set! file goal)
