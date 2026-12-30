@@ -1,6 +1,5 @@
 ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=04-bs-mescc
-ARG VERSION=0.28
 
 FROM ${REGISTRY}/get/source:latest AS fetch
 ARG NYACC_VERSION=1.00.2-lb1

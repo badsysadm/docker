@@ -1,9 +1,7 @@
 ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=01-bs-stage0
-ARG VERSION=1.0
 
 FROM ${REGISTRY}/get/source:latest AS fetch
-ARG VERSION
 WORKDIR /src
 RUN mkdir -p /src/AMD64 && \
     wget --tries=3 -nv -O- "https://codeload.github.com/oriansj/stage0-posix-amd64/tar.gz/82efa0d6be1c9bb993a7a62af1cccd8d2cda91f6" 2>/tmp/stage0-posix-amd64-wget.err | \

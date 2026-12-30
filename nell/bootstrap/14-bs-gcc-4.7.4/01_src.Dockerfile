@@ -1,9 +1,11 @@
 ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=14-bs-gcc-4.7.4
 ARG VERSION=4.7.4
+ARG TCC_VERSION=0.9.26
+ARG BINUTILS_VERSION=2.30
 
-FROM ${REGISTRY}/src/bootstrap/05-bs-tcc-0.9.26:0.9.26 AS recipes
-FROM ${REGISTRY}/src/bootstrap/10-bs-binutils:2.30 AS binutils_source
+FROM ${REGISTRY}/src/bootstrap/05-bs-tcc-${TCC_VERSION}:${TCC_VERSION} AS recipes
+FROM ${REGISTRY}/src/bootstrap/10-bs-binutils:${BINUTILS_VERSION} AS binutils_source
 FROM ${REGISTRY}/get/source:latest AS fetch
 ARG VERSION
 WORKDIR /src

@@ -1,9 +1,11 @@
 ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=17-bs-gcc-15.2.0
 ARG VERSION=15.2.0
+ARG BINUTILS_VERSION=2.30
+ARG MUSL_VERSION=1.2.5
 
-FROM ${REGISTRY}/bin/bootstrap/10-bs-binutils:2.30 AS binutils
-FROM ${REGISTRY}/bin/bootstrap/15-bs-musl-1.2.5-gcc:1.2.5 AS libc
+FROM ${REGISTRY}/bin/bootstrap/10-bs-binutils:${BINUTILS_VERSION} AS binutils
+FROM ${REGISTRY}/bin/bootstrap/15-bs-musl-${MUSL_VERSION}-gcc:${MUSL_VERSION} AS libc
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 ENV PATH=/tools:/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh

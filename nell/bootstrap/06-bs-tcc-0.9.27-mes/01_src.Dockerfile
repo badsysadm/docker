@@ -1,8 +1,9 @@
 ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=06-bs-tcc-0.9.27-mes
 ARG VERSION=0.9.27
+ARG TCC_VERSION=0.9.26
 
-FROM ${REGISTRY}/src/bootstrap/05-bs-tcc-0.9.26:0.9.26 AS recipes
+FROM ${REGISTRY}/src/bootstrap/05-bs-tcc-${TCC_VERSION}:${TCC_VERSION} AS recipes
 FROM ${REGISTRY}/get/source:latest AS fetch
 ARG VERSION
 WORKDIR /src
