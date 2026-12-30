@@ -258,9 +258,23 @@
        (not (some? (lambda (c) (not (or (char-alphabetic? c) (char-numeric? c) (eq? c #\_))))
                    (string->list name)))))
 
-(define (recipe-shell command)
-  (if (null? unexports) command
-      (string-append "unset " (join-items unexports " ") "\n" command)))
+(define workers '())
+(define (invoke-sync program . args)
+  (if (and (null? workers) (null? unexports)) (apply system* program args)
+      (let ((pid (primitive-fork)))
+        (cond ((zero? pid)
+               ;; Ищем программу до удаления PATH из окружения потомка.
+               (let ((file (if (or (string-index program #\/) (not (member "PATH" unexports)))
+                               program
+                               (search-path (string-split (getenv "PATH") #\:) program))))
+                 (for-each unsetenv unexports)
+                 (apply execlp file program args))
+               (primitive-exit 1))
+              ((< pid 0) (fail "Не удалось запустить команду " program))
+              (else (cdr (waitpid pid)))))))
+
+(set! invoke invoke-sync)
+
 (define (export-name key)
   (unless (member key exports) (set! exports (cons key exports))))
 
@@ -485,7 +499,7 @@
         (when (or dry-run (not quiet)) (display s) (newline))
         (unless dry-run
           (if shell?
-              (let ((args (list "/bin/sh" "-c" (recipe-shell s))))
+              (let ((args (list "/bin/sh" "-c" s)))
                 (if ignore (apply invoke args) (run-command goal args)))
               (execute-direct goal s ignore)))))))
   (let ((text (expand-text command env)))

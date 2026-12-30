@@ -14,6 +14,12 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 GC = "cases/001-gc-stack-bounds.scm"
+NELL = {
+    GC: b"32932",
+    "cases/002-unsetenv.scm": (
+        b"LC_ALL=C\nLC_ALL=#f\nNELL=#f\nNELL_MORE=two\nNELL_LAST=#f\n#f#f\nNELL=new"
+    ),
+}
 
 
 def manifest(source, suite, variable):
@@ -24,7 +30,7 @@ def manifest(source, suite, variable):
     return match[1].split()
 
 
-def collect(source):
+def collect(source, profile):
     boot = manifest(source, "boot", "boot_tests")
     mes = manifest(source, "mes", "mes_tests")
     files = {str(p.relative_to(source)) for pattern in ("scaffold/boot/*.scm", "tests/*.test")
@@ -32,7 +38,8 @@ def collect(source):
     extra = sorted(files.difference(boot, mes))
     if (len(boot), len(mes), len(extra)) != (80, 35, 12) or set(boot + mes + extra) != files:
         raise ValueError("Состав тестов отличается от GNU Mes 0.28")
-    return {"boot": boot, "mes": mes, "extra": extra, "nell": [GC]}
+    nell = list(NELL) if profile == "03" else [GC]
+    return {"boot": boot, "mes": mes, "extra": extra, "nell": nell}
 
 
 def prepare(source, prefix, work):
@@ -70,7 +77,7 @@ def execute(name, work, env, xfail, out, timeout):
     case.mkdir(parents=True)
     for key in ("command", "environment"):
         (work / (key + ".bin")).unlink(missing_ok=True)
-    if name == GC:
+    if name in NELL:
         cmd = ["./mes-test"]
         env = dict(env, MES_BOOT="boot-00.scm", MES_ARENA="1000000")
         env.pop("MES_STACK")
@@ -83,7 +90,7 @@ def execute(name, work, env, xfail, out, timeout):
         proc = subprocess.Popen(cmd, cwd=work, env=env, stdout=stdout, stderr=stderr,
                                 stdin=subprocess.PIPE, start_new_session=True)
         try:
-            proc.communicate((HERE / name).read_bytes() if name == GC else b"", timeout=timeout)
+            proc.communicate((HERE / name).read_bytes() if name in NELL else b"", timeout=timeout)
         except subprocess.TimeoutExpired:
             os.killpg(proc.pid, signal.SIGKILL)
             proc.wait()
@@ -101,8 +108,8 @@ def execute(name, work, env, xfail, out, timeout):
         record.setdefault("error", "Mes не запущен")
     if "error" not in record:
         record["status"] = outcome(code, xfail)
-        if name == GC and code == 0 and (case / "stdout").read_bytes().rstrip(b"\n") != b"32932":
-            record.update(status="FAIL", error="Ожидалась сумма 32932")
+        if name in NELL and code == 0 and (case / "stdout").read_bytes().rstrip(b"\n") != NELL[name]:
+            record.update(status="FAIL", error=f"Ожидалось {NELL[name].decode()}")
     return record
 
 
@@ -131,7 +138,7 @@ def main():
     if not config.is_file() or "VERSION=0.28" not in config.read_text().splitlines():
         parser.error("Нужен распакованный архив GNU Mes 0.28")
     try:
-        suites = collect(source)
+        suites = collect(source, args.profile)
         xfails = set(manifest(source, "mes", "xfail_tests"))
     except (OSError, ValueError) as error:
         parser.error(str(error))

@@ -60,7 +60,7 @@
   (unless shell? (fail "Команда требует оболочки " cmd))
   (let* ((out '()) (path (string-append scratch ".out"))
          (status (apply invoke "/bin/sh" "-c"
-                        (string-append "(\n" (recipe-shell cmd) "\n) >" path) "make" args)))
+                        (string-append "(\n" cmd "\n) >" path) "make" args)))
     (when report?
       (constant ".SHELLSTATUS" (number->string (if (zero? (logand status 127))
                                                   (quotient status 256) 255))))

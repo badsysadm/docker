@@ -1,0 +1,52 @@
+--- a/m2/mes.c
++++ b/m2/mes.c
+@@ -1276,2 +1276,41 @@
+   return acons (cstring_to_symbol (name), make_builtin (i), a);
++}
++
++struct scm *
++bootstrap_unsetenv (struct scm *name)
++{
++  if (name->type != TSTRING)
++    return cell_f;
++  char *key = cell_bytes (name->string);
++  int length = strlen (key);
++  char **src = environ;
++  char **dst = environ;
++  char *entry;
++
++  if (length == 0)
++    return cell_f;
++  int i = 0;
++  while (i < length)
++    {
++      if (key[i] == '=')
++        return cell_f;
++      i = i + 1;
++    }
++
++  /* Keep the original strings, including entries inherited from envp.  */
++  while (src[0] != 0)
++    {
++      entry = src[0];
++      int remove_p = 0;
++      if (strncmp (key, entry, length) == 0)
++        remove_p = entry[length] == '=';
++      if (!remove_p)
++        {
++          dst[0] = entry;
++          dst = dst + M2_PTR_SIZE;
++        }
++      src = src + M2_PTR_SIZE;
++    }
++  dst[0] = 0;
++  return cell_unspecified;
+ }
+@@ -1407,6 +1446,7 @@
+   a = init_builtin (&index, "write-byte", -1, &write_byte, a);
+   a = init_builtin (&index, "getenv", 1, &getenv_, a);
+   a = init_builtin (&index, "setenv", 2, &setenv_, a);
++  a = init_builtin (&index, "unsetenv", 1, &bootstrap_unsetenv, a);
+   a = init_builtin (&index, "access?", 2, &access_p, a);
+   a = init_builtin (&index, "current-input-port", 0, &current_input_port, a);
+   a = init_builtin (&index, "open", 2, &open_, a);

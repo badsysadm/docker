@@ -1,21 +1,10 @@
 ;; Каждый make получает одно место от вызвавшего его рецепта.
 ;; Остальные N-1 мест делят все уровни рекурсии через атомарный mkdir.
-(define workers '())
 (define failed #f)
 (define pool (getenv "MES_MAKE_POOL"))
 (define workdir #f)
 
-(define (invoke-sync program . args)
-  (if (null? workers) (apply system* program args)
-      (let ((pid (primitive-fork)))
-        (cond ((zero? pid)
-               (apply execlp program program args)
-               (primitive-exit 1))
-              ((< pid 0) (fail "Не удалось запустить команду " program))
-              (else (cdr (waitpid pid)))))))
-
 (define (start-jobs)
-  (set! invoke invoke-sync)
   ;; PID оболочки задаёт имя. mkdir не позволяет использовать чужой каталог.
   (let ((pid (primitive-fork)))
     (cond ((zero? pid)
