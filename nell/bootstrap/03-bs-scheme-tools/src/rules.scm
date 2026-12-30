@@ -9,7 +9,8 @@
     (let ((pair (cut (substring name 1) #\.)))
       (set! name (string-append "%." (cdr pair)))
       (set! deps (cons (string-append "%." (car pair)) deps))))
-  (let ((rule (and (not (pos name #\%)) (hash-ref rules name))))
+  (let* ((rule (and (not (pos name #\%)) (hash-ref rules name)))
+         (previous (and rule (car rule))))
     (unless (or default-goal (and (string-prefix? "." name) (not (pos name #\/)))
                 (pos name #\%))
       (set! default-goal name))
@@ -18,11 +19,18 @@
           (set! rule (list deps))
           (hash-set! rules name rule)
           (when (pos name #\%) (set! patterns (append patterns (list (cons name rule)))))))
-    rule))
+    (cons rule (and previous (cons deps previous)))))
 
 (define (recipe targets command)
   (when (null? targets) (fail "Команда без цели " command))
-  (for-each (lambda (rule) (set-cdr! rule (cons command (cdr rule)))) targets))
+  (for-each
+   (lambda (entry)
+     (let ((rule (car entry)) (groups (cdr entry)))
+       (when groups
+         (set-car! rule (append (car groups) (cdr groups)))
+         (set-cdr! entry #f))
+       (set-cdr! rule (cons command (cdr rule)))))
+   targets))
 
 (define target-vars (make-hash-table 1021))
 (define (rule-line line colon)
@@ -52,7 +60,7 @@
         (if (equal? names '(".PHONY"))
             (begin (for-each (lambda (dep) (hash-set! phony dep #t)) deps) '())
             ;; Рецепт пустого списка целей читается, но не попадает в граф.
-            (let ((targets (if (null? names) (list (list '())) (map add names))))
+            (let ((targets (if (null? names) (list (cons (list '()) #f)) (map add names))))
               (when inline (recipe targets (trim (cdr inline))))
               targets)))))))
 
