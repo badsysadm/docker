@@ -13,4 +13,6 @@ WORKDIR /usr/include/mes
 WORKDIR /usr/lib/mes
 WORKDIR /
 COPY va.h /va.h
-COPY --from=scheme /target/ /tools/
+COPY --from=scheme /target/bootstrap/mes/include/ /src/mes/include/
+COPY --from=scheme /target/bootstrap/mes/lib/ /src/mes/lib/
+COPY --from=scheme /target/tools/ /tools/
