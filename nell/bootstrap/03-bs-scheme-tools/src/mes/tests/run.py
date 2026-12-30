@@ -13,6 +13,7 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
+EXPANDED = "scaffold/boot/60-let-syntax-expanded.scm"
 GC = "cases/001-gc-stack-bounds.scm"
 NELL = {
     GC: b"32932",
@@ -40,6 +41,18 @@ def collect(source, profile):
         raise ValueError("Состав тестов отличается от GNU Mes 0.28")
     nell = list(NELL) if profile == "03" else [GC]
     return {"boot": boot, "mes": mes, "extra": extra, "nell": nell}
+
+
+def prepare_expanded(work):
+    # Пример переопределяет типы Mes устаревшими номерами. Оставляем
+    # определения интерпретатора, как в штатном 60-let-syntax.scm.
+    path = work / EXPANDED
+    text = path.read_text()
+    for definition in ("  (define <cell:symbol> 11)\n", "  (define <cell:vector> 14)\n"):
+        if text.count(definition) != 1:
+            raise ValueError(f"Изменилось определение типа в {EXPANDED}: {definition.strip()}")
+        text = text.replace(definition, "")
+    path.write_text(text)
 
 
 def prepare(source, prefix, work):
@@ -108,8 +121,12 @@ def execute(name, work, env, xfail, out, timeout):
         record.setdefault("error", "Mes не запущен")
     if "error" not in record:
         record["status"] = outcome(code, xfail)
-        if name in NELL and code == 0 and (case / "stdout").read_bytes().rstrip(b"\n") != NELL[name]:
-            record.update(status="FAIL", error=f"Ожидалось {NELL[name].decode()}")
+        expected = b"42" if name == EXPANDED else NELL.get(name)
+        if expected is not None and code == 0 and (case / "stdout").read_bytes().rstrip(b"\n") != expected:
+            record.update(status="FAIL", error=f"Ожидалось {expected.decode()}")
+        if name == "tests/psyntax.test" and record["status"] == "XFAIL":
+            if code != 1 or b"no code for module:((mes psyntax))" not in (case / "stderr").read_bytes():
+                record.update(status="FAIL", error="Неожиданная причина отказа psyntax")
     return record
 
 
@@ -166,6 +183,8 @@ def main():
         work = Path(tmp)
         prepare(source, prefix, work)
         for suite, name in selected:
+            if name == EXPANDED:
+                prepare_expanded(work)
             result = execute(name, work, env, name in xfails, args.out, args.timeout)
             result["suite"] = suite
             print(json.dumps(result, ensure_ascii=False), file=log, flush=True)

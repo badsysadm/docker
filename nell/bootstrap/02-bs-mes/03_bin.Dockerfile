@@ -28,7 +28,7 @@ RUN ["/usr/bin/catm", "m2/libc.c", \
     "lib/mes/mes_open.c", "lib/string/strlen.c", "lib/mes/eputs.c", "lib/mes/fdputc.c", \
     "lib/mes/eputc.c", "include/time.h", "include/sys/time.h", "include/m2/types.h", \
     "include/sys/types.h", "include/sys/utsname.h", "include/mes/constants.h", "include/mes/mes.h", \
-    "include/mes/builtins.h", "include/mes/symbols.h", "lib/mes/__assert_fail.c", "lib/mes/assert_msg.c", \
+    "include/mes/builtins.h", "include/mes/symbols.h", "/src/__assert_fail.c", "lib/mes/assert_msg.c", \
     "lib/mes/fdputc.c", "lib/string/strncmp.c", "lib/posix/getenv.c", "lib/mes/fdputs.c", \
     "lib/mes/ntoab.c", "lib/ctype/isdigit.c", "lib/ctype/isxdigit.c", "lib/ctype/isspace.c", \
     "lib/ctype/isnumber.c", "lib/mes/abtol.c", "lib/stdlib/atoi.c", "lib/stdlib/free.c", \
