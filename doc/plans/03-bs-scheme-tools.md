@@ -6,6 +6,8 @@
 
 **Согласованный объём** — 30 декабря 2026 года в рамках MR #110 согласованы
 отдельный план и все три этапа исследования без изменения кода сборки.
+Дополнительно согласованы постоянные тесты для всех примеров, включая
+пока неподдерживаемые конструкции, и краткое описание их запуска.
 
 ## Цель и результат
 
@@ -29,7 +31,7 @@
 через M2-Planet. GNU Make служит эталоном вне цепочки bootstrap.
 Исследование охватывает чтение Makefile, вычисление переменных, граф
 зависимостей, запуск рецептов и интерфейс командной строки. Исправления,
-изменения Makefile собираемых пакетов, добавление тестов в образы и полная
+изменения Makefile собираемых пакетов, выполнение тестов при сборке образов и полная
 приёмка цепочки в объём исследования не входят.
 
 ## Ссылки
@@ -59,6 +61,19 @@
   параметры, ожидаемое и фактическое поведение, отделить диагностику.
 - [x] 3. Сопоставить результаты с командами профилей 04–17, проверить
   примеры из GCC и цель Binutils, перечислить непроверенные последствия.
+- [x] 4. Закрепить каждый пример исполняемым тестом и проверить эталоны
+  на GNU Make 4.4.1. Сохранить примеры расхождений наравне с успешными,
+  описать запуск и отдельно проверить архивы Binutils.
+
+### Требование к каждому исследуемому случаю
+
+Каждое новое наблюдение о поведении Make сопровождать воспроизводимым
+тестом в [src/tests](../../nell/bootstrap/03-bs-scheme-tools/src/tests/README.md).
+До добавления теста отмечать вывод как результат чтения кода.
+Для нового случая зафиксировать вход, опции, ожидаемый результат GNU Make
+и фактический результат Scheme Make. Не пропускать пример из-за отсутствия
+поддержки. При исправлении сохранять тест и проверять его вместе со всем
+набором. Расхождение с эталоном остаётся ошибкой до исправления.
 
 ## Проверка
 
@@ -265,6 +280,78 @@ GNU Make с `-j1` и Scheme Make с `-j1` и `-j4` завершили обе ц�
 Запуск с `-j4` был отдельным опытом. Профиль 10 сохраняет `-j1`.
 Эти результаты не устанавливают причину падения сборки № 69.
 
+### 4. Постоянные тесты
+
+[Инструкция](../../nell/bootstrap/03-bs-scheme-tools/src/tests/README.md)
+описывает запуск всего набора и одного примера. Номера 01–60 совпадают
+с таблицей этапа 2. В каждом Makefile хранится эталон GNU Make. Сценарий
+`run.sh` требует нулевого кода и побайтового совпадения stdout, для № 77
+дополнительно проверяет предупреждение. В № 20 и 90 обе реализации получают
+`-s` для подавления служебных сообщений при рекурсии. В № 61 переменная
+`CONFIG_SHELL` отсутствует. № 62 повторяет опыт с генератором GCC при
+`-j4`. № 90 проверяет передачу трёх переопределений через один уровень.
+
+| Набор | GNU Make 4.4.1 | Scheme Make на Mes через M2-Planet |
+| --- | --- | --- |
+| 01–60. Исходные примеры | 60 из 60 | 26 совпадений, 20 отличий вывода, 14 ошибок выполнения |
+| 61–90. Дополнительные примеры | 30 из 30 | 7 совпадений, 8 отличий вывода, 15 ошибок выполнения |
+| Всего | 90 из 90 | 33 совпадения, 28 отличий вывода, 29 ошибок выполнения |
+
+При проверке использованы локальные пути из этапа 2. Интерпретатор
+запускался с `-s` перед путём к `make.scm`, как в первой строке файла.
+Отличия вывода включают № 15, где различается лишь диагностика.
+Проверки порядка № 17 и 80 зависят от планирования процессов.
+
+| Дополнительный тест | Scheme Make |
+| --- | --- |
+| [61-direct-exec.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/61-direct-exec.mk) | Совпало |
+| [62-gcc-generator.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/62-gcc-generator.mk) | Отличается вывод |
+| [63-export-name.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/63-export-name.mk) | Совпало |
+| [64-unexport.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/64-unexport.mk) | Ошибка выполнения |
+| [65-private.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/65-private.mk) | Отличается вывод |
+| [66-undefine.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/66-undefine.mk) | Ошибка выполнения |
+| [67-simple-assignment.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/67-simple-assignment.mk) | Отличается вывод |
+| [68-immediate-assignment.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/68-immediate-assignment.mk) | Отличается вывод |
+| [69-shell-assignment.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/69-shell-assignment.mk) | Отличается вывод |
+| [70-nested-define.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/70-nested-define.mk) | Ошибка выполнения |
+| [71-and.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/71-and.mk) | Ошибка выполнения |
+| [72-intcmp.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/72-intcmp.mk) | Ошибка выполнения |
+| [73-let.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/73-let.mk) | Ошибка выполнения |
+| [74-value.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/74-value.mk) | Ошибка выполнения |
+| [75-join.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/75-join.mk) | Ошибка выполнения |
+| [76-realpath.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/76-realpath.mk) | Ошибка выполнения |
+| [77-warning.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/77-warning.mk) | Ошибка выполнения |
+| [78-default-rule.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/78-default-rule.mk) | Ошибка выполнения |
+| [79-recipe-prefix.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/79-recipe-prefix.mk) | Ошибка выполнения |
+| [80-wait.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/80-wait.mk) | Ошибка выполнения |
+| [81-silent.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/81-silent.mk) | Отличается вывод |
+| [82-ignore.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/82-ignore.mk) | Ошибка выполнения |
+| [83-export-all.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/83-export-all.mk) | Отличается вывод |
+| [84-makefile-list.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/84-makefile-list.mk) | Отличается вывод |
+| [85-wildcard.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/85-wildcard.mk) | Совпало |
+| [86-glob-prerequisite.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/86-glob-prerequisite.mk) | Ошибка выполнения |
+| [87-text-functions.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/87-text-functions.mk) | Совпало |
+| [88-newer.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/88-newer.mk) | Совпало |
+| [89-append-variable.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/89-append-variable.mk) | Совпало |
+| [90-makeoverrides.mk](../../nell/bootstrap/03-bs-scheme-tools/src/tests/90-makeoverrides.mk) | Совпало |
+
+[Отдельный сценарий](../../nell/bootstrap/03-bs-scheme-tools/src/tests/all-zlib.sh)
+собрал обе цели этапа 3 на копиях настроенного дерева Binutils 2.30.
+Все четыре сравнения с эталонными архивами GNU Make прошли. В число 90
+они не включены.
+
+**Границы покрытия.** Набор охватывает все 60 исходных примеров и часть
+остальных конструкций из матрицы. Для непроверенных форм сохраняется
+статус анализа по коду. В частности, пока нет отдельных испытаний поиска
+файлов через `VPATH` и `vpath`, обработки прерываний и удаления целей,
+каталога встроенных правил, всех вариантов параметров командной строки,
+протокола GNU jobserver и загрузки расширений. Из одного успешного
+примера нельзя вывести поддержку всех сочетаний конструкций.
+
+Тесты запускаются отдельно от сборки. Профиль 03 копирует весь каталог
+`src/` в образ исходников. В `02_dep` перечислены только рабочие файлы
+Scheme, поэтому тесты не переносятся в инструменты для следующих профилей.
+
 ## Решения и связанные ADR
 
 Действуют [ADR-0001](../adr/0001-bootstrap.md) и [ADR профиля 03](../../nell/bootstrap/03-bs-scheme-tools/ADR.md).
@@ -287,7 +374,7 @@ GNU Make с `-j1` и Scheme Make с `-j1` и `-j4` завершили обе ц�
 
 ## Состояние работ
 
-Три этапа исследования выполнены. Полные сборки профилей 04–17,
+Три этапа исследования и дополнительный этап автоматизации выполнены. Полные сборки профилей 04–17,
 испытание всей тестовой коллекции GNU Make, проверка GCC 9.5.0 и 15.2.0
 в Kaniko и сквозная проверка воспроизводимости в этом исследовании
 не проводились. Решение о приёмке результатов остаётся за автором MR.
