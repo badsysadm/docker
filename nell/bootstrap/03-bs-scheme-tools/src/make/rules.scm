@@ -408,13 +408,69 @@
   (assign "MAKEFILE_LIST" 'append file #f)
   (read-text file (if (equal? file "-") stdin-makefile (contents file))))
 
-(define (argument s)
-  (if (and (string-prefix? "'" s) (string-suffix? "'" s))
-      (substring s 1 (- (string-length s) 1)) s))
+;; До появления /bin/sh разбираем аргументы уже раскрытой команды.
+;; Пустые кавычки начинают слово, даже если в нём пока нет символов.
+(define (direct-arguments text)
+  (let ((chars (string->list text)) (args '()) (word '()) (started? #f))
+    (define (put c)
+      (set! started? #t)
+      (set! word (cons c word)))
+    (define (finish)
+      (when started?
+        (set! args (cons (list->string (reverse word)) args))
+        (set! word '())
+        (set! started? #f)))
+    (if (not (or (memq #\' chars) (memq #\" chars) (memq #\\ chars) (memq #\# chars)))
+        (words text)
+        (let scan ((rest chars) (delimiter #f))
+          (if (null? rest)
+              (begin
+                (when delimiter (fail "Незакрытая кавычка в команде " text))
+                (finish)
+                (reverse args))
+              (let ((c (car rest)) (next (cdr rest)))
+                (cond
+                 ((eq? c delimiter) (scan next #f))
+                 ((eq? delimiter #\') (put c) (scan next delimiter))
+                 ((eq? c #\\)
+                  (when (null? next) (fail "Оборванное экранирование в команде " text))
+                  (unless (eq? (car next) #\newline)
+                    (when (and delimiter (not (memq (car next) '(#\" #\\ #\$ #\`))))
+                      (put c))
+                    (put (car next)))
+                  (scan (cdr next) delimiter))
+                 (delimiter (put c) (scan next delimiter))
+                 ((memq c '(#\' #\")) (set! started? #t) (scan next c))
+                 ((char-whitespace? c) (finish) (scan next #f))
+                 ((and (eq? c #\#) (not started?)) (reverse args))
+                 (else (put c) (scan next #f)))))))))
 
 (define (special? name goal)
   (let ((entry (hash-ref rules name)))
     (and entry (or (null? (car entry)) (member goal (car entry))))))
+
+;; Продолжение сохраняем до разбора кавычек или передачи оболочке.
+(define (recipe-lines text action)
+  (let ((prefix ""))
+    (split-lines text #\newline
+      (lambda (line)
+        (if (continued? line)
+            (set! prefix (string-append prefix line "\n"))
+            (begin (action (string-append prefix line)) (set! prefix "")))))
+    (unless (equal? prefix "") (action prefix))))
+
+;; Без оболочки .ONESHELL поддерживает последовательность внешних команд.
+;; Префиксы относятся ко всему рецепту, статус определяет последняя команда.
+(define (execute-direct goal text ignore)
+  (let ((pending #f))
+    (define (queue line)
+      (let ((args (direct-arguments line)))
+        (when (pair? args)
+          (when pending (apply invoke pending))
+          (set! pending args))))
+    (if (hash-ref rules ".ONESHELL") (recipe-lines text queue) (queue text))
+    (when pending
+      (if ignore (apply invoke pending) (run-command goal pending)))))
 
 (define (execute goal command env)
   ;; Префиксы команд могут находиться внутри переменных и многострочных макросов.
@@ -428,20 +484,14 @@
        (else
         (when (or dry-run (not quiet)) (display s) (newline))
         (unless dry-run
-          (let ((args (if shell? (list "/bin/sh" "-c" (recipe-shell s)) (map argument (words s)))))
-            (if ignore (apply invoke args) (run-command goal args))))))))
-  (if (hash-ref rules ".ONESHELL")
-      (execute-line (expand-text command env))
-      (let ((prefix ""))
-        (split-lines (expand-text command env) #\newline
-          (lambda (line)
-            (if (continued? line)
-                ;; При прямом запуске убираем продолжение без добавления пробела.
-                (set! prefix (string-append prefix
-                               (if shell? (string-append line "\n")
-                                   (string-drop-right line 1))))
-                (begin (execute-line (string-append prefix line)) (set! prefix "")))))
-        (unless (equal? prefix "") (execute-line prefix)))))
+          (if shell?
+              (let ((args (list "/bin/sh" "-c" (recipe-shell s))))
+                (if ignore (apply invoke args) (run-command goal args)))
+              (execute-direct goal s ignore)))))))
+  (let ((text (expand-text command env)))
+    (if (hash-ref rules ".ONESHELL")
+        (execute-line text)
+        (recipe-lines text execute-line))))
 
 (define (execute-recipe goal lines env)
   (define (strip-prefix line)
@@ -513,9 +563,10 @@
              (newer? goal (list-tail deps n))))))
 
 (define (outdated? goal deps)
-  (or (not shell?) (hash-ref phony goal) (not (file-exists? goal))
+  (or (hash-ref phony goal) (not (file-exists? goal))
       (and (pair? deps)
-           (or (some? (lambda (d) (or (hash-ref phony d) (not (file-exists? d)))) deps)
+           (or (not shell?)
+               (some? (lambda (d) (or (hash-ref phony d) (not (file-exists? d)))) deps)
                (newer? goal deps)))))
 
 (define (with-target-vars lines action)
