@@ -104,6 +104,14 @@
 (define (save result)
   (write-contents (car result) (lambda () (display (cdr result)))))
 
+;; Не пропускать операции Git как произвольную преамбулу перед текстом.
+(define (metadata? line)
+  (or (string-prefix? "old mode " line) (string-prefix? "new mode " line)
+      (string-prefix? "new file mode " line) (string-prefix? "deleted file mode " line)
+      (string-prefix? "copy from " line) (string-prefix? "copy to " line)
+      (string-prefix? "rename from " line) (string-prefix? "rename to " line)
+      (string-prefix? "GIT binary patch" line)))
+
 ;; Проверяем все файлы патча до первой записи.
 (define (patch name)
   (let loop ((lines (string-split (contents name) #\newline)) (files '()))
@@ -111,6 +119,7 @@
      ((or (null? lines) (and (pair? files) (equal? (car lines) "-- ")))
       (when (null? files) (fail "Нет блоков в " name))
       (for-each save files))
+     ((metadata? (car lines)) (fail "Неподдерживаемая операция Git " (car lines)))
      ((string-prefix? "--- " (car lines))
       (let ((file (path (car lines) "--- ")))
         (when (assoc file files) (fail "Повторный файл " file))
