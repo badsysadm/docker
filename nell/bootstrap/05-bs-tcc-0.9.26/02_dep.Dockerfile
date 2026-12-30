@@ -13,7 +13,3 @@ COPY --from=src_image /src/ /src/
 COPY --from=scheme /target/bootstrap/mes/include/ /src/mes/include/
 COPY --from=scheme /target/bootstrap/mes/lib/ /src/mes/lib/
 COPY --from=scheme /target/tools/ /tools/
-WORKDIR /tmp
-WORKDIR /usr/include/mes
-WORKDIR /usr/lib/mes
-WORKDIR /

@@ -4,7 +4,7 @@ LIB := lib/x86_64-mes
 
 .PHONY: all
 all: $(LIB)/crt1.o $(LIB)/libmescc.a $(LIB)/libc+tcc.a
-	mkdir /usr/include/mes/mes
+	mkdir -p /usr/include/mes/mes
 	catm /usr/include/mes/mes/config.h
 
 $(LIB)/crt1.o: lib/linux/x86_64-mes-mescc/crt1.c

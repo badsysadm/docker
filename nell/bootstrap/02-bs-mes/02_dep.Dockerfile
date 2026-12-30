@@ -8,7 +8,3 @@ FROM ${REGISTRY}/bin/bootstrap/01-bs-stage0:${STAGE0_VERSION} AS stage0
 FROM scratch AS build
 COPY --from=stage0 /target/usr/ /usr/
 COPY --from=src_image /src/ /
-WORKDIR /tmp
-WORKDIR /usr/include/mes
-WORKDIR /usr/lib/mes
-WORKDIR /

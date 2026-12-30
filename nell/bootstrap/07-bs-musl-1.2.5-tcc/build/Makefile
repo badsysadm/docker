@@ -25,6 +25,7 @@ headers: /tmp/headers $(dir $(OBJECTS))
 	cp /src/version.h obj/src/internal/version.h
 
 /tmp/headers: /src/headers.c
+	mkdir -p /tmp
 	$(HOSTCC) -static $< -o $@
 
 $(OBJECTS) lib/crt1.o lib/crti.o lib/crtn.o: | headers
@@ -42,8 +43,8 @@ obj/%.o: %.S
 	tcc $(CFLAGS) -c -o $@ $<
 
 lib/libc.a: $(OBJECTS)
-	$(file >/tmp/objects,$^)
-	tcc -ar rc $@ @/tmp/objects
+	$(file >/src/objects,$^)
+	tcc -ar rc $@ @/src/objects
 
 lib/crt1.o: crt/crt1.c
 	tcc $(CFLAGS) -DCRT -c -o $@ $<

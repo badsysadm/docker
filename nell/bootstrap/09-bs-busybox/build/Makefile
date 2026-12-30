@@ -35,6 +35,7 @@ EARLY_TOOLS := mkdir cp chmod rm catm tcc-bootstrap
 
 .PHONY: install
 install: /usr/bin/busybox
+	mkdir -p /src/target/bin
 	$< rm -r $(addprefix /usr/bin/,$(EARLY_TOOLS)) /usr/include/mes /usr/lib/mes
 	$< --install -s /usr/bin
 	$< ln -s /usr/bin/busybox /src/target/bin/sh
@@ -62,4 +63,5 @@ include/autoconf.h: /tmp/conf
 	$(CC) -static -DKBUILD_NO_NLS -I$(KCONFIG) $(KCONFIG)/conf.c $(KCONFIG)/zconf.tab.c -o $@
 
 /tmp/generate: /src/generate.c
+	mkdir -p /tmp
 	$(CC) -static $< -o $@

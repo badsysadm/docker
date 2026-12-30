@@ -4,8 +4,6 @@ ARG VERSION=1.36.1
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 ENV PATH=/usr/bin TMPDIR=/tmp LC_ALL=C KCONFIG_NOTIMESTAMP=1
-WORKDIR /tmp
-WORKDIR /src/target/bin
 WORKDIR /src/pkg
 COPY debian/patches/ /src/patches/
 COPY src/generate.c /src/generate.c

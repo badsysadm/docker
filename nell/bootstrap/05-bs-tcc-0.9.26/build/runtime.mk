@@ -5,10 +5,10 @@ LIB := /usr/lib/mes
 initial: startup runtime
 
 startup:
+	mkdir -p $(LIB)/tcc
 	$(CC) $(CFLAGS) -o $(LIB)/crt1.o lib/linux/x86_64-mes-gcc/crt1.c
 	catm $(LIB)/crtn.o
 	catm $(LIB)/crti.o
-	mkdir $(LIB)/tcc
 	$(CC) -c -D TCC_TARGET_X86_64=1 -o va.o ../tcc/lib/va_list.c
 
 runtime: unified-libc.o libtcc1.o

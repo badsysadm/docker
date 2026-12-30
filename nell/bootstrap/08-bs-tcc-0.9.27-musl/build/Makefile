@@ -20,6 +20,11 @@ config.h:
 /usr/lib/tcc/libtcc1.a: libtcc1.o alloca86_64.o va_list.o
 	$(CC) -ar cr $@ $^
 
+libtcc1.o alloca86_64.o va_list.o: | /tmp
+
+/tmp:
+	mkdir -p $@
+
 libtcc1.o: lib/libtcc1.c config.h
 	$(CC) -c -DTCC_TARGET_X86_64=1 $<
 

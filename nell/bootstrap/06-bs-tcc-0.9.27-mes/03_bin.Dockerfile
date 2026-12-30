@@ -5,7 +5,6 @@ ARG VERSION=0.9.27
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 ARG VERSION
 ENV PATH=/usr/bin TMPDIR=/tmp
-WORKDIR /tmp
 WORKDIR /src/pkg
 COPY debian/patches/ /src/patches/
 RUN ["/tools/patch", \

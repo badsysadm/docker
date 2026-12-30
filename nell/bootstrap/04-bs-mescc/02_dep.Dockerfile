@@ -9,7 +9,3 @@ FROM scratch AS build
 COPY --from=scheme /target/ /
 COPY --from=scheme /target/bootstrap/mes/module/mescc.scm /usr/bin/mescc.scm
 COPY --from=src_image /src/ /
-WORKDIR /tmp
-WORKDIR /usr/include/mes
-WORKDIR /usr/lib/mes
-WORKDIR /

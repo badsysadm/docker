@@ -7,6 +7,7 @@ CFLAGS := -static -DTCC_TARGET_X86_64=1 -DONE_SOURCE=1 -DCONFIG_TCC_STATIC=1 \
 
 .PHONY: /usr/bin/tcc
 /usr/bin/tcc: tcc.c config.h
+	mkdir -p /tmp
 	$(CC) $(CFLAGS) -o $@ $<
 
 config.h:

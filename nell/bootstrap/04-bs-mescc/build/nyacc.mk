@@ -12,6 +12,7 @@ c99: cpp
 	mes-m2 -L module gen-c99-files.scm
 
 cpp: clean
+	mkdir -p /tmp
 	mes-m2 -L module gen-cpp-files.scm
 
 clean:

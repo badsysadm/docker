@@ -18,6 +18,7 @@ tcc-mes: tcc.s
 	$(MESCC) --base-address 0x08048000 -o $@ -L /usr/lib $< -nodefaultlibs -l c+tcc -l mescc
 
 tcc.s: tcc/tcc.c mes/include/mes/config.h tcc/config.h
+	mkdir -p /tmp
 	$(MESCC) -S -o $@ $(CFLAGS) $<
 
 mes/include/mes/config.h tcc/config.h:

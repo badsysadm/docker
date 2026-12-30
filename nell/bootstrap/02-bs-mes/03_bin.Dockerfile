@@ -4,7 +4,7 @@ ARG VERSION=0.28
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 
-ENV PATH=/usr/bin TMPDIR=/tmp
+ENV PATH=/usr/bin
 
 COPY src/ /src/
 WORKDIR /bootstrap/mes

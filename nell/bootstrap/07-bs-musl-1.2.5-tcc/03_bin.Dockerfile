@@ -4,7 +4,6 @@ ARG VERSION=1.2.5
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 ENV PATH=/usr/bin TMPDIR=/tmp
-WORKDIR /tmp
 WORKDIR /src/pkg
 COPY debian/patches/ /src/patches/
 COPY src/syscall.s /src/pkg/src/internal/x86_64/syscall_amd64.s
