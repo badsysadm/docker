@@ -1,6 +1,9 @@
 #!/bin/sh
-# Выполнять вне сборки на интерпретаторе Mes из профиля 03.
+# Выполнять вне сборки. Без параметров выбора запускать проверку GC.
 set -eu
+case ${1:-} in
+    -*) exec python3 "$(dirname "$0")/run.py" "$@" ;;
+esac
 cases=$(CDPATH= cd -P "$(dirname "$0")/cases" && pwd)
 tools=$(CDPATH= cd -P "${1:-/tools}" && pwd)
 test -x "$tools/mes-m2" || { echo "Не найден $tools/mes-m2" >&2; exit 2; }
