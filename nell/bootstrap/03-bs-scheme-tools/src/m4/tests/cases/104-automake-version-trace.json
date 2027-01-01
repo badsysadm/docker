@@ -1,0 +1,10 @@
+{
+  "stdin": "changequote([,])dnl\ndefine([AM_AUTOMAKE_VERSION],[am__api_version='1.19'])dnl\ndefine([_AM_AUTOCONF_VERSION],[])dnl\ndefine([AM_SET_CURRENT_AUTOMAKE_VERSION],[AM_AUTOMAKE_VERSION([1.19])\n_AM_AUTOCONF_VERSION(defn([AC_AUTOCONF_VERSION]))])dnl\nAM_SET_CURRENT_AUTOMAKE_VERSION\n",
+  "args": [
+    "--gnu",
+    "--debug=aflq",
+    "--trace=AM_AUTOMAKE_VERSION",
+    "--trace=_AM_AUTOCONF_VERSION",
+    "-DAC_AUTOCONF_VERSION=2.73"
+  ]
+}

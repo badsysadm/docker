@@ -1,0 +1,8 @@
+{
+  "stdin": "changequote([,])dnl\ndefine([AC_SUBST],[ifelse([$#],[2],[$1=$2],[export $1])])dnl\nAC_SUBST(LT_CURRENT, 44)\nAC_SUBST(LT_REVISION, 0)\nAC_SUBST(LT_AGE, 30)\nAC_SUBST(PACKAGE_VERSION_NUM)\n",
+  "args": [
+    "--gnu",
+    "--trace=AC_SUBST",
+    "--debug=aflq"
+  ]
+}

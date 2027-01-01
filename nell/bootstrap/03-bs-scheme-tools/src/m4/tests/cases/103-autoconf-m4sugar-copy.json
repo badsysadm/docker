@@ -1,0 +1,7 @@
+{
+  "stdin": "changequote([,])dnl\ndefine([m4_define],defn([define]))dnl\nm4_define([m4_defn],defn([defn]))dnl\nm4_define([m4_undefine],m4_defn([undefine]))dnl\nm4_define([m4_if],m4_defn([ifelse]))dnl\nm4_undefine([define],[defn],[undefine],[ifelse])dnl\nm4_define([version],[2.73])dnl\nm4_if(m4_defn([version]),[2.73],[ok],[bad])\n",
+  "args": [
+    "--gnu",
+    "--nesting-limit=1024"
+  ]
+}

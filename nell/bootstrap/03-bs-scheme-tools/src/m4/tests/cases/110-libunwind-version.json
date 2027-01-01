@@ -1,0 +1,8 @@
+{
+  "stdin": "changequote([,])dnl\ndefine(pkg_major, 1)dnl\ndefine(pkg_minor, 8)dnl\ndefine(pkg_extra, 3)dnl\ndefine(mkvers, $1.$2.$3)dnl\ndefine([AC_INIT], [package=$1 version=$2])dnl\nAC_INIT([libunwind],[mkvers(pkg_major, pkg_minor, pkg_extra)])\n",
+  "args": [
+    "--gnu",
+    "--trace=AC_INIT",
+    "--debug=aflq"
+  ]
+}

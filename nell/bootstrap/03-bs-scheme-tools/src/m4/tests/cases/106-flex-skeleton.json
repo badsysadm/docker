@@ -1,0 +1,14 @@
+{
+  "stdin": "m4_changecom\n#define YY_FLEX_MAJOR_VERSION FLEX_MAJOR_VERSION\n#define YY_FLEX_MINOR_VERSION FLEX_MINOR_VERSION\n#define YY_FLEX_SUBMINOR_VERSION FLEX_SUBMINOR_VERSION\nm4_include(`flexint.h')m4_dnl\nm4_divert(1)#undef yy_create_buffer\nm4_divert(0)#define yy_create_buffer scan_create_buffer\nm4_undivert(1)m4_dnl\n",
+  "args": [
+    "-P",
+    "-I",
+    "src",
+    "-DFLEX_MAJOR_VERSION=2",
+    "-DFLEX_MINOR_VERSION=6",
+    "-DFLEX_SUBMINOR_VERSION=4"
+  ],
+  "files": {
+    "src/flexint.h": "typedef unsigned int flex_uint32_t;\n"
+  }
+}

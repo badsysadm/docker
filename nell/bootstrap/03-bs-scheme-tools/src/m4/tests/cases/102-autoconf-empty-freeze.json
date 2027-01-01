@@ -1,0 +1,8 @@
+{
+  "stdin": "",
+  "args": [
+    "-F",
+    "state"
+  ],
+  "resume": "changequote([,])define([name],[yes])name\n"
+}
