@@ -24,7 +24,7 @@ GCC 15.2.0 из профиля 17 и ограничиться C и C++. Резу
 
 [Начальный набор](../../nell/distro/bootstrap-1/ADR.md) содержит результаты
 профилей 10, 15 и 17. Оболочку и утилиты BusyBox брать отдельно из 09,
-обработчики Makefile и патчей из 03. Состав профиля 17 сохраняется.
+Scheme Make, Scheme Patch и Scheme M4 из 03. Состав профиля 17 сохраняется.
 
 Все временные сборки и адаптации размещать в `nell/bootstrap`. Основные
 профили и корневую цель `make bootstrap` оставить без изменений.
@@ -39,27 +39,28 @@ Bash, GNU sed и Coreutils.
 
 - [Контракт NELL](../../nell/README.md), [порядок разработки](../internal/documentation.md) и [правила планирования](../internal/plans.md).
 - [Начальная сборка](bootstrap.md), [профиль 17](../../nell/bootstrap/17-bs-gcc-15.2.0/ADR.md) и [регистрация профилей](../../Makefile).
-- [Scheme Make](../../nell/bootstrap/03-bs-scheme-tools/ADR.md), [M4](../../nell/dev/m4/03_bin.Dockerfile), [Bison](../../nell/dev/bison/03_bin.Dockerfile), [Binutils](../../nell/utils/binutils/03_bin.Dockerfile) и [glibc](../../nell/system/glibc/03_bin.Dockerfile).
+- [Scheme Make](../../nell/bootstrap/03-bs-scheme-tools/ADR.md), [Scheme M4](../../nell/bootstrap/03-bs-scheme-tools/src/m4/m4.scm), [Bison](../../nell/dev/bison/03_bin.Dockerfile), [Binutils](../../nell/utils/binutils/03_bin.Dockerfile) и [glibc](../../nell/system/glibc/03_bin.Dockerfile).
 - [Требования glibc 2.44](https://sourceware.org/glibc/manual/2.44/html_node/Tools-for-Compilation.html) и [выбор libc в GCC 15.2](https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/GNU_002fLinux-Options.html).
 
 ## Предлагаемая схема
 
 | Временный профиль | Версия для проверки | Назначение |
 |---|---|---|
-| `18-bs-m4` | 1.4.21 | Обеспечить обработку макросов Bison |
 | `19-bs-bison` | 3.8.2 | Получить `intl/plural.c` из `plural.y` при сборке glibc |
 | `20-bs-binutils` | 2.47 | Получить совместимые с glibc ассемблер и компоновщик, добавить отсутствующий в 10 `objcopy` |
 
-Makefile выполняет `/tools/make` из профиля 03. Для заголовков Linux UAPI
+При настройке и запуске Bison задать `M4=/tools/m4` и подключить каталог
+`/tools` из профиля 03. Взять параметры Mes из [проверки Bison](../../nell/bootstrap/03-bs-scheme-tools/src/m4/tests/bison.sh).
+Отдельный профиль 18 для GNU M4 исключён. Номера последующих профилей сохранены.
+Makefile выполняет `/tools/make` из того же профиля. Для заголовков Linux UAPI
 предложен профиль 21 с Linux 6.16.12, для временной glibc — профиль 22.
 В нём применять [патч configure](../../nell/bootstrap/22-bs-glibc/debian/patches/_build.patch)
 до настройки glibc с `MAKE=/tools/make` и `/tools` в начале `PATH`.
 Для Scheme Make проверить запись через `$(file …)` вместо разбора версии.
 Для остальных реализаций сохранить штатную проверку версии.
 
-Для каждого
-исполняемого файла различать, где он запускается и для какой libc создаёт
-код. Генераторы, работающие во время сборки, запускаются на musl.
+Для каждого исполняемого файла различать, где он запускается и для какой
+libc создаёт код. Генераторы, работающие во время сборки, запускаются на musl.
 Для целевых программ использовать отдельный корень с glibc.
 
 ## Этапы реализации
@@ -68,8 +69,8 @@ Makefile выполняет `/tools/make` из профиля 03. Для заг�
   первых потребителей. Подготовить недостающие команды BusyBox отдельно.
   Выбрать версию Linux UAPI. Установить, какие генераторы запускаются
   на musl и какие библиотеки нужны им на машине сборки.
-- [ ] 2. Собрать 18–20 имеющимся GCC 15.2.0 на musl через Scheme Make.
-  Проверить, что Bison с M4 обрабатывает грамматику glibc, а для
+- [ ] 2. Собрать 19 и 20 имеющимся GCC 15.2.0 на musl через Scheme Make.
+  Проверить, что Bison со Scheme M4 обрабатывает грамматику glibc, а для
   сборки glibc используются программы из 20. Уточнить минимальный состав
   по фактическим вызовам.
 - [ ] 3. Установить заголовки Linux UAPI в отдельный целевой корень.
@@ -108,6 +109,9 @@ Makefile выполняет `/tools/make` из профиля 03. Для заг�
 
 | Проверка | Критерий | Результат |
 |---|---|---|
+| [Проверка Mes](../../nell/bootstrap/03-bs-scheme-tools/src/mes/tests/README.md) после подключения M4 | Нет новых отказов | Локально повторены оба прохода. В 02 получено 126 PASS, 1 XFAIL и 1 FAIL (`001-gc-stack-bounds.scm`, SIGSEGV). В 03 получено 128 PASS и 1 XFAIL. Оба XFAIL относятся к `psyntax.test` |
+| [Макросы Scheme M4](../../nell/bootstrap/03-bs-scheme-tools/src/m4/tests/README.md) | Совпадение с GNU M4 1.4.21 в проверяемых сценариях | 68 PASS, 0 FAIL на Mes из 03. Исправлена обработка знака частного и остатка в `eval`. Регрессии 060, 066 и 067 прошли |
+| [Scheme M4 и Bison](../../nell/bootstrap/03-bs-scheme-tools/src/m4/tests/README.md) | Совпадает `plural.c` при замене GNU M4 1.4.21 на Scheme M4 | На стенде Bison 3.8.2 обработал `intl/plural.y` из glibc 2.44 обоими способами. Совпали все 50 335 байт. Использовался готовый Bison, сборка профиля 19 остаётся открытой |
 | Проверка Make в glibc 2.44 | Допустить Scheme Make по результату выполнения Makefile | Патч применён через `/tools/patch`. На стенде `configure` завершился с кодом 0 для Scheme Make и GNU Make 4.4.1, отклонил `MAKE=false`. Отдельная проба прошла с BusyBox 1.36.1, собранным GCC с конфигурацией 09. Полная сборка glibc через Scheme Make не проверена |
 | Переход на glibc | Один GCC на musl собирает glibc и программу на C | На стенде с Alpine GCC 15.2.0 и Binutils 2.45.1 собрана и установлена glibc 2.44 со штатными Python и gawk. Программа вывела `glibc 2.44` |
 | Сокращённая сборка | Совпадают libc и загрузчик, разрешаются версии символов | После исправления преобразования шестнадцатеричных масок в BusyBox awk цель `make lib` дала побайтно идентичные эталону `libc.so.6` и `ld.so`. Полная установка этим способом не проверена |

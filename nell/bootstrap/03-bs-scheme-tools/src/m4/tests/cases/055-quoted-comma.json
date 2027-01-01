@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\ndefine([f],[<$#:$1:$2>])f([a, b],[(c)])\n"
+}

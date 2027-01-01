@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\npatsubst([a-b/c...d],[[^a-zA-Z_0-9]+],[_])\n"
+}

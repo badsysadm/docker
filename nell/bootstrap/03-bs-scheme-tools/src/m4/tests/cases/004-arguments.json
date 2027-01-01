@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\ndefine([args],[<$#|$1|$2|$3>])args args() args( ,x(a,b), [c,d])\n"
+}

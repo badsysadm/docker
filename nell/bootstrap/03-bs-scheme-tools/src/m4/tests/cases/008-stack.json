@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\ndefine([X],[old])pushdef([X],[top])X[]popdef([X])X[]undefine([X])ifdef([X],[bad],[ok])\n"
+}

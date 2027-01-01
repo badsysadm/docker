@@ -1,0 +1,5 @@
+{
+  "stdin": "define(a,b",
+  "status": 1,
+  "error": "end of file in argument list"
+}

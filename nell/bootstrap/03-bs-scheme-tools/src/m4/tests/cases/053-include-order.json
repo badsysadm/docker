@@ -1,0 +1,12 @@
+{
+  "stdin": "changequote([,])dnl\ninclude([f])\n",
+  "args": [
+    "-Ix",
+    "-I",
+    "y"
+  ],
+  "files": {
+    "x/f": "one",
+    "y/f": "two"
+  }
+}

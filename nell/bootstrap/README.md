@@ -24,7 +24,7 @@
 Начиная с профиля 04 получайте первичные инструменты из образа
 `bin/bootstrap/03-bs-scheme-tools`. Копируйте только нужные каталоги.
 
-- `/target/tools/` — в `/tools/` для Scheme Make и Scheme Patch.
+- `/target/tools/` — в `/tools/` для Scheme Make, Scheme Patch и [Scheme M4](03-bs-scheme-tools/src/m4/tests/README.md).
 - `/target/usr/` — инструменты Stage0 и исправленный Mes.
 - `/target/bootstrap/mes/` — дерево Mes с исправлениями и модулями Scheme.
 

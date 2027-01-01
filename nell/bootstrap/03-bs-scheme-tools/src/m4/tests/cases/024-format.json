@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\nformat([%.*s <%5s> <%-6s> %c %%],3,[hello],[x],[a],65)\n"
+}

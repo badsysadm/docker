@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\ndefine([foo],[ab])define([abc],[joined])foo()c\n"
+}

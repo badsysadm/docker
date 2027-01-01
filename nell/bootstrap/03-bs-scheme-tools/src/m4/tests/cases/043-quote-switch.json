@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\nchangequote([-=<{(],[)}>=-])-=<{(a,b)}>=-changequote(-=<{([)}>=-, -=<{(])}>=-)[x,y]\n"
+}

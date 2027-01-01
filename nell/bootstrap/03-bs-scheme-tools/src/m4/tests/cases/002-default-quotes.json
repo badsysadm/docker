@@ -1,0 +1,3 @@
+{
+  "stdin": "define(`sq',`<$1>')sq(`x, y') `sq(x)'\n"
+}

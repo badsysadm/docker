@@ -1,0 +1,6 @@
+{
+  "stdin": "changequote([,])dnl\ninclude([who])\n",
+  "files": {
+    "who": "__file__:__line__\n__line__"
+  }
+}

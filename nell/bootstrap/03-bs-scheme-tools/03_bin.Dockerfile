@@ -17,7 +17,7 @@ ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
-LABEL org.opencontainers.image.description="Scheme tools for bootstrap commands, unified diffs and Makefiles"
+LABEL org.opencontainers.image.description="Scheme tools for bootstrap commands, M4 macros, unified diffs and Makefiles"
 
 COPY --from=build /tools/ /target/tools/
 COPY --from=build /usr/ /target/usr/

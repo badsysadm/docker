@@ -1,0 +1,8 @@
+{
+  "stdin": "",
+  "args": [
+    "absent.m4"
+  ],
+  "status": 1,
+  "error": "cannot open"
+}

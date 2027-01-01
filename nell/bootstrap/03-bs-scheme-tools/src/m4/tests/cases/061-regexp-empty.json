@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\nregexp([hello],[]) regexp([hello],[x]) regexp([hello],[x],[no])\n"
+}

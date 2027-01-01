@@ -1,0 +1,6 @@
+{
+  "stdin": "changequote([,])dnl\ninclude([defs.m4])F()\n",
+  "files": {
+    "defs.m4": "define([F],[ok])"
+  }
+}
