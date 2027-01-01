@@ -3,19 +3,18 @@ ARG NAME=19-bs-bison
 ARG VERSION=3.8.2
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
+ENV MES_PREFIX=/tools GUILE_LOAD_PATH=/tools/mes/module:/tools/module
+ENV MES_ARENA=16000000 MES_MAX_STRING=2097152
 ENV PATH=/tools:/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 ENV CC=gcc CFLAGS="-O2 -g0" LDFLAGS=-static MAKEINFO=true
 ENV MAKE=/tools/make M4=/tools/m4
+RUN ["/usr/bin/busybox", "--install", "-s", "/usr/bin"]
 WORKDIR /tmp
 WORKDIR /src/pkg
 RUN ./configure --build=x86_64-linux-musl --prefix=/usr --disable-nls --disable-dependency-tracking
-RUN /tools/make -j4
-RUN install -D src/bison /src/target/usr/bin/bison && \
-    install -d /src/target/usr/share/bison/m4sugar /src/target/usr/share/bison/skeletons && \
-    install -m 644 data/m4sugar/*.m4 /src/target/usr/share/bison/m4sugar/ && \
-    install -m 644 data/skeletons/bison.m4 data/skeletons/c-skel.m4 data/skeletons/c.m4 \
-        data/skeletons/c-like.m4 data/skeletons/yacc.c /src/target/usr/share/bison/skeletons/
+RUN make -j4
+RUN make -j1 install DESTDIR=/src/target
 
 FROM scratch AS bundle
 ARG NAME
@@ -26,4 +25,10 @@ LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="Build static GNU Bison for the glibc plural expression parser"
 
-COPY --from=build /src/target/ /target/
+COPY --from=build /src/target/usr/bin/ /target/usr/bin/
+COPY --from=build /src/target/usr/lib/ /target/usr/lib/
+COPY --from=build /src/target/usr/share/aclocal/ /target/usr/share/aclocal/
+COPY --from=build /src/target/usr/share/bison/m4sugar/ /target/usr/share/bison/m4sugar/
+COPY --from=build /src/target/usr/share/bison/skeletons/ /target/usr/share/bison/skeletons/
+COPY --from=build /src/target/usr/share/bison/xslt/ /target/usr/share/bison/xslt/
+COPY --from=build /src/target/usr/share/bison/bison-default.css /target/usr/share/bison/

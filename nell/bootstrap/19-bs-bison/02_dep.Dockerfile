@@ -13,8 +13,5 @@ FROM scratch AS build
 COPY --from=busybox /target/usr/bin/busybox /usr/bin/busybox
 COPY --from=busybox /target/bin/ /bin/
 COPY --from=compiler /target/ /
-RUN ["/usr/bin/busybox", "--install", "-s", "/usr/bin"]
 COPY --from=src_image /src/ /src/
 COPY --from=scheme /target/tools/ /tools/
-ENV MES_PREFIX=/tools GUILE_LOAD_PATH=/tools/mes/module:/tools/module
-ENV MES_ARENA=16000000 MES_MAX_STRING=2097152
