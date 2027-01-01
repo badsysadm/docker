@@ -1,24 +1,24 @@
 ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=10-bs-binutils
-ARG VERSION=2.30
+ARG VERSION=2.47
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 ENV PATH=/tools:/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 ENV CC=tcc AR="tcc -ar" CFLAGS=-O2 MAKEINFO=true
+ENV MAKE=/tools/make M4=/tools/m4
 ENV lt_cv_sys_max_cmd_len=32768
 WORKDIR /tmp
-WORKDIR /src/pkg
-RUN ./configure --prefix=/usr --build=x86_64-linux-musl \
-    --disable-nls --disable-intl --disable-plugins --disable-dependency-tracking \
-    --enable-deterministic-archives --with-sysroot=
-RUN make -j1 MAKEINFO=true all-gas configure-binutils configure-ld
-RUN make -j1 -C binutils ar ranlib nm-new objdump readelf
-RUN make -j1 -C ld MAKEINFO=true tooldir=/usr
-RUN install -D gas/as-new /src/target/usr/bin/as && \
-    install -D ld/ld-new /src/target/usr/bin/ld && \
-    install -D binutils/nm-new /src/target/usr/bin/nm && \
-    install binutils/ar binutils/ranlib binutils/objdump binutils/readelf /src/target/usr/bin/
+WORKDIR /src/build
+RUN ../pkg/configure --prefix=/usr --build=x86_64-linux-musl --libdir=/usr/lib \
+    --disable-nls --disable-werror --disable-shared --enable-static \
+    --disable-plugins --disable-gprof --disable-gprofng --disable-dependency-tracking \
+    --without-zstd --disable-jansson --enable-deterministic-archives --enable-new-dtags --with-sysroot= --without-mmap
+# В binutils/Makefile.in переменная am__EXEEXT_21 объединяет bfdtest1, bfdtest2 и gentestdlls.
+RUN make -j1 MAKEINFO=true MAKEOVERRIDES='INFO_DEPS= man_MANS= am__EXEEXT_21=' \
+    all-host all-target
+RUN make -j1 MAKEINFO=true MAKEOVERRIDES='INFO_DEPS= man_MANS= am__EXEEXT_21=' \
+    installdirs install-host install-target DESTDIR=/src/target
 
 FROM scratch AS bundle
 ARG NAME
@@ -27,6 +27,6 @@ ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
-LABEL org.opencontainers.image.description="Build GNU Binutils for the GCC bootstrap with TinyCC"
+LABEL org.opencontainers.image.description="Build static GNU Binutils with TinyCC for the GCC bootstrap"
 
-COPY --from=build /src/target/ /target/
+COPY --from=build /src/target/usr/bin/ /target/usr/bin/

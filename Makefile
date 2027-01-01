@@ -170,7 +170,7 @@ buildbot: version ?= 4.3.0
 09-bs-busybox 10-bs-binutils 11-bs-gmp: section = bootstrap
 12-bs-mpfr 13-bs-mpc 14-bs-gcc-4.7.4: section = bootstrap
 15-bs-musl-1.2.5-gcc 16-bs-gcc-9.5.0 17-bs-gcc-15.2.0: section = bootstrap
-19-bs-bison 20-bs-binutils: section = bootstrap
+19-bs-bison: section = bootstrap
 
 01-bs-stage0: version ?= 1.0
 02-bs-mes: version ?= 0.28
@@ -181,7 +181,7 @@ buildbot: version ?= 4.3.0
 07-bs-musl-1.2.5-tcc: version ?= 1.2.5
 08-bs-tcc-0.9.27-musl: version ?= 0.9.27
 09-bs-busybox: version ?= 1.36.1
-10-bs-binutils: version ?= 2.30
+10-bs-binutils: version ?= 2.47
 11-bs-gmp: version ?= 6.2.1
 12-bs-mpfr: version ?= 4.1.0
 13-bs-mpc: version ?= 1.2.1
@@ -190,7 +190,6 @@ buildbot: version ?= 4.3.0
 16-bs-gcc-9.5.0: version ?= 9.5.0
 17-bs-gcc-15.2.0: version ?= 15.2.0
 19-bs-bison: version ?= 3.8.2
-20-bs-binutils: version ?= 2.47
 
 bootstrap-1: section = distro
 bootstrap-1: version ?= 1.0
