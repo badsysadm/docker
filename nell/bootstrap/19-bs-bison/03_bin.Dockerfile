@@ -3,13 +3,10 @@ ARG NAME=19-bs-bison
 ARG VERSION=3.8.2
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
-ENV MES_PREFIX=/tools GUILE_LOAD_PATH=/tools/mes/module:/tools/module
-ENV MES_ARENA=16000000 MES_MAX_STRING=2097152
 ENV PATH=/tools:/usr/bin:/bin
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 ENV CC=gcc CFLAGS="-O2 -g0" LDFLAGS=-static MAKEINFO=true
 ENV MAKE=/tools/make M4=/tools/m4
-RUN ["/usr/bin/busybox", "--install", "-s", "/usr/bin"]
 WORKDIR /tmp
 WORKDIR /src/pkg
 RUN ./configure --build=x86_64-linux-musl --prefix=/usr --disable-nls --disable-dependency-tracking
