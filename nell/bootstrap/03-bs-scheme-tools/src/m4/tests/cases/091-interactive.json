@@ -1,0 +1,4 @@
+{
+  "stdin": "define(`name',`line\ntwo')dnl\nname\neval(1+2)\n",
+  "args": ["--interactive"]
+}

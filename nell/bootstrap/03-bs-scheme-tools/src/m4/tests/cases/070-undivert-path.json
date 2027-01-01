@@ -1,0 +1,9 @@
+{
+  "stdin": "define(`foo',`bar')undivert(`a')include(`a')\n",
+  "env": {
+    "M4PATH": "inc"
+  },
+  "files": {
+    "inc/a": "foo\n"
+  }
+}

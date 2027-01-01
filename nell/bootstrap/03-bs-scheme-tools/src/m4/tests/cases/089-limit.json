@@ -1,0 +1,8 @@
+{
+  "stdin": "len(len(len(x)))\n",
+  "args": [
+    "-L2"
+  ],
+  "status": 1,
+  "error": "recursion limit"
+}

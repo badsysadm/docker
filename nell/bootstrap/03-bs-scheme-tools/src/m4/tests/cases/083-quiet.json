@@ -1,0 +1,6 @@
+{
+  "stdin": "index(`abc')\n",
+  "args": [
+    "--silent"
+  ]
+}

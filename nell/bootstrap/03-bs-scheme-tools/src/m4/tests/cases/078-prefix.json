@@ -1,0 +1,6 @@
+{
+  "stdin": "eval(2+3) m4_eval(2+3) m4_defn(`m4_define')\n",
+  "args": [
+    "--prefix-builtins"
+  ]
+}

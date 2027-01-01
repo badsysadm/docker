@@ -1,0 +1,3 @@
+{
+  "stdin": "len(defn(`divnum')) ifelse(defn(`define'),defn(`divnum'),`same')\n"
+}

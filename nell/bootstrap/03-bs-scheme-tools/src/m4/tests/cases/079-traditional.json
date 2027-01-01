@@ -1,0 +1,6 @@
+{
+  "stdin": "ifdef(`__gnu__',`yes',`no') format(`%s',`test')\n",
+  "args": [
+    "--traditional"
+  ]
+}

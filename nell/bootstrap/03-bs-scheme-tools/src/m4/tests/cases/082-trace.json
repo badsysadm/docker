@@ -1,0 +1,9 @@
+{
+  "stdin": "foo(abcdef)\n",
+  "args": [
+    "-Dfoo=$1",
+    "--trace=foo",
+    "--debug=aeq",
+    "--arglength=3"
+  ]
+}

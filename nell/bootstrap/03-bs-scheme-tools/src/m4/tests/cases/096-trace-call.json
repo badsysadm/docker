@@ -1,0 +1,4 @@
+{
+  "args": ["-daceqtxfl"],
+  "stdin": "define(`foo',`$1')foo(eval(3))\n"
+}

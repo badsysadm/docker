@@ -1,0 +1,8 @@
+{
+  "stdin": "foo\n",
+  "args": [
+    "--debugfile=",
+    "-tfoo",
+    "-Dfoo=bar"
+  ]
+}

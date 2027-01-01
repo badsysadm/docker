@@ -18,7 +18,7 @@ def execute(cmd, case, work):
         path = work / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(text.encode())
-    return subprocess.run([*cmd, *case.get("args", [])], cwd=work, env=ENV,
+    return subprocess.run([*cmd, *case.get("args", [])], cwd=work, env=dict(ENV, **case.get("env", {})),
                           input=case["stdin"].encode(), capture_output=True, timeout=60)
 
 
@@ -27,14 +27,31 @@ def check(root, reference, path):
     work = root / "work"
     work.mkdir()
     gnu = execute([reference], case, work)
+    frozen = (work / "state").read_bytes() if "resume" in case else None
     shutil.rmtree(work)
     work.mkdir()
-    scheme = execute(["unshare", "-Ur", sys.executable, "-c",
-                      "import os,sys; os.chroot(sys.argv[1]); os.chdir('/work'); "
-                      "os.execve('/tools/m4', sys.argv[2:], os.environ)",
-                      str(root), "/tools/m4"], case, work)
+    scheme_cmd = [
+        "unshare", "-Ur", sys.executable, "-c",
+        "import os,sys; os.chroot(sys.argv[1]); os.chdir('/work'); "
+        "os.execve('/tools/m4', sys.argv[2:], os.environ)",
+        str(root), "/tools/m4",
+    ]
+    scheme = execute(scheme_cmd, case, work)
+    compatible = True
+    if frozen is not None:
+        # Обе стороны должны прочитать состояние, записанное другой реализацией.
+        def resume(cmd):
+            return execute(cmd, {"stdin": case["resume"], "args": ["-R", "state"]}, work)
+
+        restored = resume([reference])
+        (work / "state").write_bytes(frozen)
+        expected = resume([reference])
+        actual = resume(scheme_cmd)
+        compatible = (restored.returncode == expected.returncode == actual.returncode == 0
+                      and restored.stdout == expected.stdout == actual.stdout
+                      and restored.stderr == expected.stderr == actual.stderr)
     shutil.rmtree(work)
-    ok = (gnu.returncode == scheme.returncode == case.get("status", 0)
+    ok = (compatible and gnu.returncode == scheme.returncode == case.get("status", 0)
           and gnu.stdout == scheme.stdout)
     if "error" in case:
         ok = ok and all(case["error"].encode() in p.stderr for p in (gnu, scheme))

@@ -1,0 +1,5 @@
+{
+  "args": ["--warn-macro-sequence=abc[0-9]+"],
+  "stdin": "define(`item',`abc123')item\n",
+  "error": "contains sequence `abc123'"
+}

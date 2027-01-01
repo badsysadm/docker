@@ -1,0 +1,3 @@
+{
+  "stdin": "define(`a',`b')changecom(`«',`»')«a» changecom changequote(`«',`»')«a»\n"
+}

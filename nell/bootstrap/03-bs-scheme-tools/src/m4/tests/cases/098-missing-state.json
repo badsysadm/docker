@@ -1,0 +1,6 @@
+{
+  "stdin": "",
+  "args": ["-R", "missing"],
+  "status": 1,
+  "error": "cannot open missing"
+}
