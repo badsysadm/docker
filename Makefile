@@ -189,6 +189,9 @@ buildbot: version ?= 4.3.0
 16-bs-gcc-9.5.0: version ?= 9.5.0
 17-bs-gcc-15.2.0: version ?= 15.2.0
 
+bootstrap-1: section = distro
+bootstrap-1: version ?= 1.0
+
 include mk/core.mk
 include mk/bs.mk
 include mk/deps.mk

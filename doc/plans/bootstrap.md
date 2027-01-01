@@ -2,7 +2,7 @@
 
 **Статус** — предложен к рассмотрению.
 
-**Проект** — `nell/bootstrap`.
+**Проект** — `nell/bootstrap` и `nell/distro/bootstrap-1`.
 
 **Согласованный объём** — план и все промежуточные профили в одном MR.
 Согласованы сборка из `scratch` и использование GNU Mes.
@@ -11,7 +11,8 @@
 ## Цель и результат
 
 Получить статические GCC и G++ для сборки программ на Linux x86_64 с musl.
-В конечный образ входят GNU Binutils, заголовки, стартовые объекты,
+Профиль 17 выпускает только установку GCC. В образ `bootstrap-1` входят
+GNU Binutils, заголовки, стартовые объекты,
 статические библиотеки musl и установленный GCC. Ранние компиляторы,
 оболочки и вспомогательные программы остаются в промежуточных образах.
 
@@ -200,7 +201,8 @@ Makefile libgcc добавляет `-g` после пользовательск�
 | [14-bs-gcc-4.7.4](../../nell/bootstrap/14-bs-gcc-4.7.4/03_bin.Dockerfile) | `4.7.4` | [Первый G++ с помощью компилятора C](../../nell/bootstrap/14-bs-gcc-4.7.4/ADR.md) | `03-bs-scheme-tools`, `05-bs-tcc-0.9.26`, `10-bs-binutils`, `13-bs-mpc` |
 | [15-bs-musl-1.2.5-gcc](../../nell/bootstrap/15-bs-musl-1.2.5-gcc/03_bin.Dockerfile) | `1.2.5` | [Полная статическая musl для конечного компилятора](../../nell/bootstrap/15-bs-musl-1.2.5-gcc/ADR.md) | `03-bs-scheme-tools`, `07-bs-musl-1.2.5-tcc`, `14-bs-gcc-4.7.4` |
 | [16-bs-gcc-9.5.0](../../nell/bootstrap/16-bs-gcc-9.5.0/03_bin.Dockerfile) | `9.5.0` | [Переход к C++14 для сборки GCC 15](../../nell/bootstrap/16-bs-gcc-9.5.0/ADR.md) | `03-bs-scheme-tools`, `14-bs-gcc-4.7.4`, `15-bs-musl-1.2.5-gcc` |
-| [17-bs-gcc-15.2.0](../../nell/bootstrap/17-bs-gcc-15.2.0/03_bin.Dockerfile) | `15.2.0` | [Итоговый GCC и G++ для Linux x86_64 с musl](../../nell/bootstrap/17-bs-gcc-15.2.0/ADR.md) | `03-bs-scheme-tools`, `10-bs-binutils`, `15-bs-musl-1.2.5-gcc`, `16-bs-gcc-9.5.0` |
+| [17-bs-gcc-15.2.0](../../nell/bootstrap/17-bs-gcc-15.2.0/03_bin.Dockerfile) | `15.2.0` | [Итоговый GCC и G++ для Linux x86_64 с musl](../../nell/bootstrap/17-bs-gcc-15.2.0/ADR.md) | `03-bs-scheme-tools`, `16-bs-gcc-9.5.0` |
+| [bootstrap-1](../../nell/distro/bootstrap-1/03_bin.Dockerfile) | `1.0` | [Начальный набор инструментов дистрибутива](../../nell/distro/bootstrap-1/ADR.md) | `10-bs-binutils`, `15-bs-musl-1.2.5-gcc`, `17-bs-gcc-15.2.0` |
 
 ## Проверка
 
@@ -252,6 +254,9 @@ Makefile libgcc добавляет `-g` после пользовательск�
 `scratch` и перечень доверенных входных данных.
 
 ## Отложенные работы
+
+В следующем профиле `bootstrap-2` предстоит собрать инструменты
+сборочного окружения уже в целевой среде дистрибутива.
 
 Для последующей сборки glibc нужны компилятор с целевой платформой GNU,
 заголовки Linux UAPI и собственные инструменты сборки. Такой компилятор
