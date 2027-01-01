@@ -46,7 +46,7 @@ Bash, GNU sed и Coreutils.
 
 | Временный профиль | Версия для проверки | Назначение |
 |---|---|---|
-| `19-bs-bison` | 3.8.2 | Получить `intl/plural.c` из `plural.y` при сборке glibc |
+| [`19-bs-bison`](../../nell/bootstrap/19-bs-bison/ADR.md) | 3.8.2 | Получить `intl/plural.c` из `plural.y` при сборке glibc |
 | `20-bs-binutils` | 2.47 | Получить совместимые с glibc ассемблер и компоновщик, добавить отсутствующий в 10 `objcopy` |
 
 При настройке и запуске Bison задать `M4=/tools/m4` и подключить каталог
@@ -111,7 +111,8 @@ libc создаёт код. Генераторы, работающие во вр
 |---|---|---|
 | [Проверка Mes](../../nell/bootstrap/03-bs-scheme-tools/src/mes/tests/README.md) после подключения M4 | Нет новых отказов | Локально повторены оба прохода. В 02 получено 126 PASS, 1 XFAIL и 1 FAIL (`001-gc-stack-bounds.scm`, SIGSEGV). В 03 получено 128 PASS и 1 XFAIL. Оба XFAIL относятся к `psyntax.test` |
 | [Макросы Scheme M4](../../nell/bootstrap/03-bs-scheme-tools/src/m4/tests/README.md) | Совпадение с GNU M4 1.4.21 в проверяемых сценариях | 68 PASS, 0 FAIL на Mes из 03. Исправлена обработка знака частного и остатка в `eval`. Регрессии 060, 066 и 067 прошли |
-| [Scheme M4 и Bison](../../nell/bootstrap/03-bs-scheme-tools/src/m4/tests/README.md) | Совпадает `plural.c` при замене GNU M4 1.4.21 на Scheme M4 | На стенде Bison 3.8.2 обработал `intl/plural.y` из glibc 2.44 обоими способами. Совпали все 50 335 байт. Использовался готовый Bison, сборка профиля 19 остаётся открытой |
+| [Scheme M4 и Bison](../../nell/bootstrap/03-bs-scheme-tools/src/m4/tests/README.md) | Совпадает `plural.c` при замене GNU M4 1.4.21 на Scheme M4 | На стенде Bison 3.8.2 обработал `intl/plural.y` из glibc 2.44 обоими способами. Совпали все 50 335 байт. В этой проверке использовался готовый Bison |
+| [Сборка Bison](../../nell/bootstrap/19-bs-bison/03_bin.Dockerfile) | Воспроизводимый генератор на musl для glibc | Две чистые сборки через Scheme Make в chroot дали побайтно одинаковые файлы. На стенде использованы Alpine GCC 15.2.0, musl 1.2.5, Binutils 2.45.1 и BusyBox 1.36.1 с конфигурацией 09, собранный GCC. У Bison нет записей `DT_NEEDED`. В изолированном окружении с файлами профиля и деревом `/tools` Bison вызвал Scheme M4 без переменной `M4`. Все 50 335 байт `plural.c` совпали с результатом GNU M4 1.4.21. Сборка образа с `bootstrap-1` не проверена |
 | Проверка Make в glibc 2.44 | Допустить Scheme Make по результату выполнения Makefile | Патч применён через `/tools/patch`. На стенде `configure` завершился с кодом 0 для Scheme Make и GNU Make 4.4.1, отклонил `MAKE=false`. Отдельная проба прошла с BusyBox 1.36.1, собранным GCC с конфигурацией 09. Полная сборка glibc через Scheme Make не проверена |
 | Переход на glibc | Один GCC на musl собирает glibc и программу на C | На стенде с Alpine GCC 15.2.0 и Binutils 2.45.1 собрана и установлена glibc 2.44 со штатными Python и gawk. Программа вывела `glibc 2.44` |
 | Сокращённая сборка | Совпадают libc и загрузчик, разрешаются версии символов | После исправления преобразования шестнадцатеричных масок в BusyBox awk цель `make lib` дала побайтно идентичные эталону `libc.so.6` и `ld.so`. Полная установка этим способом не проверена |
