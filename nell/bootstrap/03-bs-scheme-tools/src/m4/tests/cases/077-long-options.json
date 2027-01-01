@@ -1,0 +1,14 @@
+{
+  "stdin": "X Y include(`z')\n",
+  "args": [
+    "--define=X=yes",
+    "--define",
+    "Y=no",
+    "--undefine=Y",
+    "--include",
+    "inc"
+  ],
+  "files": {
+    "inc/z": "Z"
+  }
+}

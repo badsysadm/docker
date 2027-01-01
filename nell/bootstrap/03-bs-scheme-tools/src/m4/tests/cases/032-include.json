@@ -1,0 +1,11 @@
+{
+  "stdin": "changequote([,])dnl\ninclude([foo.m4])X[]sinclude([absent])\n",
+  "args": [
+    "--gnu",
+    "-I",
+    "inc"
+  ],
+  "files": {
+    "inc/foo.m4": "define([X],[yes])dnl\n"
+  }
+}

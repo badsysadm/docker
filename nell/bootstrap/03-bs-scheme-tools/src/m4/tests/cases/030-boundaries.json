@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\nregexp([noreturning noreturn],[\\bnoreturn\\b]) regexp([123],[^[0-9]*$])\n"
+}

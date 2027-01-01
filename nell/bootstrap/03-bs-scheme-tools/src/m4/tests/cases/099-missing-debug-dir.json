@@ -1,0 +1,5 @@
+{
+  "stdin": "eval(2+3)\n",
+  "args": ["--debugfile=/nonexistent-nell-m4/debug"],
+  "error": "cannot set debug file"
+}

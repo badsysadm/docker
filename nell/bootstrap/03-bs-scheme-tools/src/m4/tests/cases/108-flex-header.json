@@ -1,0 +1,6 @@
+{
+  "stdin": "m4_changecom`'m4_dnl\nm4_changequote`'m4_dnl\nm4_changequote([[,]])[[]]m4_dnl\nm4_define([[M4_YY_NOOP]])[[]]m4_dnl\nm4_define([[M4_YY_IN_HEADER]],[[]])m4_dnl\nm4_define([[M4_YY_OUTFILE_NAME]],[[scan.h]])m4_dnl\n#line 1 \"M4_YY_OUTFILE_NAME\"\nm4_ifdef([[M4_YY_IN_HEADER]],[[extern int yylex(void);]],[[int yylex(void) { return 0; }]])\nchar buffer[M4_YY_NOOP[8]M4_YY_NOOP];\n",
+  "args": [
+    "-P"
+  ]
+}

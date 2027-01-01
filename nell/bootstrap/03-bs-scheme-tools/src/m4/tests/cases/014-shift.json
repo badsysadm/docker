@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\ndefine([x],[hidden])shift([a],[x],[x,y])\n"
+}

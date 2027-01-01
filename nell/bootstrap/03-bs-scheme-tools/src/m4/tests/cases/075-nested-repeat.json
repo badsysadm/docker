@@ -1,0 +1,3 @@
+{
+  "stdin": "regexp(`abcbcd',`a\\(b\\|c\\)+d')\n"
+}

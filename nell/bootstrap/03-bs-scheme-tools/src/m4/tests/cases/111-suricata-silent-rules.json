@@ -1,0 +1,6 @@
+{
+  "stdin": "changequote([,])dnl\ndefine([m4_define],defn([define]))dnl\ndefine([m4_ifdef],defn([ifdef]))dnl\nm4_define([m4_ifndef],[m4_ifdef([$1], [$3], [$2])])dnl\nm4_ifndef([AM_SILENT_RULES], [m4_define([AM_SILENT_RULES],[])])AM_SILENT_RULES([yes])\nm4_ifdef([AM_SILENT_RULES],[installed],[missing])\nm4_define([AM_SILENT_RULES],[silent=$1])dnl\nm4_ifndef([AM_SILENT_RULES], [m4_define([AM_SILENT_RULES],[])])AM_SILENT_RULES([yes])\n",
+  "args": [
+    "--gnu"
+  ]
+}

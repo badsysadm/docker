@@ -1,0 +1,9 @@
+{
+  "stdin": "foo\n",
+  "args": [
+    "--reload-state=state"
+  ],
+  "files": {
+    "state": "V1\nT3,5\nfoohello\n"
+  }
+}

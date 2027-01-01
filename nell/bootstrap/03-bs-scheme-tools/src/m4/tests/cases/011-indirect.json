@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\ndefine([F],[$2:$1])indir([F],[a],[b])\n"
+}

@@ -1,0 +1,6 @@
+{
+  "stdin": "changequote(<,>)indir(<ifdef>,mac,bug)patsubst(a,\\(b\\)\\|\\(a\\),\\1)dnl\nifelse(index(..wi.d.,.d.),-1,bug)\nifelse(index(;:11-:12-:12-:12-:12-:12-:12-:12-:12.:12.:12.:12.:12.:12.:12.:12.:12-,:12-:12-:12-:12-:12-:12-:12-:12-),-1,,strstr-bug2)\n",
+  "args": [
+    "--trace=mac"
+  ]
+}

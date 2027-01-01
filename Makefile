@@ -1,8 +1,6 @@
 REGISTRY ?= oci.badsysadm.local:80
 AUTHORS ?= Egor Artemov <me@badsysadm.com>
-KANIKO_IMAGE_GOOGLE := gcr.io/kaniko-project/executor:latest oci:.build/oci-bundle:latest
-KANIKO_IMAGE_GITLAB := registry.gitlab.com/gitlab-ci-utils/container-images/kaniko:v1.25.16-debug
-KANIKO_IMAGE ?= $(REGISTRY)/system/kaniko:v1.25.16
+KANIKO_IMAGE ?= $(REGISTRY)/system/kaniko:v1.25.16-slim
 SKOPEO_CMD := skopeo copy --dest-tls-verify=false oci:.build/rootfs/kaniko/oci
 
 FORCE:
@@ -165,6 +163,37 @@ vault: version ?= 2.2.1
 ots: version ?= 1.23.1
 lldap: version ?= 0.6.3
 buildbot: version ?= 4.3.0
+
+01-bs-stage0 02-bs-mes 03-bs-scheme-tools: section = bootstrap
+04-bs-mescc 05-bs-tcc-0.9.26: section = bootstrap
+06-bs-tcc-0.9.27-mes 07-bs-musl-1.2.5-tcc 08-bs-tcc-0.9.27-musl: section = bootstrap
+09-bs-busybox 10-bs-binutils 11-bs-gmp: section = bootstrap
+12-bs-mpfr 13-bs-mpc 14-bs-gcc-4.7.4: section = bootstrap
+15-bs-musl-1.2.5-gcc 16-bs-gcc-9.5.0 17-bs-gcc-15.2.0: section = bootstrap
+19-bs-bison 20-bs-binutils: section = bootstrap
+
+01-bs-stage0: version ?= 1.0
+02-bs-mes: version ?= 0.28
+03-bs-scheme-tools: version ?= 1.0
+04-bs-mescc: version ?= 0.28
+05-bs-tcc-0.9.26: version ?= 0.9.26
+06-bs-tcc-0.9.27-mes: version ?= 0.9.27
+07-bs-musl-1.2.5-tcc: version ?= 1.2.5
+08-bs-tcc-0.9.27-musl: version ?= 0.9.27
+09-bs-busybox: version ?= 1.36.1
+10-bs-binutils: version ?= 2.30
+11-bs-gmp: version ?= 6.2.1
+12-bs-mpfr: version ?= 4.1.0
+13-bs-mpc: version ?= 1.2.1
+14-bs-gcc-4.7.4: version ?= 4.7.4
+15-bs-musl-1.2.5-gcc: version ?= 1.2.5
+16-bs-gcc-9.5.0: version ?= 9.5.0
+17-bs-gcc-15.2.0: version ?= 15.2.0
+19-bs-bison: version ?= 3.8.2
+20-bs-binutils: version ?= 2.47
+
+bootstrap-1: section = distro
+bootstrap-1: version ?= 1.0
 
 include mk/core.mk
 include mk/bs.mk

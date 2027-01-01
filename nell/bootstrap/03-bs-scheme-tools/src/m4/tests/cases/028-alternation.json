@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\nregexp([verbose],[detailed\\|verbose]) patsubst([a],[\\(b\\)\\|\\(a\\)],[\\1])\n"
+}

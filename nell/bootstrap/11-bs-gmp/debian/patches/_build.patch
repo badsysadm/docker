@@ -1,0 +1,5 @@
+--- a/configure
++++ b/configure
+@@ -5665 +5665 @@
+-	SPEED_CYCLECOUNTER_OBJ_64=x86_64.lo
++	SPEED_CYCLECOUNTER_OBJ_64=

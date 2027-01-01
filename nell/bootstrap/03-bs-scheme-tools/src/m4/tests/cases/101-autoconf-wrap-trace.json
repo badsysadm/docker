@@ -1,0 +1,7 @@
+{
+  "stdin": "changequote(<,>)define(<T>,<>)dnl\ndefine(<F>,<T(<traced>)>)dnl\nm4wrap(<F>)dnl\n",
+  "args": [
+    "--trace=T",
+    "--debug=aflq"
+  ]
+}

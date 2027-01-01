@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\nlen([АБ]) len([])\n"
+}

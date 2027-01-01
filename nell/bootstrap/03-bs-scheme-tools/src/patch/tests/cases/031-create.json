@@ -1,0 +1,34 @@
+{
+  "files": {},
+  "patches": [
+    "--- /dev/null\n+++ b/f\n@@ -0,0 +1 @@\n+a\n"
+  ],
+  "gnu_args": [
+    "-p1",
+    "-f",
+    "-F0",
+    "--no-backup-if-mismatch"
+  ],
+  "policy": "match",
+  "gnu": [
+    0,
+    {
+      "f": [
+        "-",
+        "0644",
+        "a\n"
+      ]
+    }
+  ],
+  "auxiliary": {},
+  "scheme": [
+    0,
+    {
+      "f": [
+        "-",
+        "0644",
+        "a\n"
+      ]
+    }
+  ]
+}

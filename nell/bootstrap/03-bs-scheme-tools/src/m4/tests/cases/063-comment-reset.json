@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\nchangecom()#len([abc])\n"
+}

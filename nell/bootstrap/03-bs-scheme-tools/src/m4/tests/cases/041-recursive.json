@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\ndefine([down],[ifelse([$1],[0],[end],[$1 down(decr($1))])])down(9)\n"
+}

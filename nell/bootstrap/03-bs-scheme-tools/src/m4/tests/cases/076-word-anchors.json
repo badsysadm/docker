@@ -1,0 +1,3 @@
+{
+  "stdin": "patsubst(`GNUs not Unix',`\\<',`OBS: ')\n"
+}

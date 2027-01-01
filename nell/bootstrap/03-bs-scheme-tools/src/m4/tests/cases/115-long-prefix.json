@@ -1,0 +1,9 @@
+{
+  "stdin": "foo\n",
+  "args": [
+    "--defi=foo=bar",
+    "--trac",
+    "foo",
+    "--debug=aeq"
+  ]
+}

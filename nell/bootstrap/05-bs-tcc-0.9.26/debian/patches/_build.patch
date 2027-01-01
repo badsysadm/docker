@@ -1,0 +1,38 @@
+--- a/tcc/x86_64-gen.c
++++ b/tcc/x86_64-gen.c
+@@ -612 +612 @@
+-            greloca(cur_text_section, vtop->sym, ind + 1, R_X86_64_PLT32, (int)(vtop->c.i-4));
++            greloca(cur_text_section, vtop->sym, ind + 1, R_X86_64_PC32, (int)(vtop->c.i-4));
+@@ -1276 +1276 @@
+-            SValue tmp = vtop[0];
++            SValue tmp; tmp = vtop[0];
+@@ -1878 +1878 @@
+-            g(vtop->c.i & (ll ? 63 : 31));
++            g(vtop->c.i);
+@@ -2158 +2158,4 @@
+-        o(0xf2 + ((t & VT_BTYPE) == VT_FLOAT?1:0));
++        if ((t & VT_BTYPE) == VT_FLOAT)
++            o(0xf3);
++        else
++            o(0xf2);
+--- a/tcc/tccpp.c
++++ b/tcc/tccpp.c
+@@ -2299 +2299 @@
+-            d = (double)bn[1] * 4294967296.0 + (double)bn[0];
++            d = ldexp((double)bn[1], 32) + (double)bn[0];
+--- a/tcc/tcctools.c
++++ b/tcc/tcctools.c
+@@ -132,6 +131,0 @@
+-
+-    if ((fh = fopen(argv[i_lib], "wb")) == NULL)
+-    {
+-        fprintf(stderr, "tcc: ar: can't open file %s \n", argv[i_lib]);
+-        goto the_end;
+-    }
+@@ -251,0 +246,6 @@
++    if ((fh = fopen(argv[i_lib], "wb")) == NULL)
++    {
++        fprintf(stderr, "tcc: ar: can't open file %s \n", argv[i_lib]);
++        goto the_end;
++    }
++

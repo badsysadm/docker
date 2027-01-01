@@ -1,0 +1,8 @@
+{
+  "stdin": "ifdef(`__gnu__',`yes',`no') format(`%s',`test')\n",
+  "args": [
+    "-GgQ",
+    "--hashsize=131",
+    "--nesting-limit=10"
+  ]
+}

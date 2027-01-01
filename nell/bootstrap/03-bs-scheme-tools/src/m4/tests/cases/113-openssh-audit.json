@@ -1,0 +1,8 @@
+{
+  "stdin": "changequote([,])dnl\nchangecom()dnl\ndefine([m4_pattern_allow],[])dnl\ndefine([AC_CHECK_DECL],[$4\nint has_$1 = $3;])dnl\nm4_pattern_allow([AU_IPv])dnl\nAC_CHECK_DECL([AU_IPv4], [],\n    [0],\n    [#include <bsm/audit.h>])\n",
+  "args": [
+    "--gnu",
+    "--debug=aflq",
+    "--trace=m4_pattern_allow"
+  ]
+}

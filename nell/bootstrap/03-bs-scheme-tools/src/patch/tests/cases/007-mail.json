@@ -1,0 +1,39 @@
+{
+  "files": {
+    "f": [
+      "0644",
+      "a\n"
+    ]
+  },
+  "patches": [
+    "From: Test\nSubject: [PATCH] example\n\n---\ndiff --git a/f b/f\n--- a/f\n+++ b/f\n@@ -1 +1 @@\n-a\n+A\n-- \n2.44.0\n"
+  ],
+  "gnu_args": [
+    "-p1",
+    "-f",
+    "-F0",
+    "--no-backup-if-mismatch"
+  ],
+  "policy": "match",
+  "gnu": [
+    0,
+    {
+      "f": [
+        "-",
+        "0644",
+        "A\n"
+      ]
+    }
+  ],
+  "auxiliary": {},
+  "scheme": [
+    0,
+    {
+      "f": [
+        "-",
+        "0644",
+        "A\n"
+      ]
+    }
+  ]
+}

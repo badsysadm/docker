@@ -1,0 +1,5 @@
+{
+  "stdin": "changequote([,])pushdef([foo],[abc])pushdef([foo],[xyz])divert(2)hello\n",
+  "args": ["-F", "state"],
+  "resume": "foo popdef([foo])foo eval(3+4)\n"
+}

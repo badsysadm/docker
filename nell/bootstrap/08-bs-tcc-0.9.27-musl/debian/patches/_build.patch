@@ -1,0 +1,12 @@
+--- a/x86_64-gen.c
++++ b/x86_64-gen.c
+@@ -276 +276 @@
+-    greloca(cur_text_section, sym, ind, R_X86_64_GOTPCREL, -4);
++    if (!nocode_wanted) cur_text_section->data[ind-2] = 0x8d; greloca(cur_text_section, sym, ind, R_X86_64_PC32, -4);
+@@ -633 +633 @@
+-            greloca(cur_text_section, vtop->sym, ind + 1, R_X86_64_PLT32, (int)(vtop->c.i-4));
++            greloca(cur_text_section, vtop->sym, ind + 1, R_X86_64_PC32, (int)(vtop->c.i-4));
+--- a/tccelf.c
++++ b/tccelf.c
+@@ -1203,0 +1204 @@
++        tcc_add_library_err(s1, "c");

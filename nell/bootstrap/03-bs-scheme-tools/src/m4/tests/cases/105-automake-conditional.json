@@ -1,0 +1,8 @@
+{
+  "stdin": "changequote([,])dnl\ndefine([AM_CONDITIONAL],[define([_AM_COND_VALUE_$1],[$2])])dnl\nAM_CONDITIONAL([BUILD_LIB],[test \"x$enable_lib\" = xyes])dnl\nifdef([_AM_COND_VALUE_BUILD_LIB],[defn([_AM_COND_VALUE_BUILD_LIB])],[missing])\n",
+  "args": [
+    "--gnu",
+    "--debug=aflq",
+    "--trace=AM_CONDITIONAL"
+  ]
+}

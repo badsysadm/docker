@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\ndefine([x],[y,z])define([copy],defn([x]))copy\n"
+}

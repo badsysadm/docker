@@ -1,0 +1,12 @@
+{
+  "stdin": "X\n",
+  "args": [
+    "first",
+    "-",
+    "last"
+  ],
+  "files": {
+    "first": "define(`X',`ok')dnl\n",
+    "last": "X!\n"
+  }
+}

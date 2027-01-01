@@ -1,0 +1,6 @@
+{
+  "stdin": "divert(2)hidden\n",
+  "args": [
+    "--freeze-state=state"
+  ]
+}

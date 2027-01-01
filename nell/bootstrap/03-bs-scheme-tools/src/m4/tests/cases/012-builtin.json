@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\ndefine([len],[x])len(abc) builtin([len],[abc])\n"
+}

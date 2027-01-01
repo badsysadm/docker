@@ -1,0 +1,7 @@
+{
+  "stdin": "changequote([,])dnl\ninclude([a])after\n",
+  "files": {
+    "a": "before include([b]) ",
+    "b": "[between]"
+  }
+}

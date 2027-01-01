@@ -1,0 +1,6 @@
+{
+  "stdin": "define(`x',`1\n2')\nx\n",
+  "args": [
+    "--synclines"
+  ]
+}

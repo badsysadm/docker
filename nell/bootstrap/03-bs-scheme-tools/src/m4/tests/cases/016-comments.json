@@ -1,0 +1,3 @@
+{
+  "stdin": "changequote([,])dnl\ndefine([x],[ok])changecom([/*],[*/])/* x */x[]changecom()# x\n"
+}

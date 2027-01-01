@@ -1,0 +1,18 @@
+{
+  "stdin": "m4_define([b4_version_string],[[3.8.2]])dnl\nm4_define([b4_actions],[[case 1: result = values[0]; break;]])dnl\n",
+  "args": [
+    "--gnu",
+    "-I",
+    "data",
+    "m4sugar/m4sugar.m4",
+    "-",
+    "skeletons/bison.m4",
+    "skeletons/c-skel.m4"
+  ],
+  "files": {
+    "data/m4sugar/m4sugar.m4": "changequote([,])define([m4_define],defn([define]))dnl\n",
+    "data/skeletons/bison.m4": "m4_define([b4_comment],[/* $1 */])dnl\n",
+    "data/skeletons/c-skel.m4": "b4_comment([Bison ]b4_version_string)\ninclude([skeletons/yacc.c])dnl\n",
+    "data/skeletons/yacc.c": "switch (rule) { b4_actions }\n"
+  }
+}
