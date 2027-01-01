@@ -1,0 +1,8 @@
+{
+  "stdin": "",
+  "args": [
+    "--de"
+  ],
+  "status": 1,
+  "error": "is ambiguous"
+}

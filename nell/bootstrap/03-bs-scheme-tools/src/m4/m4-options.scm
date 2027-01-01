@@ -14,6 +14,17 @@
     ("freeze-state" . "F") ("reload-state" . "R")
     ("debugfile" . "o") ("error-output" . "o")
     ("warn-macro-sequence" . "w")))
+;; Как в getopt_long, точное имя имеет приоритет над сокращением.
+(define option-names (append '("help" "version") (map car long-options)))
+(define (resolve-option s)
+  (if (or (not (string-prefix? "--" s)) (equal? s "--")) s
+      (let* ((end (or (string-index s #\=) (string-length s)))
+             (name (substring s 2 end)))
+        (if (member name option-names) s
+            (let ((matches (filter (lambda (key) (string-prefix? name key)) option-names)))
+              (cond ((null? matches) (fatal "unknown option " s))
+                    ((pair? (cdr matches)) (fatal "option '--" name "' is ambiguous"))
+                    (else (string-append "--" (car matches) (substring s end)))))))))
 (define (check-definition name body)
   (when (and warn-sequence (string? body))
     (let ((branches (rx-parse warn-sequence)) (n (string-length body)))
@@ -63,7 +74,7 @@
 (define (options args)
   (let loop ((xs args) (actions '()) (end? #f))
     (if (null? xs) (execute-actions (reverse actions))
-        (let ((s (car xs)) (rest (cdr xs)))
+        (let ((s (if end? (car xs) (resolve-option (car xs)))) (rest (cdr xs)))
           (cond
            ((or end? (equal? s "-") (not (string-prefix? "-" s)))
             (loop rest (cons (cons 'file s) actions) end?))

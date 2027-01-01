@@ -1,0 +1,8 @@
+{
+  "stdin": "index(`abc')\n",
+  "args": [
+    "--fatal-warning"
+  ],
+  "status": 1,
+  "error": "too few arguments"
+}
