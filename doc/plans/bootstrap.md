@@ -53,8 +53,9 @@ NELL определяет зависимости по ссылкам на обр
 Файлы `*.mk` для отдельных этапов передаются через `-f`. В Dockerfile
 каждая стадия с собственным рабочим каталогом запускается отдельной
 командой RUN.
-До установки BusyBox все команды выполняются без оболочки. Затем
-`/tools/make` передаёт рецепты оболочке. Путь `/tools` стоит первым в PATH
+До установки BusyBox все команды выполняются без оболочки. В профиле 10
+TinyCC собирает GNU Make. С профиля 11 он установлен в `/tools/make`.
+Путь `/tools` стоит первым в PATH
 для запуска из configure и вложенных Makefile. В конечный образ он не входит.
 
 При переносе на x86_64 генератор кода TinyCC, стартовые
@@ -121,7 +122,7 @@ TinyCC 0.9.27 из профиля 06 собирает сокращённую mus
 
 | Инструменты | Где используются |
 | --- | --- |
-| make | Обработчик на Scheme выполняет правила сборки начиная с пересборки Mes. |
+| make | Обработчик на Scheme выполняет правила сборки от пересборки Mes до BusyBox включительно. |
 | sh, grep, egrep, fgrep, sed | Настройка Binutils и GCC, обработка текста и выполнение правил make. |
 | awk | Настройка Binutils и генерация параметров GCC. Декремент в BusyBox исправлен для TinyCC. |
 | as, ld, ar, ranlib | Сборка объектных файлов, компоновка программ и создание статических библиотек. |
@@ -194,13 +195,13 @@ Makefile libgcc добавляет `-g` после пользовательск�
 | [07-bs-musl-1.2.5-tcc](../../nell/bootstrap/07-bs-musl-1.2.5-tcc/03_bin.Dockerfile) | `1.2.5` | [Промежуточная библиотека musl для TinyCC](../../nell/bootstrap/07-bs-musl-1.2.5-tcc/ADR.md) | `03-bs-scheme-tools`, `06-bs-tcc-0.9.27-mes` |
 | [08-bs-tcc-0.9.27-musl](../../nell/bootstrap/08-bs-tcc-0.9.27-musl/03_bin.Dockerfile) | `0.9.27` | [Сборка TinyCC с musl за один проход](../../nell/bootstrap/08-bs-tcc-0.9.27-musl/ADR.md) | `03-bs-scheme-tools`, `06-bs-tcc-0.9.27-mes`, `07-bs-musl-1.2.5-tcc` |
 | [09-bs-busybox](../../nell/bootstrap/09-bs-busybox/03_bin.Dockerfile) | `1.36.1` | [Первая оболочка и утилиты для сборки GCC](../../nell/bootstrap/09-bs-busybox/ADR.md) | `03-bs-scheme-tools`, `08-bs-tcc-0.9.27-musl` |
-| [10-bs-make](../../nell/bootstrap/10-bs-make/03_bin.Dockerfile) | `4.4.1` | [GNU Make для сборки GCC](../../nell/bootstrap/10-bs-make/ADR.md) | `09-bs-busybox` |
-| [11-bs-binutils](../../nell/bootstrap/11-bs-binutils/03_bin.Dockerfile) | `2.47` | [Ассемблер и компоновщик GNU для GCC](../../nell/bootstrap/11-bs-binutils/ADR.md) | `03-bs-scheme-tools`, `09-bs-busybox` |
-| [12-bs-gmp](../../nell/bootstrap/12-bs-gmp/03_bin.Dockerfile) | `6.2.1` | [Целочисленная арифметика для GCC и MPFR](../../nell/bootstrap/12-bs-gmp/ADR.md) | `03-bs-scheme-tools`, `09-bs-busybox` |
-| [13-bs-mpfr](../../nell/bootstrap/13-bs-mpfr/03_bin.Dockerfile) | `4.1.0` | [Вещественная арифметика для GCC и MPC](../../nell/bootstrap/13-bs-mpfr/ADR.md) | `03-bs-scheme-tools`, `12-bs-gmp` |
-| [14-bs-mpc](../../nell/bootstrap/14-bs-mpc/03_bin.Dockerfile) | `1.2.1` | [Комплексная арифметика для GCC](../../nell/bootstrap/14-bs-mpc/ADR.md) | `03-bs-scheme-tools`, `13-bs-mpfr` |
+| [10-bs-make](../../nell/bootstrap/10-bs-make/03_bin.Dockerfile) | `4.4.1` | [GNU Make для последующих профилей](../../nell/bootstrap/10-bs-make/ADR.md) | `09-bs-busybox` |
+| [11-bs-binutils](../../nell/bootstrap/11-bs-binutils/03_bin.Dockerfile) | `2.47` | [Ассемблер и компоновщик GNU для GCC](../../nell/bootstrap/11-bs-binutils/ADR.md) | `03-bs-scheme-tools`, `09-bs-busybox`, `10-bs-make` |
+| [12-bs-gmp](../../nell/bootstrap/12-bs-gmp/03_bin.Dockerfile) | `6.2.1` | [Целочисленная арифметика для GCC и MPFR](../../nell/bootstrap/12-bs-gmp/ADR.md) | `03-bs-scheme-tools`, `09-bs-busybox`, `10-bs-make` |
+| [13-bs-mpfr](../../nell/bootstrap/13-bs-mpfr/03_bin.Dockerfile) | `4.1.0` | [Вещественная арифметика для GCC и MPC](../../nell/bootstrap/13-bs-mpfr/ADR.md) | `03-bs-scheme-tools`, `10-bs-make`, `12-bs-gmp` |
+| [14-bs-mpc](../../nell/bootstrap/14-bs-mpc/03_bin.Dockerfile) | `1.2.1` | [Комплексная арифметика для GCC](../../nell/bootstrap/14-bs-mpc/ADR.md) | `03-bs-scheme-tools`, `10-bs-make`, `13-bs-mpfr` |
 | [15-bs-gcc-4.7.4](../../nell/bootstrap/15-bs-gcc-4.7.4/03_bin.Dockerfile) | `4.7.4` | [Первый G++ с помощью компилятора C](../../nell/bootstrap/15-bs-gcc-4.7.4/ADR.md) | `03-bs-scheme-tools`, `05-bs-tcc-0.9.26`, `10-bs-make`, `11-bs-binutils`, `14-bs-mpc` |
-| [16-bs-musl-1.2.5-gcc](../../nell/bootstrap/16-bs-musl-1.2.5-gcc/03_bin.Dockerfile) | `1.2.5` | [Полная статическая musl для конечного компилятора](../../nell/bootstrap/16-bs-musl-1.2.5-gcc/ADR.md) | `03-bs-scheme-tools`, `07-bs-musl-1.2.5-tcc`, `15-bs-gcc-4.7.4` |
+| [16-bs-musl-1.2.5-gcc](../../nell/bootstrap/16-bs-musl-1.2.5-gcc/03_bin.Dockerfile) | `1.2.5` | [Полная статическая musl для конечного компилятора](../../nell/bootstrap/16-bs-musl-1.2.5-gcc/ADR.md) | `03-bs-scheme-tools`, `07-bs-musl-1.2.5-tcc`, `10-bs-make`, `15-bs-gcc-4.7.4` |
 | [17-bs-gcc-9.5.0](../../nell/bootstrap/17-bs-gcc-9.5.0/03_bin.Dockerfile) | `9.5.0` | [Переход к C++14 для сборки GCC 15](../../nell/bootstrap/17-bs-gcc-9.5.0/ADR.md) | `03-bs-scheme-tools`, `10-bs-make`, `15-bs-gcc-4.7.4`, `16-bs-musl-1.2.5-gcc` |
 | [18-bs-gcc-15.2.0](../../nell/bootstrap/18-bs-gcc-15.2.0/03_bin.Dockerfile) | `15.2.0` | [Итоговый GCC и G++ для Linux x86_64 с musl](../../nell/bootstrap/18-bs-gcc-15.2.0/ADR.md) | `03-bs-scheme-tools`, `10-bs-make`, `17-bs-gcc-9.5.0` |
 | [bootstrap-1](../../nell/distro/bootstrap-1/03_bin.Dockerfile) | `1.0` | [Начальный набор инструментов дистрибутива](../../nell/distro/bootstrap-1/ADR.md) | `11-bs-binutils`, `16-bs-musl-1.2.5-gcc`, `18-bs-gcc-15.2.0` |

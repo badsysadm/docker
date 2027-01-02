@@ -24,7 +24,7 @@ GCC 15.2.0 из профиля 18 и ограничиться C и C++. Резу
 
 Подключать Binutils, musl и GCC напрямую из профилей 11, 16 и 18.
 Оболочку и утилиты BusyBox брать из 09,
-Scheme Make, Scheme Patch и Scheme M4 из 03. Состав профиля 18 сохраняется.
+GNU Make из 10, Scheme Patch и Scheme M4 из 03. Состав профиля 18 сохраняется.
 
 Все временные сборки и адаптации размещать в `nell/bootstrap`. Основные
 профили и корневую цель `make bootstrap` оставить без изменений.
@@ -39,7 +39,7 @@ Bash, GNU sed и Coreutils.
 
 - [Контракт NELL](../../nell/README.md), [порядок разработки](../internal/documentation.md) и [правила планирования](../internal/plans.md).
 - [Начальная сборка](bootstrap.md), [профиль 18](../../nell/bootstrap/18-bs-gcc-15.2.0/ADR.md) и [регистрация профилей](../../Makefile).
-- [Scheme Make](../../nell/bootstrap/03-bs-scheme-tools/ADR.md), [Scheme M4](../../nell/bootstrap/03-bs-scheme-tools/src/m4/m4.scm), [Bison](../../nell/dev/bison/03_bin.Dockerfile), [Binutils](../../nell/utils/binutils/03_bin.Dockerfile) и [glibc](../../nell/system/glibc/03_bin.Dockerfile).
+- [GNU Make](../../nell/bootstrap/10-bs-make/ADR.md), [Scheme M4](../../nell/bootstrap/03-bs-scheme-tools/src/m4/m4.scm), [Bison](../../nell/dev/bison/03_bin.Dockerfile), [Binutils](../../nell/utils/binutils/03_bin.Dockerfile) и [glibc](../../nell/system/glibc/03_bin.Dockerfile).
 - [Требования glibc 2.44](https://sourceware.org/glibc/manual/2.44/html_node/Tools-for-Compilation.html) и [выбор libc в GCC 15.2](https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/GNU_002fLinux-Options.html).
 
 ## Предлагаемая схема
@@ -55,11 +55,10 @@ Bash, GNU sed и Coreutils.
 При настройке и запуске Bison задать `M4=/tools/m4` и подключить каталог
 `/tools` из профиля 03. Взять параметры Mes из [проверки Bison](../../nell/bootstrap/03-bs-scheme-tools/src/m4/tests/bison.sh).
 Отдельный профиль для GNU M4 исключён.
-Makefile выполняет `/tools/make` из того же профиля.
+Во всех профилях после 10 устанавливать GNU Make в `/tools/make` поверх Scheme Make.
 В профиле 22 применять [патч сборки](../../nell/bootstrap/22-bs-glibc/debian/patches/_build.patch)
 до настройки glibc с `MAKE=/tools/make` и `/tools` в начале `PATH`.
-Для Scheme Make проверить запись через `$(file …)` вместо разбора версии.
-Для остальных реализаций сохранить штатную проверку версии.
+Сохранить штатные проверки GNU Make в Linux и glibc.
 
 Для каждого исполняемого файла различать, где он запускается и для какой
 libc создаёт код. Генераторы, работающие во время сборки, запускаются на musl.
@@ -71,7 +70,7 @@ libc создаёт код. Генераторы, работающие во вр
   с рецептами первых потребителей. Подготовить недостающие команды BusyBox отдельно.
   Установить, какие генераторы запускаются
   на musl и какие библиотеки нужны им на машине сборки.
-- [ ] 2. Собрать 19 имеющимся GCC 15.2.0 на musl через Scheme Make.
+- [ ] 2. Собрать 19 имеющимся GCC 15.2.0 на musl через GNU Make.
   Проверить, что Bison со Scheme M4 обрабатывает грамматику glibc, а для
   сборки glibc используются программы из 11. Уточнить минимальный состав
   по фактическим вызовам.
@@ -79,8 +78,8 @@ libc создаёт код. Генераторы, работающие во вр
   от друга на musl с GCC из 18. Проверить штатные генераторы glibc.
 - [ ] 4. В `01_src` профиля `22-bs-glibc` получить исходники glibc и Linux.
   В `02_dep` подключить инструменты из 19–21.
-  В `03_bin` задать окружение Mes и применить [патч проверки Make](../../nell/bootstrap/22-bs-glibc/debian/patches/_linux.patch)
-  в дереве Linux, выполнить `make ARCH=x86_64 headers` и установить файлы
+  В `03_bin` задать окружение Mes, выполнить в дереве Linux
+  `make ARCH=x86_64 headers` и установить файлы
   `*.h` в целевой корень через BusyBox `install -D`. Отдельного профиля Linux нет.
   Проверить на GCC из 18 снятие принудительного `-static` внешними specs,
   выбор `-mglibc`, `--sysroot` и путей `-B`. Сохранить штатную статическую
@@ -116,6 +115,7 @@ libc создаёт код. Генераторы, работающие во вр
 
 | Проверка | Критерий | Результат |
 |---|---|---|
+| Переход на GNU Make из 10 | Проверить выбор Make в профилях 11–22 | Для всех 12 профилей проверены зависимости и порядок копирования. На стенде GNU Make 4.4.1 прошёл 197 проверок Make, 22 проверки Kbuild и четыре сборки all-zlib. Штатный configure glibc 2.44 принял версию Make. |
 | [Проверка Mes](../../nell/bootstrap/03-bs-scheme-tools/src/mes/tests/README.md) после подключения M4 | Нет новых отказов | Локально повторены оба прохода. В 02 получено 126 PASS, 1 XFAIL и 1 FAIL (`001-gc-stack-bounds.scm`, SIGSEGV). В 03 получено 128 PASS и 1 XFAIL. Оба XFAIL относятся к `psyntax.test` |
 | [Макросы Scheme M4](../../nell/bootstrap/03-bs-scheme-tools/src/m4/tests/README.md) | Совпадение с GNU M4 1.4.21 в проверяемых сценариях | 68 PASS, 0 FAIL на Mes из 03. Исправлена обработка знака частного и остатка в `eval`. Регрессии 060, 066 и 067 прошли |
 | [Scheme M4 и Bison](../../nell/bootstrap/03-bs-scheme-tools/src/m4/tests/README.md) | Совпадает `plural.c` при замене GNU M4 1.4.21 на Scheme M4 | На стенде Bison 3.8.2 обработал `intl/plural.y` из glibc 2.44 обоими способами. Совпали все 50 335 байт. В этой проверке использовался готовый Bison |
@@ -146,7 +146,7 @@ libc создаёт код. Генераторы, работающие во вр
 ## Решения и связанные ADR
 
 [ADR-0001](../adr/0001-bootstrap.md) описывает цепочку до GCC на musl.
-Сохранить Scheme Make после профиля 18. Согласовать переход на glibc. Зафиксировать принятые решения по [правилам ADR](../internal/adr.md).
+Начиная с профиля 11 использовать GNU Make из профиля 10. Согласовать переход на glibc. Зафиксировать принятые решения по [правилам ADR](../internal/adr.md).
 
 ## Отложенные работы
 

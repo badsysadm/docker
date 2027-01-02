@@ -11,7 +11,6 @@ ENV MAKE=/tools/make M4=/tools/m4 AWK=awk
 WORKDIR /tmp
 COPY debian/patches/ /src/patches/
 WORKDIR /src/linux
-RUN /tools/patch /src/patches/_linux.patch
 RUN make -j1 ARCH=x86_64 CONFIG_SHELL=/bin/sh headers
 WORKDIR /src/linux/usr/include
 RUN find . -name '*.h' > /tmp/headers.list && \
