@@ -8,8 +8,8 @@ ENV MES_PREFIX=/tools GUILE_LOAD_PATH=/tools/mes/module:/tools/module
 ENV MES_ARENA=16000000 MES_MAX_STRING=2097152
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 WORKDIR /tmp
-ENV CFLAGS="-O2 -g0" CXXFLAGS="-O2 -g0"
-ENV CFLAGS_FOR_TARGET="-O2 -g0" CXXFLAGS_FOR_TARGET="-O2 -g0"
+ENV CFLAGS="-O1 -g0" CXXFLAGS="-O1 -g0"
+ENV CFLAGS_FOR_TARGET="-O1 -g0" CXXFLAGS_FOR_TARGET="-O1 -g0"
 ENV CC=gcc CXX=g++ LDFLAGS=-static MAKEINFO=true
 ENV GMP_LIBS="-lmpc -lmpfr -lgmp /usr/lib/tcc/libtcc1.a"
 WORKDIR /src/pkg
@@ -21,7 +21,9 @@ RUN LIBS="${GMP_LIBS}" ../pkg/configure --prefix=/usr --libdir=/usr/lib --build=
     --with-specs='-static' \
     --enable-languages=c,c++ --disable-libstdcxx-pch --disable-multilib --disable-nls --disable-werror \
     --disable-libsanitizer --disable-libquadmath --disable-libgomp \
-    --disable-libssp --disable-libatomic --disable-libitm --disable-lto --without-isl
+    --disable-libssp --disable-libatomic --disable-libitm --disable-lto --without-isl \
+    --disable-analyzer --disable-gcov --disable-libvtv --disable-c++tools --disable-libcc1 \
+    --disable-libstdcxx-filesystem-ts --disable-libstdcxx-backtrace
 RUN make -j8 HOST_GMPLIBS="${GMP_LIBS}" \
     MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
     all-host all-target
