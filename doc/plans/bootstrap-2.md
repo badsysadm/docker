@@ -56,7 +56,7 @@ Bash, GNU sed и Coreutils.
 При настройке и запуске Bison задать `M4=/tools/m4` и подключить каталог
 `/tools` из профиля 03. Взять параметры Mes из [проверки Bison](../../nell/bootstrap/03-bs-scheme-tools/src/m4/tests/bison.sh).
 Отдельный профиль для GNU M4 исключён.
-Во всех профилях после 10 устанавливать GNU Make в `/tools/make` поверх Scheme Make.
+В 11 оставить Scheme Make из 03. С профиля 12 устанавливать GNU Make в `/tools/make` поверх Scheme Make.
 В профиле 23 применять [патч сборки](../../nell/bootstrap/23-bs-glibc/debian/patches/_build.patch)
 до настройки glibc с `MAKE=/tools/make` и `/tools` в начале `PATH`.
 Сохранить штатные проверки GNU Make в Linux и glibc.
@@ -149,7 +149,7 @@ Flex из 15 и Scheme M4 из 03. При настройке GCC передат�
 ## Решения и связанные ADR
 
 [ADR-0001](../adr/0001-bootstrap.md) описывает цепочку до GCC на musl.
-Начиная с профиля 11 использовать GNU Make из профиля 10. Зафиксировать принятые решения по [правилам ADR](../internal/adr.md).
+Начиная с профиля 12 использовать GNU Make из профиля 10. Зафиксировать принятые решения по [правилам ADR](../internal/adr.md).
 
 ## Отложенные работы
 

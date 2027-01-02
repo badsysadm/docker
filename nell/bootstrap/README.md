@@ -93,7 +93,8 @@ GNU Make, Binutils, glibc с заголовками Linux и временный 
 Формат патчей и ограничения описаны в [ADR профиля](03-bs-scheme-tools/ADR.md).
 
 Профиль [10-bs-make](10-bs-make/ADR.md) собирает GNU Make штатным
-сценарием `build.sh`. Начиная с профиля 11 в `02_dep` копируйте
+сценарием `build.sh`. В [11-bs-binutils](11-bs-binutils/ADR.md) сохраните
+`/tools/make` из профиля 03. Начиная с профиля 12 в `02_dep` копируйте
 `/target/usr/bin/make` из профиля 10 в `/tools/make` после инструментов
 профиля 03. В `03_bin` ставьте `/tools` первым в `PATH`, чтобы настройка
 и вложенные вызовы Make использовали GNU Make. Scheme Patch и Scheme M4
