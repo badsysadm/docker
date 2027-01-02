@@ -61,9 +61,8 @@ bootstrap-1-chain:
 	release="$(version)"; \
 	if [ -z "$$release" ]; then release=$$(sed -n 's/^ARG VERSION=//p' nell/distro/bootstrap-1/03_bin.Dockerfile); fi; \
 	ensure_stage bin 03_bin; \
-	skopeo copy --src-tls-verify=false --dest-tls-verify=false \
-		docker://$(REGISTRY)/bin/distro/bootstrap-1:$$release \
-		docker://$(REGISTRY)/distro/build:latest
+	$(build_stage) nell/distro/build.Dockerfile name="$$package" version="$$release"; \
+	$(SKOPEO_CMD) docker://$(REGISTRY)/distro/build:latest
 
 .PHONY: bootstrap-2-chain
 bootstrap-2-chain: private SHELL := /bin/bash

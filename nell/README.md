@@ -106,13 +106,23 @@ FROM ${REGISTRY}/get/dep:latest AS build
 
 Компилирует проект и устанавливает результат в `/src/target`.
 
-В переведённых профилях брать инструменты из `${REGISTRY}/distro/build:latest`.
-Скопировать из него `/target/` в корень сборочной стадии, затем подключить
-исходники и зависимости из `dep`. Не указывать в профиле конкретный этап
-bootstrap. Пример — [Findutils](utils/findutils/03_bin.Dockerfile).
+В переведённых профилях использовать готовое окружение напрямую,
+как в [Findutils](utils/findutils/03_bin.Dockerfile).
 
-Цель `bootstrap-1-chain` публикует готовый `bootstrap-1` под тегом
-`distro/build:latest` через `skopeo copy`, в том числе при попадании в кеш.
+```dockerfile
+FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep
+FROM ${REGISTRY}/distro/build:latest AS build
+
+COPY --from=dep /src/ /src/
+```
+
+[Образ окружения](distro/build.Dockerfile) разворачивает `/target/` выбранного
+дистрибутива в корень, задаёт `PATH`, `LC_ALL` и `CONFIG_SHELL`, создаёт
+`/tmp` и `/src`. Эти действия выполняются один раз при подготовке окружения.
+
+Цель `bootstrap-1-chain` формирует окружение из готового `bootstrap-1`
+и публикует его как `distro/build:latest` через `skopeo copy`, в том числе
+при попадании `bootstrap-1` в кеш.
 После комплектования и проверки `bootstrap-2` его цепочка должна так же
 обновлять этот тег. Пока в пробном образе только Findutils, переключение
 на него отключено.

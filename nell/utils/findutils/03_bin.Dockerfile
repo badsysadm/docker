@@ -2,13 +2,10 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=findutils
 ARG VERSION=4.11.0
 
-FROM ${REGISTRY}/distro/build:latest AS tools
 FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep
-FROM scratch AS build
-COPY --from=tools /target/ /
+FROM ${REGISTRY}/distro/build:latest AS build
+
 COPY --from=dep /src/ /src/
-ENV PATH=/usr/bin:/bin LC_ALL=C CONFIG_SHELL=/bin/sh
-WORKDIR /tmp
 WORKDIR /src/findutils
 
 RUN ./configure \
