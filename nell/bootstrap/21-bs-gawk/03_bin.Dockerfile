@@ -14,8 +14,10 @@ WORKDIR /src/pkg
 RUN ./configure --prefix=/usr --build=x86_64-linux-musl \
     --disable-nls --disable-mpfr --disable-pma --disable-extensions \
     --disable-dependency-tracking --without-readline
-RUN make -j4
-RUN make -j1 install DESTDIR=/src/target
+# GNU Make не передаёт -o через MAKEFLAGS вложенным вызовам.
+ENV MAKE="/tools/make -o aclocal.m4 -o configure -o Makefile.in -o configh.in -o ../aclocal.m4 -o ../configure"
+RUN ${MAKE} -j4
+RUN ${MAKE} -j1 install DESTDIR=/src/target
 
 FROM scratch AS bundle
 ARG NAME
