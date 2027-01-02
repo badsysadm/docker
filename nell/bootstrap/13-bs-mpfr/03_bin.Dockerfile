@@ -11,6 +11,8 @@ WORKDIR /tmp
 WORKDIR /src/pkg
 ENV CC=tcc LD=tcc AR="tcc -ar" RANLIB=true
 ENV CFLAGS="-O2 -fPIC" LDFLAGS="-static" MAKEINFO=true
+RUN touch aclocal.m4 && \
+    touch configure Makefile.in src/Makefile.in doc/Makefile.in tests/Makefile.in tune/Makefile.in tools/bench/Makefile.in
 RUN ./configure --build=x86_64-linux-musl --prefix=/usr --disable-shared --enable-static
 RUN make -j4 MAKEINFO=true
 RUN make -j1 MAKEINFO=true install
