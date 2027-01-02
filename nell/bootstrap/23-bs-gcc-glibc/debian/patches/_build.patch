@@ -1,0 +1,5 @@
+--- a/libstdc++-v3/src/Makefile.in
++++ b/libstdc++-v3/src/Makefile.in
+@@ -1127 +1127 @@
+-	date > stamp-libstdc++convenience;
++	$(STAMP) stamp-libstdc++convenience;

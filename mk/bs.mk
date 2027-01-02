@@ -20,3 +20,13 @@ qqemu:
 	  -boot menu=on,splash-time=0 \
 	  -drive file=.build/disk.img,format=raw,id=hd0,if=none \
 	  -device virtio-blk-pci,drive=hd0
+
+.PHONY: bootstrap-1-chain
+bootstrap-1-chain: build_once = $(MAKE) -j1 bootstrap_once=1
+bootstrap-1-chain:
+	@set -e; \
+	deps=$$(REGISTRY=$(call shell_quote,$(REGISTRY)) python3 mk/resolve.py bootstrap-1); \
+	printf '%s\n' "$$deps" | while read -r package release; do \
+		$(build_once) "$$package" version="$$release" </dev/null; \
+	done
+	$(build_once) bootstrap-1

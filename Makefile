@@ -173,7 +173,7 @@ buildbot: version ?= 4.3.0
 09-bs-busybox 10-bs-make 11-bs-binutils 12-bs-gmp: section = bootstrap
 13-bs-mpfr 14-bs-mpc 15-bs-gcc-4.7.4: section = bootstrap
 16-bs-musl-1.2.5-gcc 17-bs-gcc-9.5.0 18-bs-gcc-15.2.0: section = bootstrap
-19-bs-bison 20-bs-gawk 21-bs-python 22-bs-glibc: section = bootstrap
+19-bs-bison 20-bs-gawk 21-bs-python 22-bs-glibc 23-bs-gcc-glibc: section = bootstrap
 
 01-bs-stage0: version ?= 1.0
 02-bs-mes: version ?= 0.28
@@ -197,9 +197,10 @@ buildbot: version ?= 4.3.0
 20-bs-gawk: version ?= 5.4.1
 21-bs-python: version ?= 3.11.17
 22-bs-glibc: version ?= 2.44
+23-bs-gcc-glibc: version ?= 15.2.0
 
-bootstrap-1: section = distro
-bootstrap-1: version ?= 1.0
+bootstrap-1 bootstrap-2: section = distro
+bootstrap-1 bootstrap-2: version ?= 1.0
 
 include mk/core.mk
 include mk/bs.mk

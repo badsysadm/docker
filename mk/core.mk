@@ -43,19 +43,21 @@ kaniko:
 		exit 1; \
 	fi
 	if ! curl -I --silent -f -k -H "Accept: application/vnd.docker.distribution.manifest.v2+json" $(REGISTRY)/v2/src/$(section)/$@/manifests/$(version) >/dev/null; then \
-		$(MAKE) nell/$(section)/$@/01_src.Dockerfile version=$(version) name=$@; \
+		$(MAKE) nell/$(section)/$@/01_src.Dockerfile version=$(version) name=$@ && \
 		$(SKOPEO_CMD) docker://$(REGISTRY)/src/$(section)/$@:$(version); \
 	fi
-	if ! curl -I --silent -f -k -H "Accept: application/vnd.docker.distribution.manifest.v2+json" $(REGISTRY)/v2/dep/$(section)/$@/manifests/$(version) >/dev/null; then \
-		$(MAKE) nell/$(section)/$@/02_dep.Dockerfile version=$(version) name=$@; \
+	if [ "$(bootstrap_once)" = 1 ] || ! curl -I --silent -f -k -H "Accept: application/vnd.docker.distribution.manifest.v2+json" $(REGISTRY)/v2/dep/$(section)/$@/manifests/$(version) >/dev/null; then \
+		$(MAKE) nell/$(section)/$@/02_dep.Dockerfile version=$(version) name=$@ && \
 		$(SKOPEO_CMD) docker://$(REGISTRY)/dep/$(section)/$@:$(version); \
 	fi
 	$(MAKE) nell/$(section)/$@/03_bin.Dockerfile version=$(version) name=$@
+ifneq ($(bootstrap_once),1)
 	$(LIST_ARTIFACTS) | xargs -0 sha256sum | sort > .sha256_1
 
 	$(MAKE) nell/$(section)/$@/03_bin.Dockerfile version=$(version) name=$@
 	$(LIST_ARTIFACTS) | xargs -0 sha256sum | sort > .sha256_2
 	diff .sha256_1 .sha256_2
+endif
 	$(SKOPEO_CMD) docker://$(REGISTRY)/bin/$(section)/$@:$(version)
 	@if [ -f "nell/$(section)/$@/04_deb.Dockerfile" ]; then \
 		$(MAKE) nell/$(section)/$@/04_deb.Dockerfile version=$(version) name=$@ && \

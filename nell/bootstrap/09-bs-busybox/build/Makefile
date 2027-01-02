@@ -5,8 +5,8 @@ CFLAGS := -static -Iinclude -Ilibbb -D_GNU_SOURCE -include features.h \
 COREUTILS := coreutils/basename.c coreutils/cat.c coreutils/chmod.c coreutils/cp.c \
     coreutils/dirname.c coreutils/echo.c coreutils/env.c coreutils/expr.c coreutils/head.c \
     coreutils/install.c coreutils/ln.c coreutils/ls.c coreutils/mkdir.c coreutils/mv.c \
-    coreutils/od.c coreutils/printf.c coreutils/pwd.c coreutils/rm.c coreutils/rmdir.c \
-    coreutils/sleep.c coreutils/sort.c coreutils/tail.c coreutils/test.c \
+    coreutils/nproc.c coreutils/od.c coreutils/printf.c coreutils/pwd.c coreutils/rm.c \
+    coreutils/rmdir.c coreutils/sleep.c coreutils/sort.c coreutils/tail.c coreutils/test.c \
     coreutils/test_ptr_hack.c coreutils/touch.c coreutils/tr.c coreutils/true.c \
     coreutils/uname.c coreutils/uniq.c
 EDITORS := editors/awk.c editors/cmp.c editors/diff.c editors/sed.c
