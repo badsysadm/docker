@@ -170,7 +170,7 @@ buildbot: version ?= 4.3.0
 09-bs-busybox 10-bs-binutils 11-bs-gmp: section = bootstrap
 12-bs-mpfr 13-bs-mpc 14-bs-gcc-4.7.4: section = bootstrap
 15-bs-musl-1.2.5-gcc 16-bs-gcc-9.5.0 17-bs-gcc-15.2.0: section = bootstrap
-19-bs-bison 20-bs-glibc: section = bootstrap
+19-bs-bison 20-bs-gawk 21-bs-python 22-bs-glibc: section = bootstrap
 
 01-bs-stage0: version ?= 1.0
 02-bs-mes: version ?= 0.28
@@ -190,7 +190,9 @@ buildbot: version ?= 4.3.0
 16-bs-gcc-9.5.0: version ?= 9.5.0
 17-bs-gcc-15.2.0: version ?= 15.2.0
 19-bs-bison: version ?= 3.8.2
-20-bs-glibc: version ?= 2.44
+20-bs-gawk: version ?= 5.4.1
+21-bs-python: version ?= 3.11.17
+22-bs-glibc: version ?= 2.44
 
 bootstrap-1: section = distro
 bootstrap-1: version ?= 1.0

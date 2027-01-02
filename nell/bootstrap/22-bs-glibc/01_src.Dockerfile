@@ -1,5 +1,5 @@
 ARG REGISTRY=oci.badsysadm.local:80
-ARG NAME=20-bs-glibc
+ARG NAME=22-bs-glibc
 ARG VERSION=2.44
 ARG LINUX_VERSION=6.16.12
 

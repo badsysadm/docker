@@ -1,0 +1,11 @@
+*static*
+_posixsubprocess _posixsubprocess.c
+_random _randommodule.c
+_sha512 sha512module.c
+math mathmodule.c
+select selectmodule.c
+
+*disabled*
+xxsubtype
+_symtable
+pwd

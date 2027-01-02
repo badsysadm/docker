@@ -1,5 +1,5 @@
 ARG REGISTRY=oci.badsysadm.local:80
-ARG NAME=20-bs-glibc
+ARG NAME=22-bs-glibc
 ARG VERSION=2.44
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
@@ -18,8 +18,9 @@ RUN find . -name '*.h' > /tmp/headers.list && \
     done < /tmp/headers.list
 
 WORKDIR /src/pkg
-COPY build/ /src/bootstrap/
+COPY build/glibc.specs /src/bootstrap/glibc.specs
 RUN /tools/patch /src/patches/_build.patch
+ENV AWK=gawk
 ENV BUILD_CC="gcc -static" CC="gcc -B/usr/bin/ -specs=/src/bootstrap/glibc.specs -mglibc" CXX=false
 ENV CFLAGS="-O2 -g0"
 WORKDIR /src/build
