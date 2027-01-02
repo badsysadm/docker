@@ -11,7 +11,7 @@ ENV CC=gcc CFLAGS="-Os -g0 -ffunction-sections -fdata-sections" LDFLAGS="-static
 ENV MAKEINFO=true MAKE=/tools/make M4=/tools/m4
 WORKDIR /tmp
 WORKDIR /src/pkg
-RUN touch command.c awkgram.c
+RUN touch command.c awkgram.c awklib/stamp-eg
 RUN ./configure --prefix=/usr --build=x86_64-linux-musl \
     --disable-nls --disable-mpfr --disable-pma --disable-extensions \
     --disable-dependency-tracking --without-readline
