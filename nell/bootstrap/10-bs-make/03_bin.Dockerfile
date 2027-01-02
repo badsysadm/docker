@@ -14,7 +14,7 @@ RUN touch aclocal.m4 && \
 RUN gl_cv_cc_wallow=-Wno-error ./configure --build=x86_64-linux-musl --prefix=/usr \
     --disable-nls --disable-load --without-guile --disable-dependency-tracking
 RUN sh build.sh
-RUN ./make -j1 install DESTDIR=/src/target
+RUN ./make -j1 install-exec DESTDIR=/src/target
 
 FROM scratch AS bundle
 ARG NAME
