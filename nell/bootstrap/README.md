@@ -20,10 +20,18 @@
 GNU Make, Binutils, glibc с заголовками Linux и временный GCC для C и C++.
 Для обычной двойной сборки одного профиля выполните `make bootstrap-1`.
 
-Черновик [bootstrap-2](../distro/bootstrap-2/ADR.md) использует основные
-профили NELL, включая [GCC](../dev/gcc/ADR.md). Команда
-`make resolve-deps package=bootstrap-2` показывает их версии и порядок
-сборки. Цель `bootstrap-1-chain` этот образ не собирает.
+В конце `make bootstrap-1-chain` копирует итоговый образ в
+`distro/build:latest`. Если образ уже есть в реестре, повторный запуск
+обновит общий тег без пересборки готовых профилей.
+
+## Пробная сборка bootstrap-2
+
+После публикации окружения выполните `make bootstrap-2-chain`.
+Цель получает зависимости через `make resolve-deps package=bootstrap-2`,
+собирает [Findutils](../utils/findutils/03_bin.Dockerfile) в общем окружении
+и формирует [пробный образ](../distro/bootstrap-2/ADR.md) только из его
+установочного дерева. Пробная сборка сохраняет `distro/build:latest`
+за `bootstrap-1`. Порядок переключения определён в [правилах NELL](../README.md#03_bindockerfile).
 
 ## Сборка GCC на musl
 
