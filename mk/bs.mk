@@ -37,20 +37,14 @@ bootstrap-1-chain: build_stage = $(MAKE) -j1
 bootstrap-1-chain:
 	@set -e; \
 	ensure_stage() { \
-		status=$$(curl -sSkI -o /dev/null -w '%{http_code}' \
-			-H 'Accept: application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json' \
-			"$(REGISTRY)/v2/$$1/$$section/$$package/manifests/$$release"); \
-		case "$$status" in \
-			200) echo "Skip $$1/$$section/$$package:$$release"; return 0 ;; \
-			404) ;; \
-			*) echo "Registry HTTP $$status: $$1/$$section/$$package:$$release" >&2; exit 1 ;; \
-		esac; \
-		case "$$1" in \
-			bin) ensure_stage dep 02_dep ;; \
-			dep) ensure_stage src 01_src ;; \
-		esac; \
-		$(build_stage) "nell/$$section/$$package/$$2.Dockerfile" version="$$release" name="$$package" </dev/null; \
-		$(SKOPEO_CMD) "docker://$(REGISTRY)/$$1/$$section/$$package:$$release"; \
+		if ! curl -I --silent -f -k -H "Accept: application/vnd.docker.distribution.manifest.v2+json" $(REGISTRY)/v2/$$1/$$section/$$package/manifests/$$release >/dev/null; then \
+			case "$$1" in \
+				bin) ensure_stage dep 02_dep ;; \
+				dep) ensure_stage src 01_src ;; \
+			esac; \
+			$(build_stage) "nell/$$section/$$package/$$2.Dockerfile" version="$$release" name="$$package" </dev/null; \
+			$(SKOPEO_CMD) "docker://$(REGISTRY)/$$1/$$section/$$package:$$release"; \
+		fi; \
 	}; \
 	deps=$$(REGISTRY=$(call shell_quote,$(REGISTRY)) python3 mk/resolve.py bootstrap-1); \
 	section=bootstrap; \
