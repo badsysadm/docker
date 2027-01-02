@@ -31,7 +31,7 @@ RUN ../pkg/configure --build=x86_64-linux-musl --host=x86_64-linux-gnu \
     --disable-werror --disable-nscd --disable-mathvec \
     libc_cv_slibdir=/usr/lib libc_cv_rtlddir=/lib64
 WORKDIR /src/pkg
-RUN make -j4 objdir=/src/build build-programs=no no_deps=t lib
+RUN make -j4 objdir=/src/build build-programs=no no_deps=t all
 RUN make -j1 objdir=/src/build build-programs=no no_deps=t INSTALL_UNCOMPRESSED=yes install_root=/src/target install
 
 FROM scratch AS bundle
