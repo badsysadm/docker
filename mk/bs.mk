@@ -33,11 +33,31 @@ bootstrap-prepare:
 	$(SKOPEO_CMD) docker://$(REGISTRY)/get/source:latest
 
 .PHONY: bootstrap-1-chain
-bootstrap-1-chain: build_once = $(MAKE) -j1 bootstrap_once=1
+bootstrap-1-chain: build_stage = $(MAKE) -j1
 bootstrap-1-chain:
 	@set -e; \
+	ensure_stage() { \
+		status=$$(curl -sSkI -o /dev/null -w '%{http_code}' \
+			-H 'Accept: application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json' \
+			"$(REGISTRY)/v2/$$1/$$section/$$package/manifests/$$release"); \
+		case "$$status" in \
+			200) echo "Skip $$1/$$section/$$package:$$release"; return 0 ;; \
+			404) ;; \
+			*) echo "Registry HTTP $$status: $$1/$$section/$$package:$$release" >&2; exit 1 ;; \
+		esac; \
+		case "$$1" in \
+			bin) ensure_stage dep 02_dep ;; \
+			dep) ensure_stage src 01_src ;; \
+		esac; \
+		$(build_stage) "nell/$$section/$$package/$$2.Dockerfile" version="$$release" name="$$package" </dev/null; \
+		$(SKOPEO_CMD) "docker://$(REGISTRY)/$$1/$$section/$$package:$$release"; \
+	}; \
 	deps=$$(REGISTRY=$(call shell_quote,$(REGISTRY)) python3 mk/resolve.py bootstrap-1); \
+	section=bootstrap; \
 	printf '%s\n' "$$deps" | while read -r package release; do \
-		$(build_once) "$$package" version="$$release" </dev/null; \
-	done
-	$(build_once) bootstrap-1
+		ensure_stage bin 03_bin; \
+	done; \
+	section=distro; package=bootstrap-1; \
+	release="$(version)"; \
+	if [ -z "$$release" ]; then release=$$(sed -n 's/^ARG VERSION=//p' nell/distro/bootstrap-1/03_bin.Dockerfile); fi; \
+	ensure_stage bin 03_bin
