@@ -9,7 +9,7 @@ ENV MES_ARENA=16000000 MES_MAX_STRING=2097152
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 ENV MAKE=/tools/make M4=/tools/m4 MAKEINFO=true
 ENV CFLAGS="-O2 -g0" CXXFLAGS="-O2 -g0"
-ENV CFLAGS_FOR_TARGET="-O2 -g0" CXXFLAGS_FOR_TARGET="-O2 -g0"
+ENV CFLAGS_FOR_TARGET="-O2 -g0 -fPIC" CXXFLAGS_FOR_TARGET="-O2 -g0 -fPIC"
 WORKDIR /tmp
 WORKDIR /src/pkg
 COPY debian/patches/ /src/patches/
@@ -19,7 +19,8 @@ ENV CC="gcc -B/usr/bin/ -specs=/src/bootstrap/glibc.specs -mglibc"
 ENV CXX="g++ -B/usr/bin/ -specs=/src/bootstrap/glibc.specs -mglibc"
 
 WORKDIR /src/libstdc++
-RUN ../pkg/libstdc++-v3/configure --build=x86_64-linux-gnu --host=x86_64-linux-gnu \
+RUN CXXFLAGS="-O2 -g0 -fPIC" \
+    ../pkg/libstdc++-v3/configure --build=x86_64-linux-gnu --host=x86_64-linux-gnu \
     --prefix=/src/host --libdir=/src/host/lib --with-gxx-include-dir=/src/host/include/c++ \
     --disable-multilib --disable-shared --disable-libstdcxx-pch --disable-nls
 RUN make -j8
