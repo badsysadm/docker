@@ -2,15 +2,24 @@
 
 Сборка модулей из исходников выполняется через Kaniko. Основные модули находятся в `nell/`.
 
-## Образ Kaniko
+## Подготовка локального реестра Zot
 
-Для сборки нужен Kaniko Slim без встроенной оболочки. Перед первым запуском
-скопируйте образ Kaniko Build для Linux x86_64 в локальный реестр.
+В реестре должен быть базовый образ `distro/debian:trixie`.
+Перед первой сборкой выполните команду в корне репозитория.
 
 ```bash
-skopeo --override-os linux --override-arch amd64 copy --dest-tls-verify=false \
-  docker://ghcr.io/kaniko-build/dist/chainguard-forks-kaniko/executor:v1.25.16-slim \
-  docker://oci.badsysadm.local:80/system/kaniko:v1.25.16-slim
+make bootstrap-prepare
+```
+
+Цель копирует Kaniko Slim для Linux amd64 из GHCR в `system/kaniko`,
+затем этим же Kaniko собирает [образ для получения исходников](get/source.Dockerfile)
+на базе Debian из Zot и публикует его как `get/source:latest`.
+По умолчанию используется `oci.badsysadm.local:80`. Для другого реестра
+передайте одинаковый `REGISTRY` при подготовке и при сборке.
+
+```bash
+make bootstrap-prepare REGISTRY=zot.example.org:5000
+make bootstrap-1-chain REGISTRY=zot.example.org:5000
 ```
 
 ## Структура модуля

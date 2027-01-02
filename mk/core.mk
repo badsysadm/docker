@@ -12,8 +12,10 @@ ifneq ($(name),)
 endif
 
 shell_quote = '$(subst ','"'"',$(1))'
-BUILD_ARG_NELL = --build-arg $(call shell_quote,REGISTRY=$(REGISTRY)) \
-                 --build-arg $(call shell_quote,AUTHORS=$(AUTHORS))
+BUILD_ARG_REGISTRY = --build-arg $(call shell_quote,REGISTRY=$(REGISTRY))
+
+get/source.Dockerfile: BUILD_ARG_IMAGE = $(BUILD_ARG_REGISTRY)
+nell/%: BUILD_ARG_IMAGE = $(BUILD_ARG_REGISTRY) --build-arg $(call shell_quote,AUTHORS=$(AUTHORS))
 
 kaniko:
 	mkdir -p .build/oci-bundle .build/rootfs
@@ -32,7 +34,7 @@ kaniko:
 		-p BindReadOnlyPaths=/etc/ssl/certs:/kaniko/certs \
 		-p BindReadOnlyPaths=$(realpath $@):/kaniko/Dockerfile.source \
 		-p BindReadOnlyPaths=$(shell dirname $(realpath $@)):/kaniko/context \
-		 /kaniko/executor --context /kaniko/context  --ignore-path /proc --ignore-path=/sys --ignore-path=/dev -f /kaniko/Dockerfile.source $(BUILD_ARG_VERSION) $(BUILD_ARG_NAME) $(if $(filter nell/%,$@),$(BUILD_ARG_NELL)) --no-push --force --oci-layout-path /kaniko/oci
+		 /kaniko/executor --context /kaniko/context  --ignore-path /proc --ignore-path=/sys --ignore-path=/dev -f /kaniko/Dockerfile.source $(BUILD_ARG_VERSION) $(BUILD_ARG_NAME) $(BUILD_ARG_IMAGE) --no-push --force --oci-layout-path /kaniko/oci
 #	@rm -rf .build/rootfs/kaniko
 #--snapshot-mode=time # --single-snapshot --use-new-run
  # --snapshot-mode=redo

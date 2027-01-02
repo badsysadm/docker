@@ -1,6 +1,7 @@
 REGISTRY ?= oci.badsysadm.local:80
 AUTHORS ?= Egor Artemov <me@badsysadm.com>
-KANIKO_IMAGE ?= $(REGISTRY)/system/kaniko:v1.25.16-slim
+KANIKO_VERSION ?= v1.25.16-slim
+KANIKO_IMAGE ?= $(REGISTRY)/system/kaniko:$(KANIKO_VERSION)
 SKOPEO_CMD := skopeo copy --dest-tls-verify=false oci:.build/rootfs/kaniko/oci
 
 FORCE:

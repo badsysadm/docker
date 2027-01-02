@@ -21,6 +21,14 @@ qqemu:
 	  -drive file=.build/disk.img,format=raw,id=hd0,if=none \
 	  -device virtio-blk-pci,drive=hd0
 
+.PHONY: bootstrap-prepare
+bootstrap-prepare:
+	skopeo --override-os linux --override-arch amd64 copy --dest-tls-verify=false \
+		docker://ghcr.io/kaniko-build/dist/chainguard-forks-kaniko/executor:$(KANIKO_VERSION) \
+		docker://$(KANIKO_IMAGE)
+	$(MAKE) -j1 get/source.Dockerfile
+	$(SKOPEO_CMD) docker://$(REGISTRY)/get/source:latest
+
 .PHONY: bootstrap-1-chain
 bootstrap-1-chain: build_once = $(MAKE) -j1 bootstrap_once=1
 bootstrap-1-chain:
