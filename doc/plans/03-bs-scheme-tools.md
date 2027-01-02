@@ -20,7 +20,7 @@
 ## Цель и результат
 
 Определить, какие конструкции GNU Make понимает профиль 03, где меняется
-результат выполнения Makefile и какие расхождения затрагивают профили 04–17.
+результат выполнения Makefile и какие расхождения затрагивают профили 04–09 и 11–18.
 Результат включает матрицу по руководству, воспроизводимые примеры и оценку
 влияния на сборку.
 
@@ -67,7 +67,7 @@
   блока указать границу поддержки и способ проверки.
 - [x] 2. Сравнить результаты GNU Make и Scheme Make. Зафиксировать входы,
   параметры, ожидаемое и фактическое поведение, отделить диагностику.
-- [x] 3. Сопоставить результаты с командами профилей 04–17, проверить
+- [x] 3. Сопоставить результаты с командами профилей 04–09 и 11–18, проверить
   примеры из GCC и цель Binutils, перечислить непроверенные последствия.
 - [x] 4. Закрепить каждый пример исполняемым тестом и проверить эталоны
   на GNU Make 4.4.1. Сохранить примеры расхождений наравне с успешными,
@@ -219,18 +219,18 @@ Make, далее дано краткое содержание диагности
 
 ### 3. Влияние на bootstrap
 
-Проверены вызовы в `03_bin.Dockerfile` каждого профиля 04–17. Ниже
+Проверены вызовы в `03_bin.Dockerfile` каждого профиля 04–09 и 11–18. Ниже
 разделены наблюдения по исходникам, сокращённые опыты и реальная сборка.
 
 | Профили | Что требуется | Результат и предел проверки |
 | --- | --- | --- |
 | 04–09. MesCC, TinyCC, первая musl и BusyBox | `-f`, `-j1`, прямой запуск, десять файлов из каталогов `build/` | В [профиле 04](../../nell/bootstrap/04-bs-mescc/build/nyacc.mk) используется отдельный `export MES_ARENA`, а не форма из № 22. [Профиль 07](../../nell/bootstrap/07-bs-musl-1.2.5-tcc/build/Makefile) использует чтение и запись `file`, шаблоны, порядковые зависимости. Вне основной выборки без `CONFIG_SHELL` проверен прямой запуск `/bin/echo` с `addprefix`, `addsuffix`, `basename` и порядковой зависимостью. Обе реализации вывели `prep`, затем `obj/a.o obj/b.o` |
-| [10. Binutils 2.30](../../nell/bootstrap/10-bs-binutils/03_bin.Dockerfile) | `-j1`, `-C`, рекурсивные вызовы | Цель `all-zlib` проверена отдельно. В локальных Makefile BFD, binutils, GAS, LD и opcodes суммарно 1132 строки `include`. № 7 применим, только если нужно построить отсутствующий файл. Повторные `stageprofile-end::` и `stagefeedback-start::` присутствуют в верхнем Makefile, выполнение этих целей в профиле не установлено |
-| 11–13. GMP, MPFR, MPC | `-j4 MAKEINFO=true`, установка с `-j1` | № 20–22 и 53 показывают различие передачи переменных вложенному Make и процессу рецепта. Зависимость конкретных рецептов этих библиотек от экспорта не подтверждена |
-| [14. GCC 4.7.4](../../nell/bootstrap/14-bs-gcc-4.7.4/03_bin.Dockerfile) | `-j4`, явный `MAKEOVERRIDES` | В [Makefile.in](https://github.com/gcc-mirror/gcc/blob/releases/gcc-4.7.4/gcc/Makefile.in#L3962) есть присваивание для `build/genautomata`. Сокращённый опыт ниже |
-| [15. musl 1.2.5](../../nell/bootstrap/15-bs-musl-1.2.5-gcc/03_bin.Dockerfile) | `-j4 CROSS_COMPILE=`, затем `-j1` для библиотек и заголовков | № 16 проверяет барьер зависимостей. Воздействие № 10 и 56 на полную musl не проверено |
-| [16. GCC 9.5.0](../../nell/bootstrap/16-bs-gcc-9.5.0/03_bin.Dockerfile) | `-j8`, `all-gcc all-target-libgcc all-target-libstdc++-v3` | [Присваивание для генератора](https://github.com/gcc-mirror/gcc/blob/releases/gcc-9.5.0/gcc/Makefile.in#L2815) имеет ту же форму. № 59 подтвердил раскрытие основы имени `avx_savms64.o` |
-| [17. GCC 15.2.0](../../nell/bootstrap/17-bs-gcc-15.2.0/03_bin.Dockerfile) | `-j8 all-host all-target`, установка через `installdirs install-host install-target` с `-j1` | Проверены [однострочный eval](https://github.com/gcc-mirror/gcc/blob/releases/gcc-15.2.0/gcc/Makefile.in#L2028) и [переменная цели](https://github.com/gcc-mirror/gcc/blob/releases/gcc-15.2.0/gcc/Makefile.in#L3318) в сокращённом опыте. № 20 не проверяет все уровни передачи `MAKEOVERRIDES` |
+| [11. Binutils 2.30](../../nell/bootstrap/11-bs-binutils/03_bin.Dockerfile) | `-j1`, `-C`, рекурсивные вызовы | Цель `all-zlib` проверена отдельно. В локальных Makefile BFD, binutils, GAS, LD и opcodes суммарно 1132 строки `include`. № 7 применим, только если нужно построить отсутствующий файл. Повторные `stageprofile-end::` и `stagefeedback-start::` присутствуют в верхнем Makefile, выполнение этих целей в профиле не установлено |
+| 12–14. GMP, MPFR, MPC | `-j4 MAKEINFO=true`, установка с `-j1` | № 20–22 и 53 показывают различие передачи переменных вложенному Make и процессу рецепта. Зависимость конкретных рецептов этих библиотек от экспорта не подтверждена |
+| [15. GCC 4.7.4](../../nell/bootstrap/15-bs-gcc-4.7.4/03_bin.Dockerfile) | `-j4`, явный `MAKEOVERRIDES` | В [Makefile.in](https://github.com/gcc-mirror/gcc/blob/releases/gcc-4.7.4/gcc/Makefile.in#L3962) есть присваивание для `build/genautomata`. Сокращённый опыт ниже |
+| [16. musl 1.2.5](../../nell/bootstrap/16-bs-musl-1.2.5-gcc/03_bin.Dockerfile) | `-j4 CROSS_COMPILE=`, затем `-j1` для библиотек и заголовков | № 16 проверяет барьер зависимостей. Воздействие № 10 и 56 на полную musl не проверено |
+| [17. GCC 9.5.0](../../nell/bootstrap/17-bs-gcc-9.5.0/03_bin.Dockerfile) | `-j8`, `all-gcc all-target-libgcc all-target-libstdc++-v3` | [Присваивание для генератора](https://github.com/gcc-mirror/gcc/blob/releases/gcc-9.5.0/gcc/Makefile.in#L2815) имеет ту же форму. № 59 подтвердил раскрытие основы имени `avx_savms64.o` |
+| [18. GCC 15.2.0](../../nell/bootstrap/18-bs-gcc-15.2.0/03_bin.Dockerfile) | `-j8 all-host all-target`, установка через `installdirs install-host install-target` с `-j1` | Проверены [однострочный eval](https://github.com/gcc-mirror/gcc/blob/releases/gcc-15.2.0/gcc/Makefile.in#L2028) и [переменная цели](https://github.com/gcc-mirror/gcc/blob/releases/gcc-15.2.0/gcc/Makefile.in#L3318) в сокращённом опыте. № 20 не проверяет все уровни передачи `MAKEOVERRIDES` |
 
 #### GCC. Наследование и однострочный eval
 
@@ -714,5 +714,5 @@ Make и 19 из 19 в отдельном chroot без `/bin/sh`.
 - [ ] Подтвердить стабильность сборки Binutils 2.30 по результатам
   обоих проходов Kaniko и зафиксировать их в плане.
 
-Полные сборки профилей 04–17, испытание всей тестовой коллекции GNU Make
+Полные сборки профилей 04–09 и 11–18, испытание всей тестовой коллекции GNU Make
 и сквозная проверка воспроизводимости в этом исследовании не проводились.

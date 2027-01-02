@@ -10,7 +10,7 @@
 ## Цель и результат
 
 Получить статические GCC и G++ для сборки программ на Linux x86_64 с musl.
-Профиль 17 выпускает только установку GCC. В образ `bootstrap-1` входят
+Профиль 18 выпускает только установку GCC. В образ `bootstrap-1` входят
 GNU Binutils, заголовки, стартовые объекты,
 статические библиотеки musl и установленный GCC. Ранние компиляторы,
 оболочки и вспомогательные программы остаются в промежуточных образах.
@@ -60,7 +60,7 @@ NELL определяет зависимости по ссылкам на обр
 При переносе на x86_64 генератор кода TinyCC, стартовые
 объекты и библиотека C должны соблюдать один ABI.
 
-Первые две цифры имени задают один из допустимых порядков сборки от 01 до 17. Для GCC, musl
+Первые две цифры имени задают один из допустимых порядков сборки от 01 до 18. Для GCC, musl
 и TinyCC в имени указана версия, поскольку у них несколько профилей.
 Две сборки TinyCC 0.9.27 различаются библиотекой C. Вариант с Mes обеспечивает
 компиляцию musl и индексацию слабых символов в её архиве. Вариант с musl
@@ -95,7 +95,7 @@ Mes профиля 03 в `/src/mes` и применяет патчи к отде
 и применяет `debian/patches/_mes.patch`. При включённом кеше слоёв изменение
 этого патча не затрагивает входы сборки компилятора. Штатная команда
 Kaniko в `mk/core.mk` запускается без `--cache`.
-Профили 05–09, 11, 14, 16 и 17 применяют unified diff через `/tools/patch`
+Профили 05–09, 12, 15, 17 и 18 применяют unified diff через `/tools/patch`
 из профиля 03.
 Интерпретатор и обработчик патчей доступны в `/tools` на время сборки.
 
@@ -194,15 +194,16 @@ Makefile libgcc добавляет `-g` после пользовательск�
 | [07-bs-musl-1.2.5-tcc](../../nell/bootstrap/07-bs-musl-1.2.5-tcc/03_bin.Dockerfile) | `1.2.5` | [Промежуточная библиотека musl для TinyCC](../../nell/bootstrap/07-bs-musl-1.2.5-tcc/ADR.md) | `03-bs-scheme-tools`, `06-bs-tcc-0.9.27-mes` |
 | [08-bs-tcc-0.9.27-musl](../../nell/bootstrap/08-bs-tcc-0.9.27-musl/03_bin.Dockerfile) | `0.9.27` | [Сборка TinyCC с musl за один проход](../../nell/bootstrap/08-bs-tcc-0.9.27-musl/ADR.md) | `03-bs-scheme-tools`, `06-bs-tcc-0.9.27-mes`, `07-bs-musl-1.2.5-tcc` |
 | [09-bs-busybox](../../nell/bootstrap/09-bs-busybox/03_bin.Dockerfile) | `1.36.1` | [Первая оболочка и утилиты для сборки GCC](../../nell/bootstrap/09-bs-busybox/ADR.md) | `03-bs-scheme-tools`, `08-bs-tcc-0.9.27-musl` |
-| [10-bs-binutils](../../nell/bootstrap/10-bs-binutils/03_bin.Dockerfile) | `2.47` | [Ассемблер и компоновщик GNU для GCC](../../nell/bootstrap/10-bs-binutils/ADR.md) | `03-bs-scheme-tools`, `09-bs-busybox` |
-| [11-bs-gmp](../../nell/bootstrap/11-bs-gmp/03_bin.Dockerfile) | `6.2.1` | [Целочисленная арифметика для GCC и MPFR](../../nell/bootstrap/11-bs-gmp/ADR.md) | `03-bs-scheme-tools`, `09-bs-busybox` |
-| [12-bs-mpfr](../../nell/bootstrap/12-bs-mpfr/03_bin.Dockerfile) | `4.1.0` | [Вещественная арифметика для GCC и MPC](../../nell/bootstrap/12-bs-mpfr/ADR.md) | `03-bs-scheme-tools`, `11-bs-gmp` |
-| [13-bs-mpc](../../nell/bootstrap/13-bs-mpc/03_bin.Dockerfile) | `1.2.1` | [Комплексная арифметика для GCC](../../nell/bootstrap/13-bs-mpc/ADR.md) | `03-bs-scheme-tools`, `12-bs-mpfr` |
-| [14-bs-gcc-4.7.4](../../nell/bootstrap/14-bs-gcc-4.7.4/03_bin.Dockerfile) | `4.7.4` | [Первый G++ с помощью компилятора C](../../nell/bootstrap/14-bs-gcc-4.7.4/ADR.md) | `03-bs-scheme-tools`, `05-bs-tcc-0.9.26`, `10-bs-binutils`, `13-bs-mpc` |
-| [15-bs-musl-1.2.5-gcc](../../nell/bootstrap/15-bs-musl-1.2.5-gcc/03_bin.Dockerfile) | `1.2.5` | [Полная статическая musl для конечного компилятора](../../nell/bootstrap/15-bs-musl-1.2.5-gcc/ADR.md) | `03-bs-scheme-tools`, `07-bs-musl-1.2.5-tcc`, `14-bs-gcc-4.7.4` |
-| [16-bs-gcc-9.5.0](../../nell/bootstrap/16-bs-gcc-9.5.0/03_bin.Dockerfile) | `9.5.0` | [Переход к C++14 для сборки GCC 15](../../nell/bootstrap/16-bs-gcc-9.5.0/ADR.md) | `03-bs-scheme-tools`, `14-bs-gcc-4.7.4`, `15-bs-musl-1.2.5-gcc` |
-| [17-bs-gcc-15.2.0](../../nell/bootstrap/17-bs-gcc-15.2.0/03_bin.Dockerfile) | `15.2.0` | [Итоговый GCC и G++ для Linux x86_64 с musl](../../nell/bootstrap/17-bs-gcc-15.2.0/ADR.md) | `03-bs-scheme-tools`, `16-bs-gcc-9.5.0` |
-| [bootstrap-1](../../nell/distro/bootstrap-1/03_bin.Dockerfile) | `1.0` | [Начальный набор инструментов дистрибутива](../../nell/distro/bootstrap-1/ADR.md) | `10-bs-binutils`, `15-bs-musl-1.2.5-gcc`, `17-bs-gcc-15.2.0` |
+| [10-bs-make](../../nell/bootstrap/10-bs-make/03_bin.Dockerfile) | `4.4.1` | [GNU Make для сборки GCC](../../nell/bootstrap/10-bs-make/ADR.md) | `09-bs-busybox` |
+| [11-bs-binutils](../../nell/bootstrap/11-bs-binutils/03_bin.Dockerfile) | `2.47` | [Ассемблер и компоновщик GNU для GCC](../../nell/bootstrap/11-bs-binutils/ADR.md) | `03-bs-scheme-tools`, `09-bs-busybox` |
+| [12-bs-gmp](../../nell/bootstrap/12-bs-gmp/03_bin.Dockerfile) | `6.2.1` | [Целочисленная арифметика для GCC и MPFR](../../nell/bootstrap/12-bs-gmp/ADR.md) | `03-bs-scheme-tools`, `09-bs-busybox` |
+| [13-bs-mpfr](../../nell/bootstrap/13-bs-mpfr/03_bin.Dockerfile) | `4.1.0` | [Вещественная арифметика для GCC и MPC](../../nell/bootstrap/13-bs-mpfr/ADR.md) | `03-bs-scheme-tools`, `12-bs-gmp` |
+| [14-bs-mpc](../../nell/bootstrap/14-bs-mpc/03_bin.Dockerfile) | `1.2.1` | [Комплексная арифметика для GCC](../../nell/bootstrap/14-bs-mpc/ADR.md) | `03-bs-scheme-tools`, `13-bs-mpfr` |
+| [15-bs-gcc-4.7.4](../../nell/bootstrap/15-bs-gcc-4.7.4/03_bin.Dockerfile) | `4.7.4` | [Первый G++ с помощью компилятора C](../../nell/bootstrap/15-bs-gcc-4.7.4/ADR.md) | `03-bs-scheme-tools`, `05-bs-tcc-0.9.26`, `10-bs-make`, `11-bs-binutils`, `14-bs-mpc` |
+| [16-bs-musl-1.2.5-gcc](../../nell/bootstrap/16-bs-musl-1.2.5-gcc/03_bin.Dockerfile) | `1.2.5` | [Полная статическая musl для конечного компилятора](../../nell/bootstrap/16-bs-musl-1.2.5-gcc/ADR.md) | `03-bs-scheme-tools`, `07-bs-musl-1.2.5-tcc`, `15-bs-gcc-4.7.4` |
+| [17-bs-gcc-9.5.0](../../nell/bootstrap/17-bs-gcc-9.5.0/03_bin.Dockerfile) | `9.5.0` | [Переход к C++14 для сборки GCC 15](../../nell/bootstrap/17-bs-gcc-9.5.0/ADR.md) | `03-bs-scheme-tools`, `10-bs-make`, `15-bs-gcc-4.7.4`, `16-bs-musl-1.2.5-gcc` |
+| [18-bs-gcc-15.2.0](../../nell/bootstrap/18-bs-gcc-15.2.0/03_bin.Dockerfile) | `15.2.0` | [Итоговый GCC и G++ для Linux x86_64 с musl](../../nell/bootstrap/18-bs-gcc-15.2.0/ADR.md) | `03-bs-scheme-tools`, `10-bs-make`, `17-bs-gcc-9.5.0` |
+| [bootstrap-1](../../nell/distro/bootstrap-1/03_bin.Dockerfile) | `1.0` | [Начальный набор инструментов дистрибутива](../../nell/distro/bootstrap-1/ADR.md) | `11-bs-binutils`, `16-bs-musl-1.2.5-gcc`, `18-bs-gcc-15.2.0` |
 
 ## Проверка
 
@@ -210,7 +211,7 @@ Makefile libgcc добавляет `-g` после пользовательск�
 
 | Проверка | Ожидаемый результат | Фактический результат |
 | --- | --- | --- |
-| Регистрация в Makefile и разрешение зависимостей | Доступны все профили с согласованными версиями | После переноса инструментов в профиль 03 число прямых связей сократилось с 38 до 36. Для всех 17 целей выполнен `make resolve-deps`, прямые зависимости сверены с таблицей. У `17-bs-gcc-15.2.0` осталось 16 предшественников. |
+| Регистрация в Makefile и разрешение зависимостей | Сохранить версии и порядок сборки при перенумерации | Для всех 22 профилей и `bootstrap-1` вывод `make resolve-deps` совпал с исходным после замены имён. У `18-bs-gcc-15.2.0` 17 предшественников. |
 | Пересборка Mes в профиле 03 | Применить пять патчей и сохранить результат сборки | В chroot первый Mes выполнил [Makefile](../../nell/bootstrap/03-bs-scheme-tools/build/Makefile) через Scheme Make. Три установленные копии совпали побайтово с прежним результатом сборки через M2-Planet. |
 | Исходники Mes для TinyCC | Сохранить исправления при подготовке Mes libc | На отдельных копиях исходников применены оба патча профиля 05. Scheme Make выполнил `libc.mk`, исправленный `setenv.c` вошёл в `unified-libc.c`. Полная сборка профиля 05 после переноса не проверялась. |
 | Stage0 в chroot x86_64 | Собрать инструменты Stage0 из одного исходного образа | Число команд сборки сокращено с 56 до 38. Полученный `mes-m2` побайтно совпал с прежним. В следующие профили передаются девять программ. |
@@ -260,7 +261,7 @@ Makefile libgcc добавляет `-g` после пользовательск�
 ## Состояние работ
 
 Автор MR подтвердил успешную сборку цепочки до GCC 15.2.0. После этого
-артефакты профилей 10, 15 и 17 объединены в отдельном профиле
+артефакты профилей 11, 16 и 18 объединены в отдельном профиле
 [bootstrap-1](../../nell/distro/bootstrap-1/ADR.md). Повторный прогон после
 разделения и сравнение двух независимых сборок Kaniko не подтверждены.
 Непроверенные пункты сохранены без отметки о выполнении.

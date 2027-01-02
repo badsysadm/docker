@@ -14,9 +14,9 @@ FROM ${REGISTRY}/src/bootstrap/${NAME}:${VERSION} AS src_image
 FROM ${REGISTRY}/bin/bootstrap/21-bs-python:${PYTHON_VERSION} AS python
 FROM ${REGISTRY}/bin/bootstrap/20-bs-gawk:${GAWK_VERSION} AS gawk
 FROM ${REGISTRY}/bin/bootstrap/19-bs-bison:${BISON_VERSION} AS bison
-FROM ${REGISTRY}/bin/bootstrap/17-bs-gcc-${GCC_VERSION}:${GCC_VERSION} AS compiler
-FROM ${REGISTRY}/bin/bootstrap/15-bs-musl-${MUSL_VERSION}-gcc:${MUSL_VERSION} AS libc
-FROM ${REGISTRY}/bin/bootstrap/10-bs-binutils:${BINUTILS_VERSION} AS binutils
+FROM ${REGISTRY}/bin/bootstrap/18-bs-gcc-${GCC_VERSION}:${GCC_VERSION} AS compiler
+FROM ${REGISTRY}/bin/bootstrap/16-bs-musl-${MUSL_VERSION}-gcc:${MUSL_VERSION} AS libc
+FROM ${REGISTRY}/bin/bootstrap/11-bs-binutils:${BINUTILS_VERSION} AS binutils
 FROM ${REGISTRY}/bin/bootstrap/09-bs-busybox:${BUSYBOX_VERSION} AS busybox
 FROM ${REGISTRY}/bin/bootstrap/03-bs-scheme-tools:${SCHEME_TOOLS_VERSION} AS scheme
 FROM scratch AS build

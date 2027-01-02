@@ -111,7 +111,7 @@ GNU_MAKE=/usr/bin/make sh all-zlib.sh "$BINUTILS" "$ROOT" /tools/make
 ```
 
 `BINUTILS` — каталог настроенных в дереве исходников Binutils с готовыми
-`Makefile` и `zlib/Makefile`. `ROOT` — корень среды профиля 10 с TinyCC и
+`Makefile` и `zlib/Makefile`. `ROOT` — корень среды профиля 11 с TinyCC и
 заголовками. В копиях дерева собираются `all` из `zlib/` и `all-zlib` из корня.
 Архивы Scheme Make при `-j1` и `-j4` сравниваются побайтно с GNU Make при `-j1`.
 
