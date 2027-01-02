@@ -15,6 +15,7 @@
 (define overrides '())
 (define dry-run #f)
 (define silent #f)
+(define no-print-directory #f)
 (define shell? (equal? (getenv "CONFIG_SHELL") "/bin/sh"))
 
 (define jobs 1)
@@ -103,6 +104,7 @@
         (set! jobs-option? #t)
         (set! jobs (job-count (substring arg 2)))
         (options rest))
+       ((equal? arg "--no-print-directory") (set! no-print-directory #t) (options rest))
        ((equal? arg "-n") (set! dry-run #t) (options rest))
        ((equal? arg "-s") (set! silent #t) (options rest))
        ((string-prefix? "-" arg) (fail "Неизвестный параметр " arg))
@@ -146,7 +148,8 @@
 (constant "MAKECMDGOALS" (string-join (reverse goals) " "))
 (constant "SHELL" "/bin/sh")
 (define short-flags (string-append (if dry-run "n" "") (if silent "s" "")))
-(constant "MAKEFLAGS" short-flags)
+(define directory-flag (if no-print-directory " --no-print-directory" ""))
+(constant "MAKEFLAGS" (string-append short-flags directory-flag))
 (constant "MAKELEVEL" level)
 (when shell? (constant "CURDIR" (capture "pwd")))
 (unless (hash-ref variables "MAKEOVERRIDES")
@@ -157,12 +160,14 @@
            (args (cond ((eq? (car var) 'command) (words (cdr var)))
                        ((equal? (cdr var) "") '())
                        (else (reverse overrides)))))
-      (setenv "MES_MAKE_ARGS" (string-join args "\n"))
+      (setenv "MES_MAKE_ARGS"
+              (string-join (if no-print-directory (cons "--no-print-directory" args) args) "\n"))
       ;; Внутренний пул Mes не выдаём за jobserver GNU Make.
       (constant "MAKEFLAGS"
                 (string-append short-flags
                                (if (or jobs-option? inherited-jobs)
                                    (string-append " -j" (number->string jobs)) "")
+                               directory-flag
                                (if (equal? (cdr var) "") ""
                                    (string-append " -- " (cdr var))))))
     (setenv "MAKELEVEL" (number->string (+ 1 (string->number level)))))

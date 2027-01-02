@@ -25,11 +25,3 @@ COPY --from=src_image /src/ /src/
 COPY --from=scheme /target/tools/ /tools/
 ENV MES_PREFIX=/tools GUILE_LOAD_PATH=/tools/mes/module:/tools/module
 ENV MES_ARENA=16000000 MES_MAX_STRING=2097152
-ENV PATH=/tools:/usr/bin:/bin
-ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
-WORKDIR /tmp
-COPY build/ /src/bootstrap/
-COPY debian/patches/ /src/patches/
-WORKDIR /src/pkg
-RUN /tools/patch /src/patches/_build.patch
-RUN sh /src/bootstrap/headers.sh

@@ -407,7 +407,7 @@
                            (< (pos s #\:) (pos s #\;))
                            (not (and (pos s #\=) (<= (pos s #\=) (+ (pos s #\:) 1))))))))
               (set! prefix (if recipe-line? (string-append s "\n")
-                               (string-append (string-drop-right s 1) " "))))
+                               (string-append (string-trim-right (string-drop-right s 1)) " "))))
             (begin (set! prefix "") (parse s)))))
     (split-lines text #\newline physical)
     (set! cached #f)

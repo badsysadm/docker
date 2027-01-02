@@ -249,23 +249,28 @@
  else
    # Found it, now check the version.
    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking version of $MAKE" >&5
-@@ -5650,7 +5665,9 @@
+@@ -5650,7 +5665,10 @@
    test -n "$AWK" && break
  done
  
 -if test -z "$AWK"; then
-+if test "$AWK" = awk && awk 'BEGIN { exit (xor(1,3) != 2) }'; then
++if test "$AWK" = awk && "$AWK" 'BEGIN { exit (xor(1,3) != 2) }' &&
++   "$AWK" -f /src/bootstrap/asorti.awk -f "$srcdir/scripts/versionlist.awk" /dev/null >/dev/null; then
 +  ac_verc_fail=no
 +elif test -z "$AWK"; then
    ac_verc_fail=yes
  else
    # Found it, now check the version.
-@@ -5907,7 +5924,9 @@
+@@ -5907,7 +5925,13 @@
    test -n "$PYTHON_PROG" && break
  done
  
 -if test -z "$PYTHON_PROG"; then
-+if test -f /src/bootstrap/const.awk && test -f /src/bootstrap/translit.awk; then
++if test "$AWK" = awk &&
++   "$AWK" -f /src/bootstrap/const.awk "$srcdir/csu/sem_t-align.sym" > conftest.c &&
++   grep -q 'GLIBC_CONST SEM_T_ALIGN' conftest.c &&
++   "$AWK" -f /src/bootstrap/translit.awk "$srcdir/locale/C-translit.h.in" > conftest.h &&
++   grep -q 'translit_to_tbl' conftest.h; then
 +  ac_verc_fail=no
 +elif test -z "$PYTHON_PROG"; then
    ac_verc_fail=yes
