@@ -2,9 +2,13 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=bash
 ARG VERSION=5.3
 
-FROM ${REGISTRY}/dep/usr/${NAME}:${VERSION} AS build
+FROM ${REGISTRY}/dep/usr/${NAME}:${VERSION} AS dep_image
+FROM ${REGISTRY}/distro/build:latest AS build
 
+COPY --from=dep_image /src/ /src/
 WORKDIR /src/bash
+
+RUN touch configure y.tab.c
 
 RUN ./configure \
     --prefix=/usr \
@@ -21,7 +25,7 @@ RUN ./configure \
     CC="gcc -static" \
     LDFLAGS="-static"
 RUN make -j$(nproc)
-RUN make install DESTDIR=/src/target
+RUN make install DESTDIR=/src/target INFOFILES=
 
 RUN rm -rf \
     /src/target/usr/share/doc \

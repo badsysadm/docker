@@ -138,7 +138,7 @@ fi"
             ((equal? (car parts) "..") (loop (cdr parts) (if (pair? out) (cdr out) out)))
             (else (loop (cdr parts) (cons (car parts) out)))))))
 
-(define (function name args env)
+(define (function name args env body)
   (define (ex x) (expand-text x env))
   (define (arg n) (if (< n (length args)) (ex (list-ref args n)) ""))
   (define (truth s) (not (equal? "" (string-trim-both s))))
@@ -226,10 +226,14 @@ fi"
             (loop (cdr lst) (+ n 1) (acons (number->string n) (car lst) bindings))))))
    ((equal? name "patsubst") (substitute (arg 0) (arg 1) (arg 2)))
    ((equal? name "subst")
-    (let ((from (arg 0)) (to (arg 1)))
-      (let loop ((s (arg 2)))
-        (let ((i (and (truth from) (string-contains s from))))
-          (if i (string-append (substring s 0 i) to (loop (substring s (+ i (string-length from))))) s)))))
+    ;; В rpath-link glibc заменяет одиночный пробел на двоеточие.
+    (let ((from (arg 0)) (to (arg 1)) (text (arg 2)))
+      (if (equal? from "") (string-append text to)
+          (let loop ((s text) (out '()))
+            (let ((i (string-contains s from)))
+              (if i (loop (substring s (+ i (string-length from)))
+                          (cons to (cons (substring s 0 i) out)))
+                  (apply string-append (reverse (cons s out)))))))))
    ((equal? name "findstring") (if (string-contains (arg 1) (arg 0)) (arg 0) ""))
    ((member name '("filter" "filter-out"))
     (let ((exact (make-hash-table 257)) (patterns '()) (out (equal? name "filter-out")))
@@ -277,7 +281,8 @@ fi"
     (let ((port (if (equal? name "info") (current-output-port) (current-error-port))))
       (display (arg 0) port) (newline port) ""))
    ((equal? name "error") (fail "Ошибка Makefile " (arg 0)))
-   (else (fail "Неизвестная функция " name))))
+   ;; Если первое слово не является функцией, всё выражение — имя переменной.
+   (else (lookup (ex body) env))))
 
 (define (arguments s)
   (let loop ((i 0) (start 0) (out '()))
@@ -304,7 +309,7 @@ fi"
         (function name (if (and limit (> (length args) limit))
                            (append (list-head args (- limit 1))
                                    (list (join-items (list-tail args (- limit 1)) ",")))
-                           args) env)))
+                           args) env body)))
      (else
       (let* ((name (expand-text body env)) (split (cut name #\:))
              (subst (and split (cut (cdr split) #\=))))

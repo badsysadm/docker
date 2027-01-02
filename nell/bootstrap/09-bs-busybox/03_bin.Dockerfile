@@ -4,6 +4,8 @@ ARG VERSION=1.36.1
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 ENV PATH=/usr/bin TMPDIR=/tmp LC_ALL=C KCONFIG_NOTIMESTAMP=1
+ENV MES_PREFIX=/tools GUILE_LOAD_PATH=/tools/mes/module:/tools/module
+ENV MES_ARENA=16000000 MES_MAX_STRING=2097152
 WORKDIR /src/pkg
 COPY debian/patches/ /src/patches/
 COPY src/generate.c /src/generate.c

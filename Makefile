@@ -1,6 +1,7 @@
 REGISTRY ?= oci.badsysadm.local:80
 AUTHORS ?= Egor Artemov <me@badsysadm.com>
-KANIKO_IMAGE ?= $(REGISTRY)/system/kaniko:v1.25.16-slim
+KANIKO_VERSION ?= v1.25.16-slim
+KANIKO_IMAGE ?= $(REGISTRY)/system/kaniko:$(KANIKO_VERSION)
 SKOPEO_CMD := skopeo copy --dest-tls-verify=false oci:.build/rootfs/kaniko/oci
 
 FORCE:
@@ -15,7 +16,7 @@ checksec: version ?= 3.2.0
 binary-security-check: version ?= 1.3.1
 fsverity-utils: version ?= 1.7
 
-debootstrap git m4 make autoconf automake ninja bison meson flex gettext patch libtool cmake devscripts debhelper equivs quilt lintian dpkg-cvecheck: section = dev
+debootstrap git m4 make autoconf automake ninja bison meson flex gettext patch libtool cmake gcc devscripts debhelper equivs quilt lintian dpkg-cvecheck: section = dev
 debootstrap: version ?= 1.0.145
 git: version ?= 2.56.1
 m4: version ?= 1.4.21
@@ -30,6 +31,7 @@ gettext: version ?= 1.0
 patch: version ?= 2.8.1
 libtool: version ?= 2.6.2
 cmake: version ?= 4.5.1
+gcc: version ?= 16.2.0
 devscripts: version ?= 2.26.13
 debhelper: version ?= 14.5
 equivs: version ?= 2.3.3
@@ -53,7 +55,7 @@ dbus: version ?= 1.16.2
 shadow: version ?= 4.20.3
 chrony: version ?= 4.9
 
-libnftnl libmnl libgpg-error libgcrypt libassuan libksba npth libnfnetlink libnetfilter-log libnetfilter-queue liblz4 libxxhash libmaxminddb libbpf libcap-ng libnet libjansson libyaml libpcre2 libssh2 nghttp2 bzip2 libmd ncurses glib zlib libunwind: section = lib
+libnftnl libmnl libgpg-error libgcrypt libassuan libksba npth libnfnetlink libnetfilter-log libnetfilter-queue liblz4 libxxhash libmaxminddb libbpf libcap-ng libnet libjansson libyaml libxml2 libpcre2 libssh2 nghttp2 bzip2 libmd ncurses readline glib zlib libunwind: section = lib
 libnftnl: version ?= 1.3.2
 libmnl: version ?= 1.0.5
 libgpg-error: version ?= 1.61
@@ -72,12 +74,14 @@ libcap-ng: version ?= 0.8.5
 libnet: version ?= 1.3
 libjansson: version ?= 2.14.1
 libyaml: version ?= 0.2.5
+libxml2: version ?= 2.15.4
 libpcre2: version ?= 10.49
 libssh2: version ?= 1.11.1
 nghttp2: version ?= 1.71.0
 bzip2: version ?= 1.0.8
 libmd: version ?= 1.3.0
 ncurses: version ?= 6.6
+readline: version ?= 8.3.6
 glib: version ?= 2.91.0
 zlib: version ?= 1.3.1
 libunwind: version ?= 1.8.3
@@ -167,10 +171,10 @@ buildbot: version ?= 4.3.0
 01-bs-stage0 02-bs-mes 03-bs-scheme-tools: section = bootstrap
 04-bs-mescc 05-bs-tcc-0.9.26: section = bootstrap
 06-bs-tcc-0.9.27-mes 07-bs-musl-1.2.5-tcc 08-bs-tcc-0.9.27-musl: section = bootstrap
-09-bs-busybox 10-bs-binutils 11-bs-gmp: section = bootstrap
-12-bs-mpfr 13-bs-mpc 14-bs-gcc-4.7.4: section = bootstrap
-15-bs-musl-1.2.5-gcc 16-bs-gcc-9.5.0 17-bs-gcc-15.2.0: section = bootstrap
-19-bs-bison 20-bs-binutils: section = bootstrap
+09-bs-busybox 10-bs-make 11-bs-binutils 12-bs-gmp: section = bootstrap
+13-bs-mpfr 14-bs-mpc 15-bs-flex 16-bs-gcc-4.7.4: section = bootstrap
+17-bs-musl-1.2.5-gcc 18-bs-gcc-9.5.0 19-bs-gcc-15.2.0: section = bootstrap
+20-bs-bison 21-bs-gawk 22-bs-python 23-bs-glibc 24-bs-gcc-glibc: section = bootstrap
 
 01-bs-stage0: version ?= 1.0
 02-bs-mes: version ?= 0.28
@@ -181,19 +185,24 @@ buildbot: version ?= 4.3.0
 07-bs-musl-1.2.5-tcc: version ?= 1.2.5
 08-bs-tcc-0.9.27-musl: version ?= 0.9.27
 09-bs-busybox: version ?= 1.36.1
-10-bs-binutils: version ?= 2.30
-11-bs-gmp: version ?= 6.2.1
-12-bs-mpfr: version ?= 4.1.0
-13-bs-mpc: version ?= 1.2.1
-14-bs-gcc-4.7.4: version ?= 4.7.4
-15-bs-musl-1.2.5-gcc: version ?= 1.2.5
-16-bs-gcc-9.5.0: version ?= 9.5.0
-17-bs-gcc-15.2.0: version ?= 15.2.0
-19-bs-bison: version ?= 3.8.2
-20-bs-binutils: version ?= 2.47
+10-bs-make: version ?= 4.4.1
+11-bs-binutils: version ?= 2.47
+12-bs-gmp: version ?= 6.2.1
+13-bs-mpfr: version ?= 4.1.0
+14-bs-mpc: version ?= 1.2.1
+15-bs-flex: version ?= 2.6.4
+16-bs-gcc-4.7.4: version ?= 4.7.4
+17-bs-musl-1.2.5-gcc: version ?= 1.2.5
+18-bs-gcc-9.5.0: version ?= 9.5.0
+19-bs-gcc-15.2.0: version ?= 15.2.0
+20-bs-bison: version ?= 3.8.2
+21-bs-gawk: version ?= 5.4.1
+22-bs-python: version ?= 3.11.17
+23-bs-glibc: version ?= 2.44
+24-bs-gcc-glibc: version ?= 15.2.0
 
-bootstrap-1: section = distro
-bootstrap-1: version ?= 1.0
+bootstrap-1 bootstrap-2: section = distro
+bootstrap-1 bootstrap-2: version ?= 1.0
 
 include mk/core.mk
 include mk/bs.mk

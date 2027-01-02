@@ -1,0 +1,11 @@
+--- a/gas/config/tc-i386.c
++++ b/gas/config/tc-i386.c
+@@ -10073,7 +10073,7 @@
+       i.tm.opcode_modifier.vexw = VEXWIG;
+     }
+ 
+-  switch (found_reverse_match)
++  switch ((int) found_reverse_match)
+     {
+     case 0:
+       break;

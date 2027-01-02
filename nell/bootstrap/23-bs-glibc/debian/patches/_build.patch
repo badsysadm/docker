@@ -1,0 +1,24 @@
+--- a/sysdeps/unix/make-syscalls.sh
++++ b/sysdeps/unix/make-syscalls.sh
+@@ -191,6 +191,10 @@
+   ulong_count=0
+-  for U in $(echo $args | sed -e "s/.*:/:/" | grep -ob U)
+-  do
+-    ulong_count=$(expr $ulong_count + 1)
+-    ulong_arg=$(echo $U | sed -e "s/:U//")
++  signature=${args##*:}
++  ulong_arg=0
++  while test -n "$signature"; do
++    ulong_arg=$((ulong_arg + 1))
++    arg=${signature%"${signature#?}"}
++    signature=${signature#?}
++    test "$arg" = U || continue
++    ulong_count=$((ulong_count + 1))
+     case $ulong_count in
+--- a/sysdeps/x86/configure
++++ b/sysdeps/x86/configure
+@@ -67,3 +67,3 @@
+   test $ac_status = 0; }; }; then
+-  count=`LC_ALL=C $READELF -n conftest | grep NT_GNU_PROPERTY_TYPE_0 | wc -l`
++  count=`LC_ALL=C $READELF -n conftest | grep -c NT_GNU_PROPERTY_TYPE_0`
+   if test "$count" -eq 1; then

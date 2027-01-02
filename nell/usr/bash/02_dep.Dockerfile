@@ -3,10 +3,5 @@ ARG NAME=bash
 ARG VERSION=5.3
 
 FROM ${REGISTRY}/src/usr/${NAME}:${VERSION} AS src_image
-FROM ${REGISTRY}/get/dep:latest AS build
-
-COPY debian ./debian/
-RUN apt-get -qq update
-RUN mk-build-deps --install --remove --tool 'apt-get -y -qq -o Dpkg::Options::="--force-confnew"' debian/control
-
+FROM scratch AS build
 COPY --from=src_image /src/ /src/

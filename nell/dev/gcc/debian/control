@@ -1,0 +1,23 @@
+Source: gcc
+Section: dev
+Maintainer: ${nell:Authors}
+Build-Depends:
+ debhelper-compat (= 13),
+ build-essential,
+ bison,
+ flex,
+ gawk,
+ libgmp-dev,
+ libisl-dev,
+ libmpc-dev,
+ libmpfr-dev,
+ linux-libc-dev,
+ perl,
+ python3,
+ texinfo
+
+Package: gcc
+Architecture: amd64
+Static-Built-Using: gmp, mpfr4, mpclib3, isl, glibc (= 2.44), zlib (= 1.3.1), zstd (= 1.6.0)
+Depends: ${shlibs:Depends}, binutils
+Description: GNU compilers and language runtime libraries

@@ -2,15 +2,24 @@
 
 Сборка модулей из исходников выполняется через Kaniko. Основные модули находятся в `nell/`.
 
-## Образ Kaniko
+## Подготовка локального реестра Zot
 
-Для сборки нужен Kaniko Slim без встроенной оболочки. Перед первым запуском
-скопируйте образ Kaniko Build для Linux x86_64 в локальный реестр.
+Перед первой сборкой выполните команду в корне репозитория.
 
 ```bash
-skopeo --override-os linux --override-arch amd64 copy --dest-tls-verify=false \
-  docker://ghcr.io/kaniko-build/dist/chainguard-forks-kaniko/executor:v1.25.16-slim \
-  docker://oci.badsysadm.local:80/system/kaniko:v1.25.16-slim
+make bootstrap-prepare
+```
+
+Цель работает с пустым Zot. Она копирует для Linux amd64 Kaniko Slim из GHCR
+в `system/kaniko` и официальный Debian Trixie из Docker Hub в `distro/debian:trixie`.
+Затем Kaniko собирает [образ для получения исходников](get/source.Dockerfile)
+на базе Debian из Zot и публикует его как `get/source:latest`.
+По умолчанию используется `oci.badsysadm.local:80`. Для другого реестра
+передайте одинаковый `REGISTRY` при подготовке и при сборке.
+
+```bash
+make bootstrap-prepare REGISTRY=zot.example.org:5000
+make bootstrap-1-chain REGISTRY=zot.example.org:5000
 ```
 
 ## Структура модуля
@@ -64,6 +73,10 @@ make nftables version=1.1.8
 6. Только при успешном сравнении публикует результат в `bin/<section>/<module>:<version>` через `skopeo copy`.
 
 При различиях SHA-256 публикация не выполняется, а `make` завершается с ошибкой.
+
+Для начальной цепочки есть отдельная цель [`make bootstrap-1-chain`](nell/bootstrap/README.md).
+Она публикует каждый профиль после одного прохода без сравнения SHA-256.
+Команда `make bootstrap-1` сохраняет обычную проверку отдельного образа.
 
 ## Ручной дебаг
 

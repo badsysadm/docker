@@ -15,6 +15,8 @@
 (define overrides '())
 (define dry-run #f)
 (define silent #f)
+(define no-print-directory #f)
+(define no-builtin-rules #f)
 (define shell? (equal? (getenv "CONFIG_SHELL") "/bin/sh"))
 
 (define jobs 1)
@@ -103,6 +105,11 @@
         (set! jobs-option? #t)
         (set! jobs (job-count (substring arg 2)))
         (options rest))
+       ((equal? arg "--no-print-directory") (set! no-print-directory #t) (options rest))
+       ((member arg '("-r" "--no-builtin-rules"))
+        (set! no-builtin-rules #t)
+        (set! suffixes '())
+        (options rest))
        ((equal? arg "-n") (set! dry-run #t) (options rest))
        ((equal? arg "-s") (set! silent #t) (options rest))
        ((string-prefix? "-" arg) (fail "Неизвестный параметр " arg))
@@ -112,7 +119,7 @@
           (when (environment-name? (car entry)) (export-name (car entry)))
           (set! overrides (cons arg overrides)))
         (options rest))
-       (else (set! goals (cons arg goals)) (options rest))))))
+       (else (set! goals (cons (target-name arg) goals)) (options rest))))))
 
 (define (change-directory args prev)
   (cond
@@ -124,9 +131,22 @@
     (exit 0))
    (else (change-directory (cdr args) (cons (car args) prev)))))
 
-;; Отложить раскрытие CC до использования препроцессора.
-(unless (getenv "CPP")
-  (hash-set! variables "CPP" (cons 'default "$(CC) -E")))
+(define (builtin key value)
+  (unless (getenv key)
+    (hash-set! variables key (cons 'default value))))
+
+;; -r отключает встроенные правила, но сохраняет переменные команд.
+;; Раскрываем флаги и автоматические переменные в контексте цели.
+(builtin "CC" "cc")
+(builtin "CXX" "g++")
+(builtin "AR" "ar")
+(builtin "AS" "as")
+(builtin "LD" "ld")
+(builtin "CPP" "$(CC) -E")
+(builtin "LINK.o" "$(CC) $(LDFLAGS) $(TARGET_ARCH)")
+(builtin "COMPILE.c" "$(CC) $(CFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c")
+(builtin "COMPILE.S" "$(CC) $(ASFLAGS) $(CPPFLAGS) $(TARGET_MACH) -c")
+(builtin "OUTPUT_OPTION" "-o $@")
 
 (define inherited-jobs (getenv "MES_MAKE_JOBS"))
 (when inherited-jobs (set! jobs (job-count inherited-jobs)))
@@ -145,8 +165,10 @@
 (constant "MAKE" "make")
 (constant "MAKECMDGOALS" (string-join (reverse goals) " "))
 (constant "SHELL" "/bin/sh")
-(define short-flags (string-append (if dry-run "n" "") (if silent "s" "")))
-(constant "MAKEFLAGS" short-flags)
+(define short-flags
+  (string-append (if dry-run "n" "") (if no-builtin-rules "r" "") (if silent "s" "")))
+(define directory-flag (if no-print-directory " --no-print-directory" ""))
+(constant "MAKEFLAGS" (string-append short-flags directory-flag))
 (constant "MAKELEVEL" level)
 (when shell? (constant "CURDIR" (capture "pwd")))
 (unless (hash-ref variables "MAKEOVERRIDES")
@@ -157,12 +179,16 @@
            (args (cond ((eq? (car var) 'command) (words (cdr var)))
                        ((equal? (cdr var) "") '())
                        (else (reverse overrides)))))
-      (setenv "MES_MAKE_ARGS" (string-join args "\n"))
+      (setenv "MES_MAKE_ARGS"
+              (string-join (append (if no-builtin-rules '("-r") '())
+                                   (if no-print-directory '("--no-print-directory") '())
+                                   args) "\n"))
       ;; Внутренний пул Mes не выдаём за jobserver GNU Make.
       (constant "MAKEFLAGS"
                 (string-append short-flags
                                (if (or jobs-option? inherited-jobs)
                                    (string-append " -j" (number->string jobs)) "")
+                               directory-flag
                                (if (equal? (cdr var) "") ""
                                    (string-append " -- " (cdr var))))))
     (setenv "MAKELEVEL" (number->string (+ 1 (string->number level)))))
@@ -208,7 +234,7 @@
 (when (null? goals)
   (let ((names (words (lookup ".DEFAULT_GOAL" '()))))
     (unless (= (length names) 1) (fail "Ожидалась одна цель по умолчанию " names))
-    (set! default-goal (car names))))
+    (set! default-goal (target-name (car names)))))
 (for-each (lambda (goal) (build goal '()))
           (if (null? goals) (list default-goal) (reverse goals)))
 (when shell? (finish-jobs))
