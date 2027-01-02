@@ -5,10 +5,6 @@ ARG VERSION=16.2.0
 FROM ${REGISTRY}/dep/dev/${NAME}:${VERSION} AS build
 ARG SOURCE_DATE_EPOCH=0
 
-WORKDIR /src/gcc
-COPY debian/patches /src/patches/
-RUN patch -p1 < /src/patches/_ada-lib-info-source-date-epoch.patch
-
 WORKDIR /src/build
 
 RUN CFLAGS="-O2 -ffunction-sections -fdata-sections" \
@@ -38,7 +34,7 @@ RUN CFLAGS="-O2 -ffunction-sections -fdata-sections" \
         --enable-gnu-unique-object \
         --enable-cet=auto \
         --disable-libstdcxx-debug \
-        --enable-languages=c,c++,ada,go \
+        --enable-languages=c,c++,go \
         --disable-bootstrap \
         --disable-multiarch \
         --disable-multilib \
@@ -51,10 +47,8 @@ RUN CFLAGS="-O2 -ffunction-sections -fdata-sections" \
         --with-isl
 
 RUN make -j$(nproc) \
-        --eval='all-gnattools: private STAGE1_LDFLAGS += $(SYSROOT_CFLAGS_FOR_TARGET)' \
         --eval='all-gotools: private STAGE1_LDFLAGS += -static-libgo' \
         MULTILIB_OSDIRNAMES=m64=. \
-        GNATLIBCFLAGS="-O2 -fPIC" \
         GOCFLAGS_FOR_TARGET="-O2 -fPIC" \
         SELFTEST_TARGETS=
 RUN make install DESTDIR=/src/target SELFTEST_TARGETS=

@@ -7,7 +7,6 @@ Build-Depends:
  bison,
  flex,
  gawk,
- gnat,
  libgmp-dev,
  libisl-dev,
  libmpc-dev,
