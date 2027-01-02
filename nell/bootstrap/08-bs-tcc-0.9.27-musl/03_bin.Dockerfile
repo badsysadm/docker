@@ -5,6 +5,8 @@ ARG VERSION=0.9.27
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 ARG VERSION
 ENV PATH=/usr/bin TMPDIR=/tmp
+ENV MES_PREFIX=/tools GUILE_LOAD_PATH=/tools/mes/module:/tools/module
+ENV MES_ARENA=16000000 MES_MAX_STRING=2097152
 WORKDIR /src/pkg
 COPY debian/patches/ /src/patches/
 RUN ["/tools/patch", \

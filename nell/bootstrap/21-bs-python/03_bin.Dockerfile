@@ -4,6 +4,8 @@ ARG VERSION=3.11.17
 
 FROM ${REGISTRY}/dep/bootstrap/${NAME}:${VERSION} AS build
 ENV PATH=/tools:/usr/bin:/bin
+ENV MES_PREFIX=/tools GUILE_LOAD_PATH=/tools/mes/module:/tools/module
+ENV MES_ARENA=16000000 MES_MAX_STRING=2097152
 ENV LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 CONFIG_SHELL=/bin/sh
 ENV CC=gcc CFLAGS="-Os -g0 -ffunction-sections -fdata-sections" LDFLAGS="-static -Wl,--gc-sections -s"
 ENV MAKE=/tools/make M4=/tools/m4

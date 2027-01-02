@@ -11,5 +11,3 @@ FROM scratch AS build
 COPY --from=busybox /target/ /
 COPY --from=src_image /src/ /src/
 COPY --from=scheme /target/tools/ /tools/
-ENV MES_PREFIX=/tools GUILE_LOAD_PATH=/tools/mes/module:/tools/module
-ENV MES_ARENA=16000000 MES_MAX_STRING=2097152
