@@ -26,6 +26,9 @@ bootstrap-prepare:
 	skopeo --override-os linux --override-arch amd64 copy --dest-tls-verify=false \
 		docker://ghcr.io/kaniko-build/dist/chainguard-forks-kaniko/executor:$(KANIKO_VERSION) \
 		docker://$(KANIKO_IMAGE)
+	skopeo --override-os linux --override-arch amd64 copy --dest-tls-verify=false \
+		docker://docker.io/library/debian:trixie \
+		docker://$(REGISTRY)/distro/debian:trixie
 	$(MAKE) -j1 get/source.Dockerfile
 	$(SKOPEO_CMD) docker://$(REGISTRY)/get/source:latest
 

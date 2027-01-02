@@ -4,15 +4,15 @@
 
 ## Подготовка локального реестра Zot
 
-В реестре должен быть базовый образ `distro/debian:trixie`.
 Перед первой сборкой выполните команду в корне репозитория.
 
 ```bash
 make bootstrap-prepare
 ```
 
-Цель копирует Kaniko Slim для Linux amd64 из GHCR в `system/kaniko`,
-затем этим же Kaniko собирает [образ для получения исходников](get/source.Dockerfile)
+Цель работает с пустым Zot. Она копирует для Linux amd64 Kaniko Slim из GHCR
+в `system/kaniko` и официальный Debian Trixie из Docker Hub в `distro/debian:trixie`.
+Затем Kaniko собирает [образ для получения исходников](get/source.Dockerfile)
 на базе Debian из Zot и публикует его как `get/source:latest`.
 По умолчанию используется `oci.badsysadm.local:80`. Для другого реестра
 передайте одинаковый `REGISTRY` при подготовке и при сборке.
