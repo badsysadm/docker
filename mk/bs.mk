@@ -63,5 +63,11 @@ bootstrap-1-chain:
 	ensure_stage bin 03_bin
 
 .PHONY: bootstrap-2-chain
+bootstrap-2-chain: private SHELL := /bin/bash
+bootstrap-2-chain: private .SHELLFLAGS := -o pipefail -c
 bootstrap-2-chain:
+	$(MAKE) -s --no-print-directory resolve-deps package=bootstrap-2 | \
+	while read -r package release; do \
+		$(MAKE) -j1 "$$package" version="$$release" bootstrap_once=1 </dev/null || exit 1; \
+	done
 	$(MAKE) -j1 bootstrap-2 bootstrap_once=1
