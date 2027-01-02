@@ -13,4 +13,5 @@ LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
 LABEL org.opencontainers.image.description="GNU Findutils for the bootstrap-2 build trial"
 
-COPY --from=build /src/findutils/ /target/
+COPY --from=build /src/findutils/usr/bin/find /target/usr/bin/find
+COPY --from=build /src/findutils/usr/bin/xargs /target/usr/bin/xargs
