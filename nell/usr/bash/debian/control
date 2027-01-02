@@ -1,7 +1,7 @@
 Source: bash
 Section: usr
 Maintainer: ${nell:Authors}
-Build-Depends: debhelper-compat (= 13), build-essential, pkg-config
+Build-Depends: debhelper-compat (= 13), build-essential
 
 Package: bash
 Architecture: amd64
