@@ -22,8 +22,6 @@ RUN ./configure \
     --enable-year2038 \
     --disable-nls \
     --disable-rpath \
-    bash_cv_dev_fd=standard \
-    bash_cv_dev_stdin=present \
     CC="gcc -static" \
     LDFLAGS="-static"
 RUN make -j$(nproc)
