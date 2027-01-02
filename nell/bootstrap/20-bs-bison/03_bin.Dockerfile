@@ -13,7 +13,7 @@ WORKDIR /tmp
 WORKDIR /src/pkg
 RUN ./configure --build=x86_64-linux-musl --prefix=/usr --disable-nls --disable-dependency-tracking
 # GNU Make не передаёт -o через MAKEFLAGS вложенным вызовам.
-ENV MAKE="/tools/make -o aclocal.m4 -o configure -o Makefile.in -o lib/config.in.h"
+ENV MAKE="/tools/make -o aclocal.m4 -o configure -o Makefile.in -o lib/config.in.h -o doc/bison.info -o doc/bison.info.bak"
 RUN ${MAKE} -j4
 RUN ${MAKE} -j1 install DESTDIR=/src/target
 
