@@ -7,8 +7,8 @@ ARG BINUTILS_VERSION=2.47
 ARG MAKE_VERSION=4.4.1
 ARG BUSYBOX_VERSION=1.36.1
 
-FROM ${REGISTRY}/bin/bootstrap/23-bs-gcc-glibc:${GCC_VERSION} AS gcc
-FROM ${REGISTRY}/bin/bootstrap/22-bs-glibc:${GLIBC_VERSION} AS libc
+FROM ${REGISTRY}/bin/bootstrap/24-bs-gcc-glibc:${GCC_VERSION} AS gcc
+FROM ${REGISTRY}/bin/bootstrap/23-bs-glibc:${GLIBC_VERSION} AS libc
 FROM ${REGISTRY}/bin/bootstrap/11-bs-binutils:${BINUTILS_VERSION} AS binutils
 FROM ${REGISTRY}/bin/bootstrap/10-bs-make:${MAKE_VERSION} AS make
 FROM ${REGISTRY}/bin/bootstrap/09-bs-busybox:${BUSYBOX_VERSION} AS busybox

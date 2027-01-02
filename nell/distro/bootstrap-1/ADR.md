@@ -28,4 +28,4 @@ M4 и Patch можно собирать отдельно. Промежуточн
 
 - [Состав зависимостей](02_dep.Dockerfile)
 - [Сборка образа](03_bin.Dockerfile)
-- [Временный компилятор](../../bootstrap/23-bs-gcc-glibc/ADR.md)
+- [Временный компилятор](../../bootstrap/24-bs-gcc-glibc/ADR.md)
