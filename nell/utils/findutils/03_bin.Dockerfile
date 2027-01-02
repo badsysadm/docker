@@ -8,6 +8,9 @@ FROM ${REGISTRY}/distro/build:latest AS build
 COPY --from=dep /src/ /src/
 WORKDIR /src/findutils
 
+RUN touch aclocal.m4 configure config.h.in \
+    Makefile.in */Makefile.in */*/Makefile.in doc/stamp-*
+
 RUN ./configure \
     --prefix=/usr \
     --sysconfdir=/etc \
