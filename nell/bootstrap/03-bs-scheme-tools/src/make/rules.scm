@@ -60,9 +60,18 @@
 (define secondary? #f)
 (define recipe-prefix #\tab)
 
+;; В графе make ./foo и foo — одна цель. Внутренние компоненты пути сохраняем.
+(define (target-name name)
+  (if (string-prefix? "./" name)
+      (let loop ((i 2))
+        (cond ((= i (string-length name)) ".")
+              ((eq? (string-ref name i) #\/) (loop (+ i 1)))
+              (else (target-name (substring name i)))))
+      name))
+
 (define (glob-deps text)
   (define (mask? s) (or (pos s #\*) (pos s #\?) (pos s #\[)))
-  (let ((names (words text)))
+  (let ((names (map target-name (words text))))
     (if (and shell? (mask? text))
         (apply append
                (map (lambda (s)
@@ -142,7 +151,7 @@
   (set! cached (and (pos line #\$) (make-hash-table 31)))
   (let* ((head (string-trim-right (substring line 0 colon)))
          (group? (string-suffix? "&" head))
-         (names (words (expand-text (if group? (string-drop-right head 1) head) '())))
+         (names (map target-name (words (expand-text (if group? (string-drop-right head 1) head) '()))))
          (tail (substring line (+ colon 1)))
          (double? (string-prefix? ":" tail))
          (rest (trim (if double? (substring tail 1) tail)))

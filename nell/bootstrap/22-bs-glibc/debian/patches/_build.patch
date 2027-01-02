@@ -45,11 +45,6 @@
  $(eval $(call include_dsosort_tests_objpfx,dso-sort-tests-all4.def))
 +endif
  
-@@ -2288,3 +2290,3 @@
- 
--$(objpfx)execstack-default: $(first-word $(wildcard $(sysdirs:%=%/stackinfo.h)))
-+$(objpfx)execstack-default: $(firstword $(wildcard $(sysdirs:%=%/stackinfo.h)))
- 	$(make-target-directory)
 @@ -3415,2 +3417,3 @@
  
 +ifeq ($(build-programs),yes)
