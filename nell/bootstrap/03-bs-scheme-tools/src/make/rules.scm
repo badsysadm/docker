@@ -12,7 +12,7 @@
 (define groups (make-hash-table 127))
 (define owners (make-hash-table 127))
 
-(define (declare name deps double?)
+(define (declare name deps double? siblings)
   (define order (member "|" deps))
   (when (equal? name ".SUFFIXES")
     (set! suffixes (if (null? deps) '() (append suffixes deps))))
@@ -41,7 +41,7 @@
               (hash-set! doubles name
                          (cons (cons rule (if order (cdr order) '())) (hash-ref doubles name '())))
               (hash-set! rules name rule))
-          (when (pos name #\%) (set! patterns (append patterns (list (list name (if order (cdr order) '()) rule)))))))
+          (when (pos name #\%) (set! patterns (append patterns (list (list name (if order (cdr order) '()) rule siblings)))))))
     (cons rule (and previous (cons deps previous)))))
 
 (define (recipe targets command)
@@ -89,7 +89,19 @@
         (part text))))
 
 (define (substitute-dep dep part)
-  (if (pair? dep) (list (replace-stem (car dep) part)) (replace-stem dep part)))
+  ;; До вторичного раскрытия список ещё хранится одной строкой.
+  ;; Подставляем основу вместо первого % каждого слова, сохраняя пробелы.
+  (if (not (pair? dep)) (replace-stem dep part)
+      (let ((text (car dep)))
+        (if (not (pos text #\%)) dep
+            (let loop ((i 0) (start 0) (seen? #f) (out '()))
+              (if (= i (string-length text))
+                  (list (apply string-append (reverse (cons (substring text start) out))))
+                  (let ((c (string-ref text i)))
+                    (cond ((char-whitespace? c) (loop (+ i 1) start #f out))
+                          ((and (not seen?) (eq? c #\%))
+                           (loop (+ i 1) (+ i 1) #t (cons part (cons (substring text start i) out))))
+                          (else (loop (+ i 1) start seen? out))))))))))
 
 (define (expand-deps deps env)
   (apply append (map (lambda (d)
@@ -171,11 +183,12 @@
       (let* ((pattern (and second (string-trim-both (expand-text (substring body 0 second) '()))))
              (deps (prerequisites (expand-text (if second (substring body (+ second 1)) body) '()))))
         (define (add name)
-          (when group? (hash-set! groups name names))
-          (if (not pattern) (declare name deps double?)
+          (when (and group? (not (pos name #\%))) (hash-set! groups name names))
+          (if (not pattern)
+              (declare name deps double? (and (pair? (cdr names)) (pos name #\%) names))
               (let ((part (stem pattern name)))
                 (unless part (fail "Цель не соответствует шаблону " name))
-                (let ((rule (declare name (map (lambda (dep) (substitute-dep dep part)) deps) double?)))
+                (let ((rule (declare name (map (lambda (dep) (substitute-dep dep part)) deps) double? #f)))
                   (hash-set! stems name part)
                   rule))))
         (when (equal? names '(".SECONDEXPANSION")) (set! secondary? #t))
@@ -416,11 +429,13 @@
         (if (continued? s)
             (begin
               (when first
+                ;; В define ещё нет рецепта. Перенос сворачивается до eval.
                 (set! recipe-line?
-                  (or (and (pair? current) (eq? (string-ref s 0) recipe-prefix))
-                      (and (pos s #\;) (pos s #\:) (not (string-prefix? "#" s))
-                           (< (pos s #\:) (pos s #\;))
-                           (not (and (pos s #\=) (<= (pos s #\=) (+ (pos s #\:) 1))))))))
+                  (and (not macro-name)
+                       (or (and (pair? current) (eq? (string-ref s 0) recipe-prefix))
+                           (and (pos s #\;) (pos s #\:) (not (string-prefix? "#" s))
+                                (< (pos s #\:) (pos s #\;))
+                                (not (and (pos s #\=) (<= (pos s #\=) (+ (pos s #\:) 1)))))))))
               (set! prefix (if recipe-line? (string-append s "\n")
                                (string-append (string-trim-right (string-drop-right s 1)) " "))))
             (begin (set! prefix "") (parse s)))))
@@ -576,7 +591,10 @@
                  ((and best (>= (string-length full) (string-length (car best))))
                   (loop (cdr lst) best retry chain?))
                  ((and (available? deps chain? item) (available? order chain? item))
-                  (loop (cdr lst) (list full (cons deps (cdr rule)) order) retry chain?))
+                  ;; Все выходы шаблонного правила принадлежат одному запуску.
+                  (let* ((siblings (list-ref item 3))
+                         (peers (and siblings (map subst siblings))))
+                    (loop (cdr lst) (list full (cons deps (cdr rule)) order peers) retry chain?)))
                  (else (loop (cdr lst) best (if chain? retry (cons item retry)) chain?)))))))))
 
 ;; Только после появления оболочки доступны сравнения времени изменения.
@@ -637,10 +655,7 @@
 
 (define (build-rule goal parents)
   (let ((entries (hash-ref doubles goal))
-        (peers (hash-ref groups goal))
         (file (and (not (hash-ref phony goal)) (search-file goal))))
-    (when peers
-      (for-each (lambda (name) (hash-set! owners name goal)) peers))
     (let ((result
            (if entries
                (begin
@@ -653,7 +668,10 @@
                  goal)
                (apply-rule goal parents (hash-ref rules goal)
                            (hash-ref ordered goal '()) file #f))))
-      (when peers (for-each (lambda (name) (hash-set! built name name)) peers))
+      (for-each (lambda (name)
+                  (hash-set! owners name goal)
+                  (hash-set! built name name))
+                (hash-ref groups goal '()))
       (hash-set! built goal result)
       result)))
 
@@ -686,6 +704,8 @@
                           (implicit goal)))
          (rule (if match-rule (cadr match-rule)
                    (or explicit (and (not file) (not (hash-ref phony goal)) (hash-ref rules ".DEFAULT"))))))
+    (when (and match-rule (list-ref match-rule 3))
+      (hash-set! groups goal (list-ref match-rule 3)))
     (unless (or rule file (hash-ref phony goal)) (fail "Нет правила для " goal))
     (when rule
       (let* ((part (or (hash-ref stems goal) ""))
