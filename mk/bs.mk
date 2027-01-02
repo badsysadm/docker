@@ -61,3 +61,7 @@ bootstrap-1-chain:
 	release="$(version)"; \
 	if [ -z "$$release" ]; then release=$$(sed -n 's/^ARG VERSION=//p' nell/distro/bootstrap-1/03_bin.Dockerfile); fi; \
 	ensure_stage bin 03_bin
+
+.PHONY: bootstrap-2-chain
+bootstrap-2-chain:
+	$(MAKE) -j1 bootstrap-2 bootstrap_once=1
