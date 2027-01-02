@@ -110,10 +110,10 @@ FROM ${REGISTRY}/get/dep:latest AS build
 как в [Findutils](utils/findutils/03_bin.Dockerfile).
 
 ```dockerfile
-FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep
+FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
 FROM ${REGISTRY}/distro/build:latest AS build
 
-COPY --from=dep /src/ /src/
+COPY --from=dep_image /src/ /src/
 ```
 
 [Образ окружения](distro/build.Dockerfile) разворачивает `/target/` выбранного

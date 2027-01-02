@@ -2,10 +2,10 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=findutils
 ARG VERSION=4.11.0
 
-FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep
+FROM ${REGISTRY}/dep/utils/${NAME}:${VERSION} AS dep_image
 FROM ${REGISTRY}/distro/build:latest AS build
 
-COPY --from=dep /src/ /src/
+COPY --from=dep_image /src/ /src/
 WORKDIR /src/findutils
 
 RUN touch aclocal.m4 configure config.h.in \

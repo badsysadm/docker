@@ -2,10 +2,10 @@ ARG REGISTRY=oci.badsysadm.local:80
 ARG NAME=bash
 ARG VERSION=5.3
 
-FROM ${REGISTRY}/dep/usr/${NAME}:${VERSION} AS dep
+FROM ${REGISTRY}/dep/usr/${NAME}:${VERSION} AS dep_image
 FROM ${REGISTRY}/distro/build:latest AS build
 
-COPY --from=dep /src/ /src/
+COPY --from=dep_image /src/ /src/
 WORKDIR /src/bash
 
 RUN touch configure y.tab.c
