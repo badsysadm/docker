@@ -9,7 +9,7 @@ COPY --from=dep /src/ /src/
 WORKDIR /src/findutils
 
 RUN touch aclocal.m4 configure config.h.in \
-    Makefile.in */Makefile.in */*/Makefile.in doc/stamp-*
+    Makefile.in */Makefile.in */*/Makefile.in
 
 RUN ./configure \
     --prefix=/usr \
@@ -19,8 +19,8 @@ RUN ./configure \
     --libdir=/usr/lib64 \
     --disable-nls
 
-RUN make -j$(nproc)
-RUN make install DESTDIR=/src/target
+RUN make -j$(nproc) INFO_DEPS=
+RUN make install DESTDIR=/src/target INFO_DEPS=
 RUN rm -rf \
     /src/target/usr/share/man \
     /src/target/usr/share/info
