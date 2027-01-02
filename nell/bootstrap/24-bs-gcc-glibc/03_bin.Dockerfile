@@ -32,10 +32,10 @@ RUN ../pkg/configure --prefix=/usr --libdir=/usr/lib --build=x86_64-linux-gnu \
     --enable-languages=c,c++ --disable-libstdcxx-pch --disable-multilib --disable-nls --disable-werror \
     --disable-libsanitizer --disable-libquadmath --disable-libgomp \
     --disable-libssp --disable-libatomic --disable-libitm --disable-lto --without-isl
-RUN make -j8 \
+RUN make -j8 MAKEINFO=true \
     MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
     all-host all-target
-RUN make -j1 \
+RUN make -j1 MAKEINFO=true \
     MAKEOVERRIDES='MULTILIB_OSDIRNAMES=m64=../lib INSTALL_HEADERS_DIR=install-headers-cp LIBGCC2_DEBUG_CFLAGS=-g0' \
     installdirs install-host install-target DESTDIR=/src/target
 RUN ln -s gcc /src/target/usr/bin/cc
