@@ -9,6 +9,9 @@ ENV CC=tcc AR="tcc -ar" CFLAGS=-O2 MAKEINFO=true
 ENV MAKE=/tools/make M4=/tools/m4
 ENV lt_cv_sys_max_cmd_len=32768
 WORKDIR /tmp
+WORKDIR /src/pkg
+COPY debian/patches/ /src/patches/
+RUN /tools/patch /src/patches/_build.patch
 WORKDIR /src/build
 RUN ../pkg/configure --prefix=/usr --build=x86_64-linux-musl --libdir=/usr/lib \
     --disable-nls --disable-werror --disable-shared --enable-static \
