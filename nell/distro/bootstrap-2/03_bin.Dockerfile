@@ -11,7 +11,9 @@ ARG AUTHORS="Egor Artemov <me@badsysadm.com>"
 LABEL org.opencontainers.image.title="${NAME}"
 LABEL org.opencontainers.image.version="${VERSION}"
 LABEL org.opencontainers.image.authors="${AUTHORS}"
-LABEL org.opencontainers.image.description="GNU Findutils for the bootstrap-2 build trial"
+LABEL org.opencontainers.image.description="GNU Findutils and Bash for bootstrap-2"
 
 COPY --from=build /src/findutils/usr/bin/find /target/usr/bin/find
 COPY --from=build /src/findutils/usr/bin/xargs /target/usr/bin/xargs
+COPY --from=build /src/bash/bin/bash /target/bin/bash
+COPY bin/ /target/bin/
